@@ -23,7 +23,8 @@
     "contact": "Contact",
     "panel": "Content panel",
     "serviceTopic": "Service details",
-    "breadcrumbHome": "Home"
+    "breadcrumbHome": "Home",
+    "card": "Business card"
   },
   "common": {
     "letsTalk": "Let's Talk",
@@ -777,6 +778,25 @@
       "game": "Game",
       "studio": "Studio",
       "ai": "AI"
+    }
+  },
+  "card": {
+    "metaDescription": "{{name}} — Tecktick Labs digital business card. Phone, email and save to contacts.",
+    "call": "Call",
+    "email": "Send an email",
+    "save": "Save to contacts",
+    "website": "Visit the website",
+    "code": {
+      "prompt": "~/tecktick",
+      "command": "whoami",
+      "comment": "// contact",
+      "variable": "contact",
+      "phone": "phone",
+      "email": "email",
+      "web": "web"
+    },
+    "people": {
+      "hakanDursun": { "role": "Founder" }
     }
   },
   "notFound": {

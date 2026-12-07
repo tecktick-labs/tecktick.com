@@ -98,6 +98,7 @@ veya `productPath(id)` kullanılır.
 | `/about` | Hakkımızda (`src/pages/AboutPage.tsx`) |
 | `/insights` | Çalışma notları (`src/pages/InsightsPage.tsx`) |
 | `/contact` | İletişim ve form (`src/pages/ContactPage.tsx`) |
+| `/card/:personId` | Dijital kartvizit (`src/pages/CardPage.tsx`) |
 | diğer | 404 sayfası (`src/pages/NotFoundPage.tsx`) |
 
 **Yeni sayfa eklerken sırayla:**
@@ -170,6 +171,17 @@ kurulur ve aralarına nefes alanı konur. Hizmetler sayfası bu kalıbın örne�
    ayrıntı meraklısına sunulur, sayfayı meşgul etmez. Kapalıyken bile ne
    olduğu bellidir: kısa ipucu ve araç sayısı satırda görünür.
 6. Kapanış çağrısı
+
+### Dijital kartvizit
+Basılı kartvizitlerdeki QR kodları `/card/<id>` adresine yönlenir
+(`cardPath(id)`). Kişiler `src/data/site.ts` içindeki `businessCards`
+dizisindedir: `{ id, key, name, phone?, email? }`. Ad özel isim olduğu için
+veride, unvan `card.people.<key>.role` altında iki dil dosyasındadır. Yeni kişi
+için bu iki kayıt yeterlidir. Sayfa önceden basılır ama `noindex`'tir ve
+sitemap'e girmez. Görünüm kod editörü penceresidir (`.code-card`, `--font-mono`);
+kod satırlarındaki anahtar adları da `card.code.*` altındadır. "Rehbere ekle"
+butonu vCard (`.vcf`) indirir. QR'a basılan
+adres değiştirilmez; kişi ayrılırsa kayıt silinmek yerine yönlendirilir.
 
 ### Yasal sayfalar
 `/legal/:id` altında üç metin vardır: `privacy` (Gizlilik Politikası), `kvkk`
