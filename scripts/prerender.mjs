@@ -90,7 +90,7 @@ for (const route of routes) {
       .replace('<meta property="og:locale:alternate" content="en_US" />', '<meta property="og:locale:alternate" content="tr_TR" />')
   }
 
-  if (route.path === '/panel') {
+  if (route.noindex) {
     html = html.replace('<meta name="robots" content="index, follow" />', '<meta name="robots" content="noindex, nofollow" />')
   }
 
@@ -111,7 +111,7 @@ for (const route of routes) {
 }
 
 // Otomatik sitemap.xml üretimi (dist/sitemap.xml ve public/sitemap.xml)
-const sitemapEntries = routes.filter((route) => route.path !== '/panel')
+const sitemapEntries = routes.filter((route) => !route.noindex)
   .map((route) => {
     const loc = `https://tecktick.com${route.path}`
     const basePath = route.path === '/en/' ? '/' : route.path.startsWith('/en/') ? route.path.slice(3) : route.path

@@ -17,9 +17,10 @@ import { ContactPage } from './pages/ContactPage'
 import { LegalPage } from './pages/LegalPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PanelPage } from './pages/PanelPage'
+import { CardPage } from './pages/CardPage'
 import { beginPrerenderMeta, consumePrerenderMeta } from './hooks/useDocumentMeta'
-import { insights, legalPages, products, serviceTopics } from './data/site'
-import { insightPath, legalPath, localizedPath, productPath, routes, serviceTopicPath, stripLanguagePath } from './lib/routes'
+import { businessCards, insights, legalPages, products, serviceTopics } from './data/site'
+import { cardPath, insightPath, legalPath, localizedPath, productPath, routes, serviceTopicPath, stripLanguagePath } from './lib/routes'
 
 const SITE_ORIGIN = 'https://tecktick.com'
 
@@ -29,10 +30,12 @@ export type PrerenderRouteInfo = {
   changefreq: 'weekly' | 'monthly' | 'yearly'
   priority: string
   hasHreflang?: boolean
+  /** Arama motorlarına kapalı; sitemap'e girmez */
+  noindex?: boolean
 }
 
 export function getPrerenderRoutes(): PrerenderRouteInfo[] {
-  const mainRoutes: PrerenderRouteInfo[] = routes.filter((r) => r.key !== 'panel' && r.key !== 'serviceTopic').map((r) => ({
+  const mainRoutes: PrerenderRouteInfo[] = routes.filter((r) => r.key !== 'panel' && r.key !== 'serviceTopic' && r.key !== 'card').map((r) => ({
     path: r.path,
     changefreq: r.key === 'home' || r.key === 'products' || r.key === 'insights' ? 'weekly' : 'monthly',
     priority: r.key === 'home' ? '1.0' : r.key === 'services' || r.key === 'products' ? '0.9' : '0.8',
@@ -65,7 +68,15 @@ export function getPrerenderRoutes(): PrerenderRouteInfo[] {
     priority: '0.8',
   }))
 
-  const contentRoutes = [...mainRoutes, ...productRoutes, ...insightRoutes, ...legalRoutes, ...topicRoutes]
+  // Kartvizitler QR ile açıldığı için önceden basılır ama dizine eklenmez (noindex)
+  const cardRoutes: PrerenderRouteInfo[] = businessCards.map((card) => ({
+    path: cardPath(card.id),
+    changefreq: 'yearly',
+    priority: '0',
+    noindex: true,
+  }))
+
+  const contentRoutes = [...mainRoutes, ...productRoutes, ...insightRoutes, ...legalRoutes, ...topicRoutes, ...cardRoutes]
   return [...contentRoutes, ...contentRoutes.map((route) => ({
     ...route,
     path: localizedPath(route.path, 'en'),
@@ -73,6 +84,7 @@ export function getPrerenderRoutes(): PrerenderRouteInfo[] {
     path: '/panel',
     changefreq: 'yearly',
     priority: '0',
+    noindex: true,
   }]
 }
 
@@ -99,6 +111,7 @@ export function renderRoute(url: string) {
               <Route path="/insights/:insightId" element={<InsightPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/legal/:legalId" element={<LegalPage />} />
+              <Route path="/card/:personId" element={<CardPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </main>

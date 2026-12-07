@@ -569,3 +569,31 @@ export const contactPhone = {
   display: '0534 317 55 65',
   href: 'tel:+905343175565',
 }
+
+/**
+ * Dijital kartvizitler: /card/<id> (QR kodları bu adrese yönlenir).
+ * Ad özel isimdir ve veride durur; unvan çeviri dosyasındadır
+ * (`card.people.<key>.role`). Yeni kişi için buraya bir kayıt ve iki dil
+ * dosyasına unvanı eklemek yeterlidir.
+ */
+export type BusinessCard = {
+  id: string
+  key: string
+  name: string
+  phone?: { display: string; href: string }
+  email?: string
+}
+
+export const businessCards: BusinessCard[] = [
+  {
+    id: 'hakan-dursun',
+    key: 'hakanDursun',
+    name: 'Hakan Dursun',
+    phone: contactPhone,
+    email: 'hakan.dursun@tecktick.com',
+  },
+]
+
+export function findBusinessCard(id: string | undefined) {
+  return businessCards.find((card) => card.id === id)
+}
