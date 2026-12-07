@@ -171,6 +171,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/insights/calisma-ritmimiz" />
   </url>
   <url>
+    <loc>https://tecktick.com/insights/askadro-yeni-donem</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/insights/askadro-yeni-donem" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/insights/askadro-yeni-donem" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/insights/askadro-yeni-donem" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/insights/bks-son-gelismeler</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/insights/bks-son-gelismeler" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/insights/bks-son-gelismeler" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/insights/bks-son-gelismeler" />
+  </url>
+  <url>
     <loc>https://tecktick.com/legal/privacy</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>yearly</changefreq>
@@ -379,6 +397,24 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/insights/calisma-ritmimiz" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/insights/calisma-ritmimiz" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/insights/calisma-ritmimiz" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/en/insights/askadro-yeni-donem</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/insights/askadro-yeni-donem" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/insights/askadro-yeni-donem" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/insights/askadro-yeni-donem" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/en/insights/bks-son-gelismeler</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/insights/bks-son-gelismeler" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/insights/bks-son-gelismeler" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/insights/bks-son-gelismeler" />
   </url>
   <url>
     <loc>https://tecktick.com/en/legal/privacy</loc>

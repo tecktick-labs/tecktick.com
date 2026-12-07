@@ -21,7 +21,7 @@ export type InsightText = {
 }
 
 const PLATFORMS: InsightPlatform[] = ['web', 'mobile', 'panel', 'backend', 'game', 'studio', 'ai']
-const PROJECTS: InsightProject[] = ['anlikEleman', 'barbaros', 'studio', 'aiPlatform']
+const PROJECTS: InsightProject[] = ['anlikEleman', 'barbaros', 'studio', 'aiPlatform', 'askadro']
 const TEXT_FIELDS = ['tag', 'status', 'title', 'excerpt'] as const
 
 const files = import.meta.glob('../content/insights/*/*.md', {

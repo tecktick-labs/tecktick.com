@@ -457,7 +457,7 @@ export const approachSteps = [
  * (bkz. insightPosts.ts). Aşağıdaki eski notların metinleri
  * locales/insights.items.<key> altındadır.
  */
-export type InsightProject = 'anlikEleman' | 'barbaros' | 'studio' | 'aiPlatform'
+export type InsightProject = 'anlikEleman' | 'barbaros' | 'studio' | 'aiPlatform' | 'askadro'
 
 /** Notun hangi parçayla ilgili olduğu; listede rozet olarak görünür */
 export type InsightPlatform = 'web' | 'mobile' | 'panel' | 'backend' | 'game' | 'studio' | 'ai'
