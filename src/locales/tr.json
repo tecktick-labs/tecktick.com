@@ -786,6 +786,15 @@
     "email": "E-posta gönder",
     "save": "Rehbere ekle",
     "website": "Web sitesini ziyaret et",
+    "code": {
+      "prompt": "~/tecktick",
+      "command": "whoami",
+      "comment": "// iletişim",
+      "variable": "iletisim",
+      "phone": "telefon",
+      "email": "eposta",
+      "web": "web"
+    },
     "people": {
       "hakanDursun": { "role": "Kurucu" }
     }

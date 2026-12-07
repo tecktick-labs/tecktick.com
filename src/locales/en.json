@@ -786,6 +786,15 @@
     "email": "Send an email",
     "save": "Save to contacts",
     "website": "Visit the website",
+    "code": {
+      "prompt": "~/tecktick",
+      "command": "whoami",
+      "comment": "// contact",
+      "variable": "contact",
+      "phone": "phone",
+      "email": "email",
+      "web": "web"
+    },
     "people": {
       "hakanDursun": { "role": "Founder" }
     }

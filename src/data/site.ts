@@ -590,7 +590,7 @@ export const businessCards: BusinessCard[] = [
     key: 'hakanDursun',
     name: 'Hakan Dursun',
     phone: contactPhone,
-    email: contactEmail,
+    email: 'hakan.dursun@tecktick.com',
   },
 ]
 

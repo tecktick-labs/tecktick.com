@@ -178,7 +178,9 @@ Basılı kartvizitlerdeki QR kodları `/card/<id>` adresine yönlenir
 dizisindedir: `{ id, key, name, phone?, email? }`. Ad özel isim olduğu için
 veride, unvan `card.people.<key>.role` altında iki dil dosyasındadır. Yeni kişi
 için bu iki kayıt yeterlidir. Sayfa önceden basılır ama `noindex`'tir ve
-sitemap'e girmez. "Rehbere ekle" butonu vCard (`.vcf`) indirir. QR'a basılan
+sitemap'e girmez. Görünüm kod editörü penceresidir (`.code-card`, `--font-mono`);
+kod satırlarındaki anahtar adları da `card.code.*` altındadır. "Rehbere ekle"
+butonu vCard (`.vcf`) indirir. QR'a basılan
 adres değiştirilmez; kişi ayrılırsa kayıt silinmek yerine yönlendirilir.
 
 ### Yasal sayfalar
