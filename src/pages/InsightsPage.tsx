@@ -5,6 +5,7 @@ import { Icon } from '../components/Icons'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { formatDate, formatDayParts, formatMonth } from '../lib/format'
+import { useInsightText } from '../lib/insightText'
 import { insightPath, routePath } from '../lib/routes'
 import { insightPlatformIcons, insightsByDate, type Insight } from '../data/site'
 
@@ -131,7 +132,7 @@ type NewsRowProps = {
 
 /** Zaman çizelgesindeki tek not: tarih bloğu, rozetler, başlık ve özet */
 function NewsRow({ item, language, isNew, linkRef }: NewsRowProps) {
-  const { t } = useTranslation()
+  const text = useInsightText()
   const { day, month } = formatDayParts(item.date, language)
 
   return (
@@ -143,12 +144,12 @@ function NewsRow({ item, language, isNew, linkRef }: NewsRowProps) {
       <Link className="news-row-card" to={insightPath(item.id)} ref={linkRef}>
         <span className="news-row-badges">
           <PlatformBadge item={item} />
-          <span className="tag">{t(`insights.items.${item.key}.tag`)}</span>
-          <span className="insight-status">{t(`insights.items.${item.key}.status`)}</span>
+          <span className="tag">{text(item, 'tag')}</span>
+          <span className="insight-status">{text(item, 'status')}</span>
         </span>
         <span className="news-row-body">
-          <strong>{t(`insights.items.${item.key}.title`)}</strong>
-          <span>{t(`insights.items.${item.key}.excerpt`)}</span>
+          <strong>{text(item, 'title')}</strong>
+          <span>{text(item, 'excerpt')}</span>
         </span>
         <span className="news-row-arrow" aria-hidden="true">
           <Icon name="arrow" className="btn-icon" />
@@ -161,6 +162,7 @@ function NewsRow({ item, language, isNew, linkRef }: NewsRowProps) {
 /** Öne çıkan not: sayfanın başında tek, sade koyu satır */
 function FeaturedRow({ item, language }: { item: Insight; language: string }) {
   const { t } = useTranslation()
+  const text = useInsightText()
 
   return (
     <Link className="news-featured" to={insightPath(item.id)}>
@@ -170,7 +172,7 @@ function FeaturedRow({ item, language }: { item: Insight; language: string }) {
           <PlatformBadge item={item} />
           <time dateTime={item.date}>{formatDate(item.date, language)}</time>
         </span>
-        <strong>{t(`insights.items.${item.key}.title`)}</strong>
+        <strong>{text(item, 'title')}</strong>
       </span>
       <span className="news-featured-cta">
         {t('insightsPage.readMore')}

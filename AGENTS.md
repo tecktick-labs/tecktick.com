@@ -207,7 +207,24 @@ izinleri her zaman kapalıdır.
 
 ### Haberler (çalışma notları)
 `/insights` bir haber akışıdır; her notun kendi sayfası vardır
-(`/insights/<id>`). Yeni not eklerken:
+(`/insights/<id>`).
+
+**Yeni notlar Markdown ile yazılır** ve onaydan sonra doğrudan `main`e
+gönderilir (PR veya otomasyon yok, Netlify yayınlar). Her not kendi
+klasöründedir, `site.ts` veya çeviri dosyasına dokunulmaz:
+
+```
+src/content/insights/<id>/tr.md   ön bilgi: project, platform, date, featured?,
+                                  tag, status, title, excerpt + Markdown gövde
+src/content/insights/<id>/en.md   ön bilgi: tag, status, title, excerpt + gövde
+```
+
+`<id>` adreste görünen kısa addır (küçük harf, rakam, tire). İki dil
+birlikte gerekir; eksik alan, geçersiz `project`/`platform` veya hatalı
+tarih derlemeyi durdurur (`src/data/insightPosts.ts`). Gövdede başlık
+(`##`), liste, alıntı, kod ve görsel kullanılabilir.
+
+Aşağıdaki adımlar eski (JSON tabanlı) notlar içindir:
 
 1. `src/data/site.ts` içindeki `insights` dizisine kayıt ekle: `id` (adreste
    görünen kısa ad), `key` (çeviri anahtarı), `project`, `platform` ve ISO

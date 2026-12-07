@@ -5,6 +5,7 @@ import askadroVipLogo from '../assets/references/askadro-vip.jpeg'
 import elysPrimeLogo from '../assets/references/elys-prime.png'
 import inceptionRentLogo from '../assets/references/inception-rent.png'
 import veraxisHrLogo from '../assets/references/veraxis-hr.png'
+import { markdownInsights, type InsightLanguage, type InsightText } from './insightPosts'
 
 /**
  * Yapısal içerik. Burada METİN YOKTUR; sadece i18n anahtarları ve
@@ -451,10 +452,10 @@ export const approachSteps = [
 ] as const
 
 /**
- * Çalışma notları / haberler.
- * Metinler locales/insights.items.<key> altındadır; burada yalnızca yapı,
- * tarih ve sınıflandırma tutulur. Her notun kendi sayfası vardır:
- * /insights/<id>
+ * Çalışma notları / haberler. Her notun kendi sayfası vardır: /insights/<id>
+ * Yeni notlar Markdown olarak src/content/insights/<id>/ altına yazılır
+ * (bkz. insightPosts.ts). Aşağıdaki eski notların metinleri
+ * locales/insights.items.<key> altındadır.
  */
 export type InsightProject = 'anlikEleman' | 'barbaros' | 'studio' | 'aiPlatform'
 
@@ -480,9 +481,11 @@ export type Insight = {
   /** ISO tarih; görüntüleme dile göre biçimlendirilir */
   date: string
   featured?: boolean
+  /** Yalnızca Markdown notlarda: iki dilin metni ve gövdesi */
+  text?: Record<InsightLanguage, InsightText>
 }
 
-export const insights: Insight[] = [
+const legacyInsights: Insight[] = [
   {
     id: 'kurumsal-ai-asistan-platformu',
     key: 'aiAgentPlatform',
@@ -534,6 +537,8 @@ export const insights: Insight[] = [
     date: '2026-08-14',
   },
 ]
+
+export const insights: Insight[] = [...legacyInsights, ...markdownInsights]
 
 export function findInsight(id: string | undefined): Insight | undefined {
   return insights.find((item) => item.id === id)

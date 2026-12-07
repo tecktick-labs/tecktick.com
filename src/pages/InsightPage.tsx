@@ -1,11 +1,13 @@
+import { marked } from 'marked'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { Icon } from '../components/Icons'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { useArticleSchema, useDocumentMeta } from '../hooks/useDocumentMeta'
 import { formatDate } from '../lib/format'
+import { insightMarkdown, useInsightText } from '../lib/insightText'
 import { insightPath, routePath } from '../lib/routes'
-import { findInsight, insights } from '../data/site'
+import { findInsight, insightsByDate } from '../data/site'
 
 const BODY_KEYS = ['p1', 'p2', 'p3'] as const
 
@@ -13,9 +15,10 @@ export function InsightPage() {
   const { t, i18n } = useTranslation()
   const { insightId } = useParams()
   const item = findInsight(insightId)
+  const text = useInsightText()
 
-  const title = item ? t(`insights.items.${item.key}.title`) : ''
-  const summary = item ? t(`insights.items.${item.key}.excerpt`) : undefined
+  const title = item ? text(item, 'title') : ''
+  const summary = item ? text(item, 'excerpt') : undefined
   useDocumentMeta(title || undefined, summary)
   useArticleSchema(
     item ? { title, description: summary ?? '', date: item.date } : undefined,
@@ -26,7 +29,8 @@ export function InsightPage() {
   }
 
   const language = i18n.resolvedLanguage ?? i18n.language
-  const related = insights.filter((other) => other.id !== item.id).slice(0, 3)
+  const markdown = insightMarkdown(item, language)
+  const related = insightsByDate.filter((other) => other.id !== item.id).slice(0, 3)
 
   return (
     <article className="page note-page">
@@ -40,9 +44,9 @@ export function InsightPage() {
 
       <header className="note-head">
         <span className="news-meta">
-          <span className="tag">{t(`insights.items.${item.key}.tag`)}</span>
+          <span className="tag">{text(item, 'tag')}</span>
           <span className="insight-status">
-            {t(`insights.items.${item.key}.status`)}
+            {text(item, 'status')}
           </span>
         </span>
         <h1>{title}</h1>
@@ -53,11 +57,19 @@ export function InsightPage() {
         </p>
       </header>
 
-      <div className="note-body">
-        {BODY_KEYS.map((key) => (
-          <p key={key}>{t(`insights.items.${item.key}.body.${key}`)}</p>
-        ))}
-      </div>
+      {markdown ? (
+        // Gövde repodaki Markdown dosyasından gelir; dış kaynaklı içerik değildir
+        <div
+          className="note-body"
+          dangerouslySetInnerHTML={{ __html: marked.parse(markdown, { async: false }) }}
+        />
+      ) : (
+        <div className="note-body">
+          {BODY_KEYS.map((key) => (
+            <p key={key}>{t(`insights.items.${item.key}.body.${key}`)}</p>
+          ))}
+        </div>
+      )}
 
       <section className="page-section">
         <h2 className="section-label">{t('insightsPage.relatedTitle')}</h2>
@@ -66,8 +78,8 @@ export function InsightPage() {
             <li key={other.id}>
               <Link to={insightPath(other.id)}>
                 <span className="note-related-main">
-                  <strong>{t(`insights.items.${other.key}.title`)}</strong>
-                  <span>{t(`insights.items.${other.key}.tag`)}</span>
+                  <strong>{text(other, 'title')}</strong>
+                  <span>{text(other, 'tag')}</span>
                 </span>
                 <time dateTime={other.date}>
                   {formatDate(other.date, language)}
