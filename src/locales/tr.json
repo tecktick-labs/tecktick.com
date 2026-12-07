@@ -23,7 +23,8 @@
     "contact": "İletişim",
     "panel": "İçerik paneli",
     "serviceTopic": "Hizmet ayrıntısı",
-    "breadcrumbHome": "Ana sayfa"
+    "breadcrumbHome": "Ana sayfa",
+    "card": "Kartvizit"
   },
   "common": {
     "letsTalk": "Konuşalım",
@@ -777,6 +778,16 @@
       "game": "Oyun",
       "studio": "Stüdyo",
       "ai": "Yapay Zekâ"
+    }
+  },
+  "card": {
+    "metaDescription": "{{name}} — Tecktick Labs dijital kartvizit. Telefon, e-posta ve rehbere ekleme.",
+    "call": "Ara",
+    "email": "E-posta gönder",
+    "save": "Rehbere ekle",
+    "website": "Web sitesini ziyaret et",
+    "people": {
+      "hakanDursun": { "role": "Kurucu" }
     }
   },
   "notFound": {

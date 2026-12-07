@@ -4664,3 +4664,101 @@ span.product-icon::after,
 .service-topic-related h2 { font-size: clamp(1.4rem, 3vw, 2.2rem); }
 .service-topic-related p:last-child { margin-top: 10px; color: var(--muted-strong); }
 @media (max-width: 720px) { .service-topic-section { grid-template-columns: 1fr; gap: 10px; } .service-topic-related { display: grid; } }
+
+/* ==========================================================================
+   Dijital kartvizit (/card/:personId)
+   ========================================================================== */
+.card-page {
+  display: flex;
+  justify-content: center;
+}
+
+.biz-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 32px 26px 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+}
+
+.biz-card-head {
+  text-align: center;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.biz-card-logo {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  object-fit: contain;
+}
+
+.biz-card-head .kicker {
+  margin-bottom: 8px;
+}
+
+.biz-card-head h1 {
+  font-size: clamp(1.8rem, 6vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.042em;
+  line-height: 1.1;
+}
+
+.biz-card-role {
+  margin-top: 6px;
+  color: var(--muted-strong);
+}
+
+.biz-card-actions {
+  display: grid;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.biz-card-actions a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.biz-card-actions a:hover {
+  border-color: var(--mint);
+  background: var(--bg);
+}
+
+.biz-card-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--mint-deep);
+}
+
+.biz-card-actions span {
+  display: grid;
+  min-width: 0;
+}
+
+.biz-card-actions strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.biz-card-actions small {
+  overflow: hidden;
+  color: var(--muted-strong);
+  font-size: 0.82rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.biz-card-save {
+  width: 100%;
+  justify-content: center;
+}

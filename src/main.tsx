@@ -45,6 +45,9 @@ const NotFoundPage = lazy(() =>
 const PanelPage = lazy(() =>
   import('./pages/PanelPage').then((m) => ({ default: m.PanelPage })),
 )
+const CardPage = lazy(() =>
+  import('./pages/CardPage').then((m) => ({ default: m.CardPage })),
+)
 const ServiceTopicPage = lazy(() =>
   import('./pages/ServiceTopicPage').then((m) => ({ default: m.ServiceTopicPage })),
 )
@@ -102,6 +105,7 @@ function App() {
             <Route path="/insights/:insightId" element={<InsightPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/legal/:legalId" element={<LegalPage />} />
+            <Route path="/card/:personId" element={<CardPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
