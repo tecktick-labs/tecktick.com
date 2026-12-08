@@ -481,6 +481,8 @@ export type Insight = {
   /** ISO tarih; görüntüleme dile göre biçimlendirilir */
   date: string
   featured?: boolean
+  /** Paylaşım görseli (yalnızca Markdown notlarda, isteğe bağlı) */
+  image?: string
   /** Yalnızca Markdown notlarda: iki dilin metni ve gövdesi */
   text?: Record<InsightLanguage, InsightText>
 }
@@ -558,14 +560,23 @@ export const homeInsights = insightsByDate.slice(0, HOME_INSIGHT_LIMIT)
  * her sayfanın bölümleri orada dizi olarak tutulur.
  */
 export const legalPages = [
-  { id: 'privacy', key: 'privacy', updated: '2026-10-08' },
-  { id: 'kvkk', key: 'kvkk', updated: '2026-10-08' },
+  { id: 'privacy', key: 'privacy', updated: '2026-12-08' },
+  { id: 'kvkk', key: 'kvkk', updated: '2026-12-08' },
   { id: 'cookies', key: 'cookies', updated: '2026-10-07' },
 ] as const
 
 export function findLegalPage(id: string | undefined) {
   return legalPages.find((page) => page.id === id)
 }
+
+/**
+ * Teklif formu seçenekleri; etiketler locales/quote altındadır.
+ * İhtiyaç etiketleri iletişim formunun konu listesini (contact.form.subjects) paylaşır.
+ */
+export const quoteNeeds = ['web', 'app', 'chatbot', 'project', 'seo', 'game', 'other'] as const
+export const quoteBudgets = ['small', 'medium', 'large', 'xlarge', 'unsure'] as const
+export const quoteTimelines = ['asap', 'quarter', 'half', 'flexible'] as const
+export const quoteSteps = ['read', 'call', 'offer'] as const
 
 export const contactEmail = 'account@tecktick.com'
 

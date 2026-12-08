@@ -155,8 +155,8 @@ export function ServicesPage() {
           <h2>{t('servicesPage.ctaTitle')}</h2>
           <p>{t('servicesPage.ctaText')}</p>
         </div>
-        <Link className="btn btn-dark" to={routePath('contact')}>
-          {t('productPages.ctaButton')}
+        <Link className="btn btn-dark" to={routePath('quote')}>
+          {t('nav.quote')}
           <Icon name="arrow" className="btn-icon" />
         </Link>
       </section>

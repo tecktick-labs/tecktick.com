@@ -21,14 +21,16 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tecktick.com/" />
-    <meta property="og:image" content="https://tecktick.com/icon-512.png" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://tecktick.com/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Tecktick Labs — Teck tick atın, gerisini bize bırakın." />
     <meta
       name="twitter:description"
       content="Web siteleri, mobil uygulamalar, yapay zekâ destekli chatbot sistemleri ve SEO çalışmalarıyla fikirleri çalışan dijital ürünlere dönüştürüyoruz."
     />
-    <meta name="twitter:image" content="https://tecktick.com/icon-512.png" />
+    <meta name="twitter:image" content="https://tecktick.com/og-cover.png" />
     <link rel="canonical" href="https://tecktick.com/" />
     <link rel="alternate" hreflang="tr" href="https://tecktick.com/" />
     <link rel="alternate" hreflang="en" href="https://tecktick.com/en/" />
@@ -43,7 +45,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <title>Tecktick Labs</title>
+    <title>Tecktick Labs — Web sitesi, mobil uygulama ve yapay zekâ çözümleri</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -145,6 +147,17 @@
       <input type="text" name="company" />
       <input type="text" name="subject" />
       <textarea name="message"></textarea>
+    </form>
+    <!-- Teklif formu: alan adları QuotePage ile birebir aynıdır -->
+    <form name="quote" netlify data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+      <input type="text" name="needs" />
+      <input type="text" name="budget" />
+      <input type="text" name="timeline" />
+      <textarea name="details"></textarea>
+      <input type="text" name="name" />
+      <input type="tel" name="phone" />
+      <input type="email" name="email" />
+      <input type="text" name="company" />
     </form>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Tecktick Labs",
+    "homeTitle": "Tecktick Labs — Websites, mobile apps and AI solutions",
     "description": "Tecktick Labs is a technology studio building websites, mobile apps, AI chatbots, SEO improvements and custom software solutions. Just one Teck tick, leave the rest to us."
   },
   "language": {
@@ -16,7 +17,7 @@
     "products": "Products",
     "services": "Services",
     "about": "About",
-    "insights": "News",
+    "insights": "From the workshop",
     "toggle": "Toggle navigation",
     "main": "Main navigation",
     "footer": "Footer navigation",
@@ -24,7 +25,8 @@
     "panel": "Content panel",
     "serviceTopic": "Service details",
     "breadcrumbHome": "Home",
-    "card": "Business card"
+    "card": "Business card",
+    "quote": "Get a quote"
   },
   "common": {
     "letsTalk": "Let's Talk",
@@ -796,7 +798,9 @@
       "web": "web"
     },
     "people": {
-      "hakanDursun": { "role": "Founder" }
+      "hakanDursun": {
+        "role": "Founder"
+      }
     }
   },
   "notFound": {
@@ -826,15 +830,15 @@
           {
             "heading": "What we collect",
             "body": [
-              "There are no accounts on this site. Personal data is collected only when you fill in the contact form:"
+              "There are no accounts on this site. Personal data is collected only when you fill in the contact or quote form:"
             ],
             "items": [
               "Name and surname",
               "Phone number",
               "Email address (optional)",
               "Company or project name (optional)",
-              "The subject you select",
-              "The content of your message"
+              "The subject you select and the content of your message (contact form)",
+              "The services you select, approximate budget and timing, and your project description (quote form)"
             ]
           },
           {
@@ -898,7 +902,7 @@
             "items": [
               "Identity data: name and surname",
               "Contact data: phone number and email address (optional)",
-              "Transaction data: the company or project name, subject and message you enter in the contact form",
+              "Transaction data: the company or project name, subject, message, selected services, approximate budget and timing you enter in the contact or quote form",
               "Usage and security data: pages you visit, device and browser type, and approximate location derived from your IP address. The analytics cookie is written only if you consent."
             ]
           },
@@ -1016,9 +1020,18 @@
           }
         },
         "questions": {
-          "q1": { "title": "Can it use only our documents?", "answer": "Yes, its information sources can be selected; document freshness, access permissions, and source attribution are defined at the start of the project." },
-          "q2": { "title": "Can it connect to our existing software?", "answer": "Where an appropriate API or data access exists, an integration can be designed; permissions determine which data it can read and which actions it may perform." },
-          "q3": { "title": "How do you handle incorrect answers?", "answer": "We make sources visible, define when to decline or hand a question to a person, and evaluate the assistant regularly with real usage examples." }
+          "q1": {
+            "title": "Can it use only our documents?",
+            "answer": "Yes, its information sources can be selected; document freshness, access permissions, and source attribution are defined at the start of the project."
+          },
+          "q2": {
+            "title": "Can it connect to our existing software?",
+            "answer": "Where an appropriate API or data access exists, an integration can be designed; permissions determine which data it can read and which actions it may perform."
+          },
+          "q3": {
+            "title": "How do you handle incorrect answers?",
+            "answer": "We make sources visible, define when to decline or hand a question to a person, and evaluate the assistant regularly with real usage examples."
+          }
         }
       },
       "automation": {
@@ -1040,9 +1053,18 @@
           }
         },
         "questions": {
-          "q1": { "title": "Does every step need AI?", "answer": "No, steps with definite rules are often clearer and more predictable in conventional software; we consider AI only for suitable uncertain tasks." },
-          "q2": { "title": "Can it connect to our CRM or accounting system?", "answer": "That depends on the system's API and access permissions; data mapping, authorization, and failure handling are part of the integration scope." },
-          "q3": { "title": "Which process should come first?", "answer": "Start with one frequent process whose steps can be described clearly and whose outcome can be checked; that makes the first implementation easier to evaluate." }
+          "q1": {
+            "title": "Does every step need AI?",
+            "answer": "No, steps with definite rules are often clearer and more predictable in conventional software; we consider AI only for suitable uncertain tasks."
+          },
+          "q2": {
+            "title": "Can it connect to our CRM or accounting system?",
+            "answer": "That depends on the system's API and access permissions; data mapping, authorization, and failure handling are part of the integration scope."
+          },
+          "q3": {
+            "title": "Which process should come first?",
+            "answer": "Start with one frequent process whose steps can be described clearly and whose outcome can be checked; that makes the first implementation easier to evaluate."
+          }
         }
       }
     }
@@ -1089,7 +1111,9 @@
       "publish_failed": "Changes could not be published.",
       "request_failed": "The request could not be completed. Try again shortly."
     },
-    "notices": { "published": "Changes were saved. They will appear after the next build." }
+    "notices": {
+      "published": "Changes were saved. They will appear after the next build."
+    }
   },
   "consent": {
     "label": "Cookie preference",
@@ -1098,5 +1122,63 @@
     "accept": "Accept",
     "reject": "Decline",
     "manage": "Cookie preferences"
+  },
+  "quote": {
+    "kicker": "Get a quote",
+    "title": "Get a quote",
+    "heading": "Tell us about your project,\nwe will come back with a clear quote.",
+    "lead": "Three short steps, two minutes. Tell us what you need, your budget and your timing; we will take it from there.",
+    "description": "Request a quote for a website, mobile app, AI assistant or custom software in three steps; Tecktick Labs replies the same day.",
+    "stepOf": "Step {{current}} of {{total}}",
+    "steps": {
+      "needs": "What would you like us to build?",
+      "scope": "Budget and timing",
+      "contact": "How can we reach you?"
+    },
+    "multiHint": "You can pick more than one.",
+    "budget": "Approximate budget",
+    "timeline": "When would you like to start?",
+    "budgets": {
+      "small": "Under ₺50,000",
+      "medium": "₺50,000 – 150,000",
+      "large": "₺150,000 – 500,000",
+      "xlarge": "Over ₺500,000",
+      "unsure": "Not sure yet"
+    },
+    "timelines": {
+      "asap": "Right away",
+      "quarter": "Within 1–3 months",
+      "half": "Within 3–6 months",
+      "flexible": "Flexible"
+    },
+    "details": "Tell us briefly",
+    "detailsPlaceholder": "What do you want to build? Is there a site or app you like as an example?",
+    "missing": {
+      "0": "Pick at least one option to continue.",
+      "1": "Pick a budget and timing to continue.",
+      "2": "Enter your name and phone."
+    },
+    "back": "Back",
+    "next": "Continue",
+    "submit": "Request a quote",
+    "successTitle": "Your request reached us",
+    "successText": "Thank you. We will read your request and call you shortly.",
+    "error": "The request could not be sent. You can write to {{email}} directly.",
+    "afterTitle": "What happens next?",
+    "after": {
+      "read": {
+        "title": "We read your request",
+        "text": "We look at what you picked and wrote, and make the need clear."
+      },
+      "call": {
+        "title": "We call you",
+        "text": "A short call to close any open questions together."
+      },
+      "offer": {
+        "title": "We send a clear quote",
+        "text": "Scope, timing and price on one page, no surprises."
+      }
+    },
+    "cta": "If your project is clear, fill in the quote form"
   }
 }

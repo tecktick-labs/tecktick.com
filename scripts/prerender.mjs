@@ -21,14 +21,17 @@ const escapeHtml = (value) =>
     .replace(/>/g, '&gt;')
 
 const template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8')
-const { getPrerenderRoutes, renderRoute } = await import(
+const { getLlmsText, getPrerenderRoutes, renderRoute } = await import(
   new URL('../dist-ssr/entry-server.js', import.meta.url).href
 )
 
 const routes = getPrerenderRoutes()
 
-for (const route of routes) {
-  const { appHtml, fullTitle, description, canonicalUrl, articleSchema } = renderRoute(
+// Olmayan adresler için Netlify'ın gerçek 404 yanıtıyla sunduğu sayfa (dist/404.html)
+const notFoundRoute = { path: '/__404', noindex: true, outFile: '404.html' }
+
+for (const route of [...routes, notFoundRoute]) {
+  const { appHtml, fullTitle, description, canonicalUrl, imageUrl, articleSchema } = renderRoute(
     route.path,
   )
 
@@ -68,6 +71,14 @@ for (const route of routes) {
       `<meta name="twitter:description" content="${escapedDescAttr}" />`,
     )
     .replace(
+      /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/,
+      `<meta property="og:image" content="${escapeAttr(imageUrl)}" />`,
+    )
+    .replace(
+      /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/,
+      `<meta name="twitter:image" content="${escapeAttr(imageUrl)}" />`,
+    )
+    .replace(
       /<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/,
       `<link rel="canonical" href="${canonicalUrl}" />`,
     )
@@ -101,8 +112,9 @@ for (const route of routes) {
     )
   }
 
-  const outPath =
-    route.path === '/'
+  const outPath = route.outFile
+    ? path.join(distDir, route.outFile)
+    : route.path === '/'
       ? path.join(distDir, 'index.html')
       : path.join(distDir, route.path.slice(1), 'index.html')
 
@@ -133,6 +145,11 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset\n  xmlns="ht
 
 fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8')
 fs.writeFileSync(path.join(rootDir, 'public', 'sitemap.xml'), sitemapXml, 'utf-8')
+
+// Yapay zekâ araçları için llms.txt veriden üretilir
+const llmsText = getLlmsText()
+fs.writeFileSync(path.join(distDir, 'llms.txt'), llmsText, 'utf-8')
+fs.writeFileSync(path.join(rootDir, 'public', 'llms.txt'), llmsText, 'utf-8')
 
 // Geçici SSR paketini temizle
 fs.rmSync(ssrDir, { recursive: true, force: true })

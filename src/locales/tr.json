@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Tecktick Labs",
+    "homeTitle": "Tecktick Labs — Web sitesi, mobil uygulama ve yapay zekâ çözümleri",
     "description": "Tecktick Labs; web sitesi, mobil uygulama, yapay zekâ destekli chatbot, SEO geliştirmeleri ve özel yazılım çözümleri üreten teknoloji stüdyosu. Teck tick atın, gerisini bize bırakın."
   },
   "language": {
@@ -16,7 +17,7 @@
     "products": "Ürünler",
     "services": "Hizmetler",
     "about": "Hakkımızda",
-    "insights": "Haberler",
+    "insights": "Atölyeden",
     "toggle": "Menüyü aç veya kapat",
     "main": "Ana navigasyon",
     "footer": "Alt navigasyon",
@@ -24,7 +25,8 @@
     "panel": "İçerik paneli",
     "serviceTopic": "Hizmet ayrıntısı",
     "breadcrumbHome": "Ana sayfa",
-    "card": "Kartvizit"
+    "card": "Kartvizit",
+    "quote": "Teklif al"
   },
   "common": {
     "letsTalk": "Konuşalım",
@@ -796,7 +798,9 @@
       "web": "web"
     },
     "people": {
-      "hakanDursun": { "role": "Kurucu" }
+      "hakanDursun": {
+        "role": "Kurucu"
+      }
     }
   },
   "notFound": {
@@ -826,15 +830,15 @@
           {
             "heading": "Hangi verileri topluyoruz",
             "body": [
-              "Sitede üyelik yoktur. Kişisel veri yalnızca iletişim formunu doldurduğunuzda toplanır:"
+              "Sitede üyelik yoktur. Kişisel veri yalnızca iletişim veya teklif formunu doldurduğunuzda toplanır:"
             ],
             "items": [
               "Ad ve soyad",
               "Telefon numarası",
               "E-posta adresi (isteğe bağlı)",
               "Şirket veya proje adı (isteğe bağlı)",
-              "Seçtiğiniz konu başlığı",
-              "Mesajınızın içeriği"
+              "Seçtiğiniz konu başlığı ve mesajınızın içeriği (iletişim formu)",
+              "Seçtiğiniz hizmetler, yaklaşık bütçe ve zaman aralığı ile proje açıklamanız (teklif formu)"
             ]
           },
           {
@@ -898,7 +902,7 @@
             "items": [
               "Kimlik bilgisi: ad ve soyad",
               "İletişim bilgisi: telefon numarası ve e-posta adresi (isteğe bağlı)",
-              "Müşteri işlem bilgisi: iletişim formuna yazdığınız şirket veya proje adı, konu başlığı ve mesaj içeriği",
+              "Müşteri işlem bilgisi: iletişim veya teklif formuna yazdığınız şirket veya proje adı, konu başlığı, mesaj içeriği, seçtiğiniz hizmetler, yaklaşık bütçe ve zaman aralığı",
               "İşlem güvenliği ve kullanım bilgisi: ziyaret ettiğiniz sayfalar, cihaz ve tarayıcı türü, IP adresinden çıkarılan yaklaşık konum. Analiz çerezi yalnızca onay verirseniz yazılır."
             ]
           },
@@ -1016,9 +1020,18 @@
           }
         },
         "questions": {
-          "q1": { "title": "Asistan yalnızca bizim belgelerimizle çalışabilir mi?", "answer": "Evet, cevap üretirken erişeceği kaynaklar seçilebilir; belgelerin güncelliği, erişim yetkileri ve kaynak gösterme biçimi proje başında belirlenir." },
-          "q2": { "title": "Mevcut yazılımlarımıza bağlanabilir mi?", "answer": "Uygun API veya veri erişimi varsa bağlantı tasarlanabilir; hangi verinin okunacağı ve hangi işlemlerin yapılacağı yetki kurallarıyla sınırlandırılır." },
-          "q3": { "title": "Hatalı yanıtlar nasıl ele alınır?", "answer": "Yanıtların dayandığı kaynaklar görünür kılınır, belirsiz sorularda yanıt vermeme veya insana yönlendirme kuralları kurulur ve gerçek kullanım örnekleriyle düzenli değerlendirme yapılır." }
+          "q1": {
+            "title": "Asistan yalnızca bizim belgelerimizle çalışabilir mi?",
+            "answer": "Evet, cevap üretirken erişeceği kaynaklar seçilebilir; belgelerin güncelliği, erişim yetkileri ve kaynak gösterme biçimi proje başında belirlenir."
+          },
+          "q2": {
+            "title": "Mevcut yazılımlarımıza bağlanabilir mi?",
+            "answer": "Uygun API veya veri erişimi varsa bağlantı tasarlanabilir; hangi verinin okunacağı ve hangi işlemlerin yapılacağı yetki kurallarıyla sınırlandırılır."
+          },
+          "q3": {
+            "title": "Hatalı yanıtlar nasıl ele alınır?",
+            "answer": "Yanıtların dayandığı kaynaklar görünür kılınır, belirsiz sorularda yanıt vermeme veya insana yönlendirme kuralları kurulur ve gerçek kullanım örnekleriyle düzenli değerlendirme yapılır."
+          }
         }
       },
       "automation": {
@@ -1040,9 +1053,18 @@
           }
         },
         "questions": {
-          "q1": { "title": "Her adımda yapay zekâ gerekli mi?", "answer": "Hayır, kesin kuralları olan adımlar çoğu zaman geleneksel yazılımla daha açık ve öngörülebilir biçimde çözülür; yapay zekâyı yalnızca uygun belirsiz görevlerde değerlendiririz." },
-          "q2": { "title": "Mevcut CRM veya muhasebe sistemine bağlanabilir mi?", "answer": "Sistemin sunduğu API ve erişim izinlerine göre bağlantı planlanır; veri eşleme, yetki ve hata durumları entegrasyonun kapsamına dahil edilir." },
-          "q3": { "title": "İlk olarak hangi süreç seçilmeli?", "answer": "Sık tekrarlanan, adımları açıkça tarif edilebilen ve sonucu kontrol edilebilen tek bir süreçle başlamak uygulamayı değerlendirmeyi kolaylaştırır." }
+          "q1": {
+            "title": "Her adımda yapay zekâ gerekli mi?",
+            "answer": "Hayır, kesin kuralları olan adımlar çoğu zaman geleneksel yazılımla daha açık ve öngörülebilir biçimde çözülür; yapay zekâyı yalnızca uygun belirsiz görevlerde değerlendiririz."
+          },
+          "q2": {
+            "title": "Mevcut CRM veya muhasebe sistemine bağlanabilir mi?",
+            "answer": "Sistemin sunduğu API ve erişim izinlerine göre bağlantı planlanır; veri eşleme, yetki ve hata durumları entegrasyonun kapsamına dahil edilir."
+          },
+          "q3": {
+            "title": "İlk olarak hangi süreç seçilmeli?",
+            "answer": "Sık tekrarlanan, adımları açıkça tarif edilebilen ve sonucu kontrol edilebilen tek bir süreçle başlamak uygulamayı değerlendirmeyi kolaylaştırır."
+          }
         }
       }
     }
@@ -1089,7 +1111,9 @@
       "publish_failed": "Değişiklikler yayınlanamadı.",
       "request_failed": "İşlem tamamlanamadı. Biraz sonra yeniden deneyin."
     },
-    "notices": { "published": "Değişiklikler kaydedildi. Yeni sürüm derlenince sitede görünecek." }
+    "notices": {
+      "published": "Değişiklikler kaydedildi. Yeni sürüm derlenince sitede görünecek."
+    }
   },
   "consent": {
     "label": "Çerez tercihi",
@@ -1098,5 +1122,63 @@
     "accept": "Kabul et",
     "reject": "Reddet",
     "manage": "Çerez tercihleri"
+  },
+  "quote": {
+    "kicker": "Teklif al",
+    "title": "Teklif al",
+    "heading": "Projeni anlat,\nnet bir teklifle dönelim.",
+    "lead": "Üç kısa adım, iki dakika. Ne istediğini, bütçeni ve zamanını bilelim; gerisini biz netleştirelim.",
+    "description": "Web sitesi, mobil uygulama, yapay zekâ asistanı veya özel yazılım için üç adımda teklif iste; Tecktick Labs aynı gün dönüş yapar.",
+    "stepOf": "Adım {{current}} / {{total}}",
+    "steps": {
+      "needs": "Ne yaptırmak istiyorsun?",
+      "scope": "Bütçe ve zaman",
+      "contact": "Sana nasıl ulaşalım?"
+    },
+    "multiHint": "Birden fazla seçebilirsin.",
+    "budget": "Yaklaşık bütçe",
+    "timeline": "Ne zaman başlamak istersin?",
+    "budgets": {
+      "small": "50.000 ₺ altı",
+      "medium": "50.000 – 150.000 ₺",
+      "large": "150.000 – 500.000 ₺",
+      "xlarge": "500.000 ₺ üzeri",
+      "unsure": "Henüz bilmiyorum"
+    },
+    "timelines": {
+      "asap": "Hemen",
+      "quarter": "1–3 ay içinde",
+      "half": "3–6 ay içinde",
+      "flexible": "Esnek"
+    },
+    "details": "Kısaca anlat",
+    "detailsPlaceholder": "Ne kurmak istiyorsun, örnek aldığın bir site ya da uygulama var mı?",
+    "missing": {
+      "0": "Devam etmek için en az bir seçenek işaretle.",
+      "1": "Devam etmek için bütçe ve zaman seç.",
+      "2": "Adını ve telefonunu yaz."
+    },
+    "back": "Geri",
+    "next": "Devam",
+    "submit": "Teklif iste",
+    "successTitle": "Talebin bize ulaştı",
+    "successText": "Teşekkürler. Talebini okuyup en kısa sürede seni arayacağız.",
+    "error": "Talep gönderilemedi. {{email}} adresine doğrudan yazabilirsin.",
+    "afterTitle": "Sonra ne olacak?",
+    "after": {
+      "read": {
+        "title": "Talebini okuyoruz",
+        "text": "Seçtiklerine ve yazdıklarına bakıp ihtiyacı netleştiriyoruz."
+      },
+      "call": {
+        "title": "Seni arıyoruz",
+        "text": "Kısa bir görüşmeyle eksik kalan soruları birlikte kapatıyoruz."
+      },
+      "offer": {
+        "title": "Net bir teklif gönderiyoruz",
+        "text": "Kapsam, süre ve fiyat tek sayfada, sürprizsiz."
+      }
+    },
+    "cta": "Projen netleştiyse teklif formunu doldur"
   }
 }

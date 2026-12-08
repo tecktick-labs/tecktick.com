@@ -13,7 +13,7 @@
  */
 export type AnalyticsEvents = {
   /** Talep formu başarıyla gönderildi; `form` Netlify form adıdır */
-  generate_lead: { form: 'contact'; subject?: string }
+  generate_lead: { form: 'contact' | 'quote'; subject?: string }
   /** Kartvizit sayfasında bir eylem seçildi; `card` kartvizit kimliğidir */
   card_action: { card: string; action: 'call' | 'email' | 'save' | 'website' }
 }

@@ -98,6 +98,7 @@ veya `productPath(id)` kullanılır.
 | `/about` | Hakkımızda (`src/pages/AboutPage.tsx`) |
 | `/insights` | Çalışma notları (`src/pages/InsightsPage.tsx`) |
 | `/contact` | İletişim ve form (`src/pages/ContactPage.tsx`) |
+| `/quote` | Üç adımlı teklif formu (`src/pages/QuotePage.tsx`) |
 | `/card/:personId` | Dijital kartvizit (`src/pages/CardPage.tsx`) |
 | diğer | 404 sayfası (`src/pages/NotFoundPage.tsx`) |
 
@@ -219,7 +220,8 @@ izinleri her zaman kapalıdır.
 
 ### Haberler (çalışma notları)
 `/insights` bir haber akışıdır; her notun kendi sayfası vardır
-(`/insights/<id>`).
+(`/insights/<id>`). Bölümün adı her yerde **Atölyeden**'dir (EN: From the
+workshop); menü, sayfa başlığı ve ana sayfa bu adı kullanır.
 
 **Yeni notlar Markdown ile yazılır** ve onaydan sonra doğrudan `main`e
 gönderilir (PR veya otomasyon yok, Netlify yayınlar). Her not kendi
@@ -234,7 +236,11 @@ src/content/insights/<id>/en.md   ön bilgi: tag, status, title, excerpt + gövd
 `<id>` adreste görünen kısa addır (küçük harf, rakam, tire). İki dil
 birlikte gerekir; eksik alan, geçersiz `project`/`platform` veya hatalı
 tarih derlemeyi durdurur (`src/data/insightPosts.ts`). Gövdede başlık
-(`##`), liste, alıntı, kod ve görsel kullanılabilir.
+(`##`), liste, alıntı, kod ve görsel kullanılabilir. Görseller
+`public/blog/<id>/` altına konur ve `![açıklama](/blog/<id>/dosya.jpg)` ile
+eklenir; `tr.md` ön bilgisine `image: /blog/<id>/dosya.jpg` yazılırsa
+paylaşım görseli olarak da kullanılır. Yeni proje için `InsightProject`
+tipine ve `insightPosts.ts` içindeki `PROJECTS` listesine kayıt girilir.
 
 Aşağıdaki adımlar eski (JSON tabanlı) notlar içindir:
 
@@ -259,11 +265,21 @@ yeniden eskiye bir zaman çizelgesinde akar (`insightsByDate`). İlk açılışt
 5 not görünür, "Daha fazla göster" her tıklamada 5 not daha ekler
 (`PAGE_SIZE`, `InsightsPage.tsx`).
 
-**SEO:** `useDocumentMeta` her sayfada başlık, açıklama, `og:` etiketleri ve
-canonical adresi kurar; not sayfaları ayrıca `useArticleSchema` ile Article
-yapısal verisi yayınlar. Bunlar tarayıcıda çalışır. Arama motorlarının
-JavaScript çalıştırmadan içeriği görmesi gerekiyorsa sonraki adım ön render
-(prerender/SSG) kurmaktır.
+**SEO:** `useDocumentMeta(başlık, açıklama, görsel?)` her sayfada başlık,
+açıklama, `og:` etiketleri, paylaşım görseli ve canonical adresi kurar; not
+sayfaları ayrıca `useArticleSchema` ile Article yapısal verisi yayınlar.
+Derlemede her sayfa `scripts/prerender.mjs` ile HTML olarak basılır, aynı
+etiketler bu HTML'e de yazılır. Başlık vermeyen tek sayfa ana sayfadır ve
+sekmede `meta.homeTitle` görünür. Varsayılan paylaşım görseli
+`public/og-cover.png` (1200x630, `logo.png` ile üretildi).
+
+Netlify'da genel `/* -> /index.html` yönlendirmesi **yoktur**: bütün sayfalar
+basılı olduğu için olmayan adresler `dist/404.html` ile gerçek 404 döner. Yeni
+bir rota eklenirse `getPrerenderRoutes` (`entry-server.tsx`) içine girmelidir,
+yoksa canlıda 404 verir.
+
+`/llms.txt` elle yazılmaz; derlemede veriden ve Türkçe çeviriden üretilir
+(`getLlmsText`, `entry-server.tsx`).
 
 **Sayılar uydurulmaz.** Ana sayfadaki şerit `src/data/site.ts` içindeki
 `siteStats` alanından beslenir (sayılar yalnızca ana sayfada görünür); bu alan
@@ -347,8 +363,12 @@ Yeni ikon gerektiğinde bu sözlüğe aynı kurallarla bir kayıt eklenir.
 ikon kullanılmaz. Ürün logoları bunun dışındadır; onlar `src/assets/` altında
 durur.
 
-### 9. İletişim formu
-Form **Netlify Forms** üzerinden çalışır ve iki parçası vardır:
+### 9. İletişim ve teklif formları
+İki form vardır: `contact` (İletişim) ve `quote` (Teklif al, üç adım: ihtiyaç,
+bütçe ve zaman, iletişim). Teklif seçenekleri `src/data/site.ts` içindeki
+`quoteNeeds`, `quoteBudgets`, `quoteTimelines` dizilerinde, etiketleri
+`quote.*` altındadır. İkisi de **Netlify Forms** üzerinden çalışır ve iki
+parçası vardır:
 
 1. `index.html` içindeki gizli statik form (Netlify derleme sırasında burayı
    tarar). Alan adları React formuyla birebir aynı olmalıdır.
@@ -431,7 +451,9 @@ genişlikte yatay taşma olmadığı kontrol edilir.
 
 ## Dil davranışı
 
-Varsayılan dil **her zaman Türkçe**. Sıra: `?lng=en` sorgu parametresi →
-`localStorage` (`tecktick.lang`) → `<html lang>` (`tr`). Tarayıcı dili bilerek kullanılmaz, çünkü ziyaretçinin
+Varsayılan dil **Türkçe**; İngilizce sayfalar `/en/...` altındadır. İlk
+açılışta sıra: `?lng=en` sorgu parametresi → `localStorage` (`tecktick.lang`)
+→ adresin dili. Tarayıcıya yalnızca o dilin çeviri dosyası ayrı paket olarak
+indirilir (`loadMessages`, `src/i18n.ts`); ön render iki dili birden kullanır. Tarayıcı dili bilerek kullanılmaz, çünkü ziyaretçinin
 dili ne olursa olsun site Türkçe açılır. Üst bardaki TR/EN değiştirici seçimi
 `localStorage` içinde saklar.

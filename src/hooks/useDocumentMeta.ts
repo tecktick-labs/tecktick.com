@@ -2,9 +2,14 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { localizedPath, stripLanguagePath } from '../lib/routes'
 
+/** Varsayılan paylaşım görseli (1200x630); sayfa kendi görselini verebilir */
+export const DEFAULT_SHARE_IMAGE = '/og-cover.png'
+
 export type PrerenderMeta = {
   title?: string
   description?: string
+  /** Kök göreli görsel yolu, örn. /blog/<id>/kapak.jpg */
+  image?: string
   article?: {
     title: string
     description: string
@@ -47,18 +52,20 @@ function setLink(rel: string, href: string, hreflang?: string) {
  * Sekme başlığı, açıklama, paylaşım etiketleri ve canonical adres.
  * Her sayfa yalnızca başlığını ve özetini verir; geri kalanı burada kurulur.
  */
-export function useDocumentMeta(title?: string, description?: string) {
+export function useDocumentMeta(title?: string, description?: string, image?: string) {
   const { t, i18n } = useTranslation()
   const language = i18n.resolvedLanguage ?? i18n.language
 
   if (activePrerenderMeta) {
     activePrerenderMeta.title = title
     activePrerenderMeta.description = description
+    activePrerenderMeta.image = image
   }
 
   useEffect(() => {
     const siteName = t('meta.title')
-    const fullTitle = title ? `${title} — ${siteName}` : siteName
+    // Başlık vermeyen tek sayfa ana sayfadır; arama sonucunda ne yaptığımızı anlatır
+    const fullTitle = title ? `${title} — ${siteName}` : t('meta.homeTitle')
     const text = description ?? t('meta.description')
     const canonicalUrl = window.location.origin + window.location.pathname
     const basePath = stripLanguagePath(window.location.pathname)
@@ -74,6 +81,9 @@ export function useDocumentMeta(title?: string, description?: string) {
     setMeta('meta[property="og:locale"]', 'content', language === 'en' ? 'en_US' : 'tr_TR')
     setMeta('meta[name="twitter:title"]', 'content', fullTitle)
     setMeta('meta[name="twitter:description"]', 'content', text)
+    const imageUrl = window.location.origin + (image ?? DEFAULT_SHARE_IMAGE)
+    setMeta('meta[property="og:image"]', 'content', imageUrl)
+    setMeta('meta[name="twitter:image"]', 'content', imageUrl)
     setLink('canonical', canonicalUrl)
     setLink('alternate', turkishUrl, 'tr')
     setLink('alternate', englishUrl, 'en')
@@ -83,7 +93,7 @@ export function useDocumentMeta(title?: string, description?: string) {
       document.title = siteName
       setMeta('meta[name="description"]', 'content', t('meta.description'))
     }
-  }, [title, description, language, t])
+  }, [title, description, image, language, t])
 }
 
 /**

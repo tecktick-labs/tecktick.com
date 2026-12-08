@@ -7,7 +7,7 @@ import { Footer } from './components/Footer'
 import { CookieConsent } from './components/CookieConsent'
 import { Home } from './pages/Home'
 import { localizedPath, routePath } from './lib/routes'
-import './i18n'
+import { LANGUAGE_STORAGE_KEY, initI18n, loadMessages } from './i18n'
 import './lib/analytics'
 import './styles.css'
 
@@ -44,6 +44,9 @@ const NotFoundPage = lazy(() =>
 )
 const PanelPage = lazy(() =>
   import('./pages/PanelPage').then((m) => ({ default: m.PanelPage })),
+)
+const QuotePage = lazy(() =>
+  import('./pages/QuotePage').then((m) => ({ default: m.QuotePage })),
 )
 const CardPage = lazy(() =>
   import('./pages/CardPage').then((m) => ({ default: m.CardPage })),
@@ -104,6 +107,7 @@ function App() {
             <Route path="/insights" element={<InsightsPage />} />
             <Route path="/insights/:insightId" element={<InsightPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/quote" element={<QuotePage />} />
             <Route path="/legal/:legalId" element={<LegalPage />} />
             <Route path="/card/:personId" element={<CardPage />} />
             <Route path="*" element={<NotFoundPage />} />
@@ -118,11 +122,13 @@ function App() {
 
 const pageUrl = new URL(window.location.href)
 const requestedLanguage = pageUrl.searchParams.get('lng')
-const storedLanguage = localStorage.getItem('tecktick.lang')
+const storedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY)
 const isEnglishUrl = /^\/en(?:\/|$)/.test(pageUrl.pathname)
 const desiredLanguage = requestedLanguage === 'en' || requestedLanguage === 'tr'
   ? requestedLanguage
-  : storedLanguage === 'en' || storedLanguage === 'tr' ? storedLanguage : 'tr'
+  : storedLanguage === 'en' || storedLanguage === 'tr' ? storedLanguage
+  // İlk ziyarette adresin dili geçerlidir; /en/ bağlantısı Türkçeye atılmaz
+  : isEnglishUrl ? 'en' : 'tr'
 
 if (pageUrl.pathname !== routePath('panel') &&
   ((desiredLanguage === 'en' && !isEnglishUrl) || (desiredLanguage === 'tr' && isEnglishUrl) || requestedLanguage)) {
@@ -130,11 +136,18 @@ if (pageUrl.pathname !== routePath('panel') &&
   const target = localizedPath(pageUrl.pathname, desiredLanguage)
   window.location.replace(`${target}${pageUrl.search}${pageUrl.hash}`)
 } else {
-  ReactDOM.createRoot(document.getElementById('root')!).render(
-    <StrictMode>
-      <BrowserRouter basename={isEnglishUrl ? '/en' : undefined}>
-        <App />
-      </BrowserRouter>
-    </StrictMode>,
-  )
+  // Yalnızca adresin dili indirilir; diğer dil hiç yüklenmez.
+  const language = isEnglishUrl ? 'en' : 'tr'
+  localStorage.setItem(LANGUAGE_STORAGE_KEY, language)
+  void loadMessages(language)
+    .then((translation) => initI18n({ [language]: { translation } }, language))
+    .then(() => {
+      ReactDOM.createRoot(document.getElementById('root')!).render(
+        <StrictMode>
+          <BrowserRouter basename={isEnglishUrl ? '/en' : undefined}>
+            <App />
+          </BrowserRouter>
+        </StrictMode>,
+      )
+    })
 }

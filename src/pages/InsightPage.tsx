@@ -19,7 +19,7 @@ export function InsightPage() {
 
   const title = item ? text(item, 'title') : ''
   const summary = item ? text(item, 'excerpt') : undefined
-  useDocumentMeta(title || undefined, summary)
+  useDocumentMeta(title || undefined, summary, item?.image)
   useArticleSchema(
     item ? { title, description: summary ?? '', date: item.date } : undefined,
   )

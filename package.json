@@ -15,7 +15,6 @@
     "@vitejs/plugin-react": "^5.0.0",
     "firebase": "^12.19.0",
     "i18next": "^26.4.2",
-    "i18next-browser-languagedetector": "^8.2.1",
     "marked": "^18.4.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

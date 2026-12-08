@@ -13,6 +13,7 @@ export type RouteKey =
   | 'panel'
   | 'serviceTopic'
   | 'card'
+  | 'quote'
 
 export type RouteDefinition = {
   key: RouteKey
@@ -30,6 +31,7 @@ export const routes: RouteDefinition[] = [
   { key: 'about', path: '/about', inNav: true, inFooter: true },
   { key: 'insights', path: '/insights', inNav: true, inFooter: true },
   { key: 'contact', path: '/contact', inNav: false, inFooter: true },
+  { key: 'quote', path: '/quote', inNav: false, inFooter: true },
   { key: 'panel', path: '/panel', inNav: false, inFooter: false },
   { key: 'serviceTopic', path: '/services/:topicId', inNav: false, inFooter: false },
   { key: 'card', path: '/card/:personId', inNav: false, inFooter: false },

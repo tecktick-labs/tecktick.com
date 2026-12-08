@@ -4986,3 +4986,137 @@ a.code-string:hover {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   Teklif formu: iletişim sayfasının iskeleti + adım göstergesi
+   ========================================================================== */
+.quote-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--muted-strong);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.quote-progress ol {
+  display: flex;
+  gap: 6px;
+  flex: 0 1 160px;
+}
+
+.quote-progress li {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.quote-progress li.is-done {
+  background: var(--mint);
+}
+
+.quote-step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.quote-step legend {
+  padding: 0;
+  margin-bottom: 4px;
+}
+
+.quote-hint,
+.quote-label {
+  color: var(--muted-strong);
+  font-size: 0.88rem;
+}
+
+.quote-label {
+  color: var(--ink);
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.filter-chips.quote-options {
+  gap: 8px;
+  flex-wrap: wrap;
+  overflow: visible;
+  padding-bottom: 0;
+}
+
+.quote-options .chip {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+}
+
+.quote-foot .btn-outline {
+  order: 0;
+}
+
+.quote-done {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 0;
+}
+
+.quote-done p {
+  color: var(--muted-strong);
+  line-height: 1.6;
+}
+
+.quote-done-icon {
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border-radius: 999px;
+  background: rgba(23, 195, 164, 0.14);
+  color: var(--mint-deep);
+}
+
+.quote-aside {
+  padding: 22px;
+  gap: 16px;
+}
+
+.quote-after {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.quote-after li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  color: var(--muted-strong);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.quote-after strong {
+  display: block;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.quote-after-num {
+  color: var(--mint-deep);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding-top: 2px;
+}
+
+.contact-quote-link {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

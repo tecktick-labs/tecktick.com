@@ -64,7 +64,10 @@ export const markdownInsights: Insight[] = [...byId].map(([id, sources]) => {
   if (!sources.tr || !sources.en) throw new Error(`${id}: tr.md ve en.md birlikte gerekli`)
   const tr = parse(sources.tr.file, sources.tr.raw)
   const en = parse(sources.en.file, sources.en.raw)
-  const { project, platform, date, featured } = tr.meta
+  const { project, platform, date, featured, image } = tr.meta
+  if (image && !/^\/blog\/[a-z0-9-]+\/[\w.-]+\.(jpe?g|png|webp)$/.test(image)) {
+    throw new Error(`${id}: image /blog/<id>/dosya.jpg biçiminde olmalı`)
+  }
   if (!PROJECTS.includes(project as InsightProject)) {
     throw new Error(`${id}: project şunlardan biri olmalı: ${PROJECTS.join(', ')}`)
   }
@@ -79,6 +82,7 @@ export const markdownInsights: Insight[] = [...byId].map(([id, sources]) => {
     platform: platform as InsightPlatform,
     date,
     featured: featured === 'true' || undefined,
+    image: image || undefined,
     text: {
       tr: text(sources.tr.file, tr.meta, tr.body),
       en: text(sources.en.file, en.meta, en.body),

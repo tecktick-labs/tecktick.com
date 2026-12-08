@@ -2,6 +2,7 @@
 project: barbaros
 platform: game
 date: 2026-12-07
+image: /blog/bks-son-gelismeler/yeni-gemiler.jpg
 tag: Barbaros: Kızıl Sakal
 status: Geliştiriliyor
 title: Denizde son birkaç hafta: yeni gemiler, ilk boss ve dalgaların sesi

@@ -52,6 +52,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/contact" />
   </url>
   <url>
+    <loc>https://tecktick.com/quote</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/quote" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/quote" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/quote" />
+  </url>
+  <url>
     <loc>https://tecktick.com/products/anlik-eleman</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -190,7 +198,7 @@
   </url>
   <url>
     <loc>https://tecktick.com/legal/privacy</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/legal/privacy" />
@@ -199,7 +207,7 @@
   </url>
   <url>
     <loc>https://tecktick.com/legal/kvkk</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/legal/kvkk" />
@@ -278,6 +286,14 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/contact" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/contact" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/contact" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/en/quote</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/quote" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/quote" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/quote" />
   </url>
   <url>
     <loc>https://tecktick.com/en/products/anlik-eleman</loc>
@@ -418,7 +434,7 @@
   </url>
   <url>
     <loc>https://tecktick.com/en/legal/privacy</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/legal/privacy" />
@@ -427,7 +443,7 @@
   </url>
   <url>
     <loc>https://tecktick.com/en/legal/kvkk</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/legal/kvkk" />

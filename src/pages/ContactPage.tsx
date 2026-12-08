@@ -1,9 +1,11 @@
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import { Icon } from '../components/Icons'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { contactEmail, contactPhone } from '../data/site'
 import { trackEvent } from '../lib/analytics'
+import { routePath } from '../lib/routes'
 
 const FORM_NAME = 'contact'
 const SUBJECT_KEYS = ['project', 'web', 'app', 'chatbot', 'seo', 'game', 'other'] as const
@@ -174,6 +176,14 @@ export function ContactPage() {
         </section>
 
         <aside className="contact-aside">
+          <div className="contact-detail contact-quote-link">
+            <span className="section-label">{t('nav.quote')}</span>
+            <p>{t('quote.cta')}</p>
+            <Link className="contact-email" to={routePath('quote')}>
+              {t('quote.submit')}
+              <Icon name="arrow" className="btn-icon" />
+            </Link>
+          </div>
           <div className="contact-detail">
             <span className="section-label">{t('contact.emailLabel')}</span>
             <a className="contact-email" href={`mailto:${contactEmail}`}>

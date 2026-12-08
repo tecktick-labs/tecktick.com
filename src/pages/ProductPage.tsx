@@ -14,7 +14,7 @@ export function ProductPage() {
   const product = findProduct(productId)
   const productName = product ? t(`products.items.${product.key}.name`) : ''
   const productSummary = product
-    ? t(`products.items.${product.key}.tagline`)
+    ? t(`products.items.${product.key}.description`)
     : undefined
   useDocumentMeta(productName || undefined, productSummary)
 
