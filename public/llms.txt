@@ -3,7 +3,7 @@
 > Tecktick Labs; web sitesi, mobil uygulama, yapay zekâ destekli chatbot, SEO geliştirmeleri ve özel yazılım çözümleri üreten teknoloji stüdyosu. Teck tick atın, gerisini bize bırakın.
 
 - Web: https://tecktick.com
-- E-posta: account@tecktick.com
+- E-posta: hakan.dursun@tecktick.com
 - Telefon: 0534 317 55 65
 - Teklif formu: https://tecktick.com/quote
 - Motto: Build. Iterate. Evolve.

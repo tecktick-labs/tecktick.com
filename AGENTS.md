@@ -365,8 +365,8 @@ durur.
 
 ### 9. İletişim ve teklif formları
 İki form vardır: `contact` (İletişim) ve `quote` (Teklif al, üç adım: ihtiyaç,
-bütçe ve zaman, iletişim). Teklif seçenekleri `src/data/site.ts` içindeki
-`quoteNeeds`, `quoteBudgets`, `quoteTimelines` dizilerinde, etiketleri
+zaman ve ayrıntı, iletişim). Teklif seçenekleri `src/data/site.ts` içindeki
+`quoteNeeds`, `quoteTimelines` dizilerinde, etiketleri
 `quote.*` altındadır. İkisi de **Netlify Forms** üzerinden çalışır ve iki
 parçası vardır:
 

@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '../components/Icons'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
-import { contactEmail, quoteBudgets, quoteNeeds, quoteSteps, quoteTimelines } from '../data/site'
+import { contactEmail, quoteNeeds, quoteSteps, quoteTimelines } from '../data/site'
 import { trackEvent } from '../lib/analytics'
 
 const FORM_NAME = 'quote'
@@ -16,7 +16,7 @@ const encode = (data: Record<string, string>) =>
     .join('&')
 
 /**
- * Teklif formu: üç kısa adım (ne, bütçe ve zaman, iletişim).
+ * Teklif formu: üç kısa adım (ne, zaman ve ayrıntı, iletişim).
  * İlk iki adım durumda tutulur, gönderimde son adımın alanlarıyla birleşir.
  * Alan adları index.html içindeki gizli "quote" formuyla birebir aynıdır.
  */
@@ -25,13 +25,12 @@ export function QuotePage() {
   useDocumentMeta(t('quote.title'), t('quote.description'))
   const [step, setStep] = useState(0)
   const [needs, setNeeds] = useState<string[]>([])
-  const [budget, setBudget] = useState('')
   const [timeline, setTimeline] = useState('')
   const [details, setDetails] = useState('')
   const [showHint, setShowHint] = useState(false)
   const [status, setStatus] = useState<Status>('idle')
 
-  const stepValid = step === 0 ? needs.length > 0 : step === 1 ? Boolean(budget && timeline) : true
+  const stepValid = step === 0 ? needs.length > 0 : step === 1 ? Boolean(timeline) : true
 
   const toggleNeed = (key: string) =>
     setNeeds((current) => current.includes(key) ? current.filter((item) => item !== key) : [...current, key])
@@ -55,7 +54,6 @@ export function QuotePage() {
     const payload: Record<string, string> = {
       'form-name': FORM_NAME,
       needs: needs.join(', '),
-      budget,
       timeline,
       details,
     }
@@ -141,21 +139,6 @@ export function QuotePage() {
               {step === 1 && (
                 <fieldset className="quote-step">
                   <legend className="contact-form-title">{t('quote.steps.scope')}</legend>
-                  <span className="quote-label">{t('quote.budget')}</span>
-                  <div className="filter-chips quote-options" role="radiogroup" aria-label={t('quote.budget')}>
-                    {quoteBudgets.map((key) => (
-                      <button
-                        key={key}
-                        type="button"
-                        role="radio"
-                        className={`chip${budget === key ? ' is-active' : ''}`}
-                        aria-checked={budget === key}
-                        onClick={() => setBudget(key)}
-                      >
-                        {t(`quote.budgets.${key}`)}
-                      </button>
-                    ))}
-                  </div>
                   <span className="quote-label">{t('quote.timeline')}</span>
                   <div className="filter-chips quote-options" role="radiogroup" aria-label={t('quote.timeline')}>
                     {quoteTimelines.map((key) => (

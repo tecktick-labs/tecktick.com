@@ -574,11 +574,10 @@ export function findLegalPage(id: string | undefined) {
  * İhtiyaç etiketleri iletişim formunun konu listesini (contact.form.subjects) paylaşır.
  */
 export const quoteNeeds = ['web', 'app', 'chatbot', 'project', 'seo', 'game', 'other'] as const
-export const quoteBudgets = ['small', 'medium', 'large', 'xlarge', 'unsure'] as const
 export const quoteTimelines = ['asap', 'quarter', 'half', 'flexible'] as const
 export const quoteSteps = ['read', 'call', 'offer'] as const
 
-export const contactEmail = 'account@tecktick.com'
+export const contactEmail = 'hakan.dursun@tecktick.com'
 
 /** Görünen biçim ve tel: bağlantısı için ham numara */
 export const contactPhone = {

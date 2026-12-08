@@ -814,7 +814,7 @@
     "updated": "Last updated",
     "navLabel": "Legal documents",
     "backToHome": "Back to home",
-    "contactNote": "For questions about these documents, write to account@tecktick.com.",
+    "contactNote": "For questions about these documents, write to hakan.dursun@tecktick.com.",
     "pages": {
       "privacy": {
         "title": "Privacy Policy",
@@ -824,7 +824,7 @@
             "heading": "Who we are",
             "body": [
               "Tecktick Labs is a technology studio based in Istanbul. On this site we present our own products and the work we build for clients.",
-              "Tecktick Labs is the data controller. You can reach us at account@tecktick.com."
+              "Tecktick Labs is the data controller. You can reach us at hakan.dursun@tecktick.com."
             ]
           },
           {
@@ -838,7 +838,7 @@
               "Email address (optional)",
               "Company or project name (optional)",
               "The subject you select and the content of your message (contact form)",
-              "The services you select, approximate budget and timing, and your project description (quote form)"
+              "The services you select, when you want to start and your project description (quote form)"
             ]
           },
           {
@@ -867,7 +867,7 @@
             "heading": "Your rights",
             "body": [
               "You have the right to access, correct and delete your personal data, and to object to processing. Details are on our data protection notice page.",
-              "Send your requests to account@tecktick.com."
+              "Send your requests to hakan.dursun@tecktick.com."
             ]
           },
           {
@@ -891,7 +891,7 @@
           {
             "heading": "Data controller",
             "body": [
-              "The data controller is Tecktick Labs. Contact address: account@tecktick.com"
+              "The data controller is Tecktick Labs. Contact address: hakan.dursun@tecktick.com"
             ]
           },
           {
@@ -902,7 +902,7 @@
             "items": [
               "Identity data: name and surname",
               "Contact data: phone number and email address (optional)",
-              "Transaction data: the company or project name, subject, message, selected services, approximate budget and timing you enter in the contact or quote form",
+              "Transaction data: the company or project name, subject, message, selected services and preferred start time you enter in the contact or quote form",
               "Usage and security data: pages you visit, device and browser type, and approximate location derived from your IP address. The analytics cookie is written only if you consent."
             ]
           },
@@ -953,7 +953,7 @@
           {
             "heading": "How to apply",
             "body": [
-              "Send your requests to account@tecktick.com with information confirming your identity. Applications are concluded within thirty days at the latest."
+              "Send your requests to hakan.dursun@tecktick.com with information confirming your identity. Applications are concluded within thirty days at the latest."
             ]
           }
         ]
@@ -1127,24 +1127,16 @@
     "kicker": "Get a quote",
     "title": "Get a quote",
     "heading": "Tell us about your project,\nwe will come back with a clear quote.",
-    "lead": "Three short steps, two minutes. Tell us what you need, your budget and your timing; we will take it from there.",
+    "lead": "Three short steps, two minutes. Tell us what you need and when you want to start; we will take it from there.",
     "description": "Request a quote for a website, mobile app, AI assistant or custom software in three steps; Tecktick Labs replies the same day.",
     "stepOf": "Step {{current}} of {{total}}",
     "steps": {
       "needs": "What would you like us to build?",
-      "scope": "Budget and timing",
+      "scope": "Timing and details",
       "contact": "How can we reach you?"
     },
     "multiHint": "You can pick more than one.",
-    "budget": "Approximate budget",
     "timeline": "When would you like to start?",
-    "budgets": {
-      "small": "Under ₺50,000",
-      "medium": "₺50,000 – 150,000",
-      "large": "₺150,000 – 500,000",
-      "xlarge": "Over ₺500,000",
-      "unsure": "Not sure yet"
-    },
     "timelines": {
       "asap": "Right away",
       "quarter": "Within 1–3 months",
@@ -1155,7 +1147,7 @@
     "detailsPlaceholder": "What do you want to build? Is there a site or app you like as an example?",
     "missing": {
       "0": "Pick at least one option to continue.",
-      "1": "Pick a budget and timing to continue.",
+      "1": "Pick a timing to continue.",
       "2": "Enter your name and phone."
     },
     "back": "Back",

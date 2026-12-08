@@ -814,7 +814,7 @@
     "updated": "Son güncelleme",
     "navLabel": "Yasal metinler",
     "backToHome": "Ana sayfaya dön",
-    "contactNote": "Bu metinlerle ilgili sorularınız için account@tecktick.com adresine yazabilirsiniz.",
+    "contactNote": "Bu metinlerle ilgili sorularınız için hakan.dursun@tecktick.com adresine yazabilirsiniz.",
     "pages": {
       "privacy": {
         "title": "Gizlilik Politikası",
@@ -824,7 +824,7 @@
             "heading": "Kim olduğumuz",
             "body": [
               "Tecktick Labs, İstanbul merkezli bir teknoloji stüdyosudur. Bu sitede kendi ürünlerimizi ve müşterilerimiz için geliştirdiğimiz işleri tanıtıyoruz.",
-              "Veri sorumlusu Tecktick Labs'tır. Bize account@tecktick.com adresinden ulaşabilirsiniz."
+              "Veri sorumlusu Tecktick Labs'tır. Bize hakan.dursun@tecktick.com adresinden ulaşabilirsiniz."
             ]
           },
           {
@@ -838,7 +838,7 @@
               "E-posta adresi (isteğe bağlı)",
               "Şirket veya proje adı (isteğe bağlı)",
               "Seçtiğiniz konu başlığı ve mesajınızın içeriği (iletişim formu)",
-              "Seçtiğiniz hizmetler, yaklaşık bütçe ve zaman aralığı ile proje açıklamanız (teklif formu)"
+              "Seçtiğiniz hizmetler, başlamak istediğiniz zaman ve proje açıklamanız (teklif formu)"
             ]
           },
           {
@@ -867,7 +867,7 @@
             "heading": "Haklarınız",
             "body": [
               "Kişisel verilerinize erişme, düzeltme, silme ve işlemeye itiraz etme haklarınız vardır. Ayrıntılar için KVKK Aydınlatma Metni sayfamıza bakabilirsiniz.",
-              "Taleplerinizi account@tecktick.com adresine iletebilirsiniz."
+              "Taleplerinizi hakan.dursun@tecktick.com adresine iletebilirsiniz."
             ]
           },
           {
@@ -891,7 +891,7 @@
           {
             "heading": "Veri sorumlusu",
             "body": [
-              "Veri sorumlusu Tecktick Labs'tır. İletişim adresi: account@tecktick.com"
+              "Veri sorumlusu Tecktick Labs'tır. İletişim adresi: hakan.dursun@tecktick.com"
             ]
           },
           {
@@ -902,7 +902,7 @@
             "items": [
               "Kimlik bilgisi: ad ve soyad",
               "İletişim bilgisi: telefon numarası ve e-posta adresi (isteğe bağlı)",
-              "Müşteri işlem bilgisi: iletişim veya teklif formuna yazdığınız şirket veya proje adı, konu başlığı, mesaj içeriği, seçtiğiniz hizmetler, yaklaşık bütçe ve zaman aralığı",
+              "Müşteri işlem bilgisi: iletişim veya teklif formuna yazdığınız şirket veya proje adı, konu başlığı, mesaj içeriği, seçtiğiniz hizmetler ve başlamak istediğiniz zaman",
               "İşlem güvenliği ve kullanım bilgisi: ziyaret ettiğiniz sayfalar, cihaz ve tarayıcı türü, IP adresinden çıkarılan yaklaşık konum. Analiz çerezi yalnızca onay verirseniz yazılır."
             ]
           },
@@ -953,7 +953,7 @@
           {
             "heading": "Başvuru yolu",
             "body": [
-              "Taleplerinizi account@tecktick.com adresine, kimliğinizi doğrulayacak bilgilerle birlikte iletebilirsiniz. Başvurular en geç otuz gün içinde sonuçlandırılır."
+              "Taleplerinizi hakan.dursun@tecktick.com adresine, kimliğinizi doğrulayacak bilgilerle birlikte iletebilirsiniz. Başvurular en geç otuz gün içinde sonuçlandırılır."
             ]
           }
         ]
@@ -1127,24 +1127,16 @@
     "kicker": "Teklif al",
     "title": "Teklif al",
     "heading": "Projeni anlat,\nnet bir teklifle dönelim.",
-    "lead": "Üç kısa adım, iki dakika. Ne istediğini, bütçeni ve zamanını bilelim; gerisini biz netleştirelim.",
+    "lead": "Üç kısa adım, iki dakika. Ne istediğini ve ne zaman başlamak istediğini bilelim; gerisini biz netleştirelim.",
     "description": "Web sitesi, mobil uygulama, yapay zekâ asistanı veya özel yazılım için üç adımda teklif iste; Tecktick Labs aynı gün dönüş yapar.",
     "stepOf": "Adım {{current}} / {{total}}",
     "steps": {
       "needs": "Ne yaptırmak istiyorsun?",
-      "scope": "Bütçe ve zaman",
+      "scope": "Zaman ve ayrıntı",
       "contact": "Sana nasıl ulaşalım?"
     },
     "multiHint": "Birden fazla seçebilirsin.",
-    "budget": "Yaklaşık bütçe",
     "timeline": "Ne zaman başlamak istersin?",
-    "budgets": {
-      "small": "50.000 ₺ altı",
-      "medium": "50.000 – 150.000 ₺",
-      "large": "150.000 – 500.000 ₺",
-      "xlarge": "500.000 ₺ üzeri",
-      "unsure": "Henüz bilmiyorum"
-    },
     "timelines": {
       "asap": "Hemen",
       "quarter": "1–3 ay içinde",
@@ -1155,7 +1147,7 @@
     "detailsPlaceholder": "Ne kurmak istiyorsun, örnek aldığın bir site ya da uygulama var mı?",
     "missing": {
       "0": "Devam etmek için en az bir seçenek işaretle.",
-      "1": "Devam etmek için bütçe ve zaman seç.",
+      "1": "Devam etmek için bir zaman seç.",
       "2": "Adını ve telefonunu yaz."
     },
     "back": "Geri",
