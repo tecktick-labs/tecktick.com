@@ -144,9 +144,12 @@ başlığın yanına açıklama paragrafı veya bağlantı konmaz. Liste içeren
 bölümün (hizmetler, ürünler, atölye) altında ortalanmış tek bir "Tümünü gör"
 butonu durur (`SectionMore`, `common.viewAll`).
 
-**Menü:** Hizmetler ve Projeler öğelerinin üzerine gelince alt menü açılır
-(`submenus`, `Header.tsx`); hizmetler kendi sayfalarına, projeler filtreli
-listeye gider. Mobilde alt menüler girintili liste olarak görünür.
+**Menü:** Hizmetler ve Projeler öğelerinin üzerine gelince üst barın altında
+tam genişlikte tek bir panel açılır (`.mega`, `Header.tsx`); aynı anda yalnız
+bir panel açık kalır, sayfa değişince ve Esc ile kapanır. Hizmetler panelinde
+beş hizmet sayfası, Projeler panelinde seçili işlerin kendi sayfaları durur
+(`navProducts`, `src/data/site.ts`). Mobilde aynı bağlantılar girintili liste
+olarak görünür (`.nav-sublist`).
 
 **Teknik vitrin:** ana sayfada Hero'nun hemen altında `TechShowcase` durur.
 Beş hizmet sekmesi, terminal görünümünde satır satır yazılan komut, üç adım ve

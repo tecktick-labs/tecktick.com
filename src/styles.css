@@ -433,14 +433,12 @@ span.product-icon::after,
 }
 
 .nav a.nav-link:hover,
-.nav-item.has-menu:hover > a.nav-link,
-.nav-item.has-menu:focus-within > a.nav-link {
+.nav a.nav-link.is-open {
   color: var(--ink);
 }
 
 .nav a.nav-link:hover::after,
-.nav-item.has-menu:hover > a.nav-link::after,
-.nav-item.has-menu:focus-within > a.nav-link::after,
+.nav a.nav-link.is-open::after,
 .nav a.nav-link.is-active::after {
   transform: scaleX(1);
 }
@@ -456,79 +454,128 @@ span.product-icon::after,
   transition: transform 200ms ease;
 }
 
-.nav-item {
-  position: relative;
-}
-
-.nav-item.has-menu:hover .nav-chevron,
-.nav-item.has-menu:focus-within .nav-chevron {
+.nav a.nav-link.is-open .nav-chevron {
   transform: rotate(180deg);
 }
 
-/* Alt menü: üzerine gelince veya klavyeyle odaklanınca açılır */
-.nav-menu {
+/* Mobil menüdeki girintili alt liste; geniş ekranda panel kullanılır */
+.nav-sublist {
+  display: none;
+}
+
+/* Tam genişlikte açılır panel: üst barın altına iner, aynı anda tek panel açık */
+.topbar.has-panel {
+  border-bottom-color: var(--line-soft);
+  background: #fff;
+}
+
+.mega {
   position: absolute;
   top: 100%;
-  left: 50%;
-  z-index: 50;
-  width: 260px;
-  padding-top: 10px;
+  right: 0;
+  left: 0;
+  z-index: 45;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  box-shadow: 0 30px 60px rgba(13, 17, 19, 0.08);
   opacity: 0;
   visibility: hidden;
-  transform: translate(-50%, 6px);
-  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+  transform: translateY(-6px);
+  transition: opacity 180ms ease, transform 180ms ease, visibility 0s linear 180ms;
 }
 
-.nav-menu.is-wide {
-  width: 400px;
-}
-
-.nav-item.has-menu:hover .nav-menu,
-.nav-item.has-menu:focus-within .nav-menu {
+.mega.is-open {
   opacity: 1;
   visibility: visible;
-  transform: translate(-50%, 0);
+  transform: none;
+  transition: opacity 180ms ease, transform 180ms ease, visibility 0s;
 }
 
-.nav-menu > ul {
+.mega-inner {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 40px;
+  width: var(--shell);
+  margin: 0 auto;
+  padding: 28px 0 32px;
+}
+
+.mega-intro {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  border: 1px solid var(--line);
-  border-bottom: 0;
-  border-radius: var(--radius-md) var(--radius-md) 0 0;
-  padding: 8px;
-  background: #fff;
-  box-shadow: 0 24px 48px rgba(13, 17, 19, 0.1);
+  align-items: flex-start;
+  gap: 12px;
+  border-right: 1px solid var(--line-soft);
+  padding-right: 32px;
 }
 
-.nav-menu > ul a {
+.mega-intro p {
+  margin: 0;
+  color: var(--muted-strong);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.mega-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.mega-all:hover {
+  color: var(--mint-deep);
+}
+
+.mega-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mega-grid a {
   display: flex;
   align-items: flex-start;
   gap: 12px;
+  height: 100%;
   border-radius: var(--radius-sm);
-  padding: 10px;
+  padding: 12px;
   color: var(--ink);
   transition: background 160ms ease;
 }
 
-.nav-menu > ul a:hover {
+.mega-grid a:hover,
+.mega-grid a:focus-visible {
   background: var(--surface);
+}
+
+.mega-grid .product-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
 }
 
 .nav-menu-icon {
   display: grid;
   flex: none;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-sm);
   background: var(--surface-2);
   color: var(--ink);
   transition: background 160ms ease, color 160ms ease;
 }
 
-.nav-menu > ul a:hover .nav-menu-icon {
+.mega-grid a:hover .nav-menu-icon {
   background: var(--ink);
   color: var(--mint);
 }
@@ -538,40 +585,26 @@ span.product-icon::after,
   height: 18px;
 }
 
-.nav-menu-text {
+.mega-text {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   padding-top: 1px;
 }
 
-.nav-menu-text strong {
-  font-size: 0.86rem;
+.mega-text strong {
+  font-size: 0.88rem;
   font-weight: 600;
 }
 
-.nav-menu-text small {
+.mega-text small {
+  display: -webkit-box;
+  overflow: hidden;
   color: var(--muted-strong);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   line-height: 1.45;
-}
-
-.nav-menu-all {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border: 1px solid var(--line);
-  border-radius: 0 0 var(--radius-md) var(--radius-md);
-  padding: 11px 18px;
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 0.8rem;
-  font-weight: 600;
-  box-shadow: 0 24px 48px rgba(13, 17, 19, 0.1);
-}
-
-.nav-menu-all:hover {
-  color: var(--mint-deep);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .nav-cta {
@@ -1634,43 +1667,41 @@ span.product-icon::after,
     display: none;
   }
 
-  /* Dar ekranda alt menüler açık ve girintili listelenir */
-  .nav-menu,
-  .nav-menu.is-wide {
-    position: static;
-    width: auto;
-    padding: 0 0 4px 14px;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
+  .mega {
+    display: none;
   }
 
-  .nav-item.has-menu:hover .nav-menu,
-  .nav-item.has-menu:focus-within .nav-menu {
-    transform: none;
-  }
-
-  .nav-menu > ul {
-    border: 0;
+  /* Dar ekranda alt bağlantılar açık ve girintili listelenir */
+  .nav-sublist {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0 0 6px 14px;
     border-left: 1px solid var(--line);
-    border-radius: 0;
     padding: 0 0 0 8px;
-    box-shadow: none;
+    list-style: none;
   }
 
-  .nav-menu > ul a {
+  .nav-sublist a {
+    display: flex;
     align-items: center;
-    padding: 7px 8px;
+    gap: 10px;
+    border-radius: var(--radius-sm);
+    padding: 6px 8px;
+    color: var(--ink);
+    font-size: 0.84rem;
   }
 
-  .nav-menu-icon {
+  .nav-sublist .nav-menu-icon,
+  .nav-sublist .product-icon {
     width: 28px;
     height: 28px;
+    border-radius: 7px;
   }
 
-  .nav-menu-text small,
-  .nav-menu-all {
-    display: none;
+  .nav-sublist .nav-menu-icon svg {
+    width: 16px;
+    height: 16px;
   }
 
   .nav .nav-cta {

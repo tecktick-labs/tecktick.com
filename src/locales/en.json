@@ -1460,5 +1460,17 @@
         }
       }
     }
+  },
+  "navMenu": {
+    "services": {
+      "title": "Services",
+      "lead": "End-to-end software for your business: web, mobile, automation, AI and search visibility.",
+      "all": "All services"
+    },
+    "products": {
+      "title": "Work",
+      "lead": "A selection of work we have shipped. Each page explains the problem, the solution and the result.",
+      "all": "All work"
+    }
   }
 }

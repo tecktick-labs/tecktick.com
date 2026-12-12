@@ -410,6 +410,20 @@ export const homeProducts = HOME_PRODUCT_IDS.map((id) => findProduct(id)).filter
   (product): product is Product => product !== undefined,
 )
 
+/** Menüdeki Projeler açılır panelinde görünen işler; her biri kendi sayfasını açar */
+const NAV_PRODUCT_IDS = [
+  'anlik-eleman',
+  'sigortamobil',
+  'askadro-vip',
+  'girisim-akademi-whatsapp',
+  'ai-asistan-platformu',
+  'kurufasulyem',
+] as const
+
+export const navProducts = NAV_PRODUCT_IDS.map((id) => findProduct(id)).filter(
+  (product): product is Product => product !== undefined,
+)
+
 /** Hero'daki telefon çiziminde görünen gerçek ürünler, bu sırayla */
 const HERO_PHONE_PRODUCT_IDS = ['anlik-eleman', 'sigortamobil', 'askadro-vip'] as const
 

@@ -1460,5 +1460,17 @@
         }
       }
     }
+  },
+  "navMenu": {
+    "services": {
+      "title": "Hizmetler",
+      "lead": "İşletmenize uçtan uca yazılım: web, mobil, otomasyon, yapay zekâ ve arama görünürlüğü.",
+      "all": "Tüm hizmetler"
+    },
+    "products": {
+      "title": "Projeler",
+      "lead": "Yayına aldığımız işlerden seçmeler. Her birinin sorun, çözüm ve sonucunu kendi sayfasında anlatıyoruz.",
+      "all": "Tüm projeler"
+    }
   }
 }
