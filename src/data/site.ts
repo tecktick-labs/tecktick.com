@@ -654,8 +654,8 @@ export const homeInsights = insightsByDate.slice(0, HOME_INSIGHT_LIMIT)
  * her sayfanın bölümleri orada dizi olarak tutulur.
  */
 export const legalPages = [
-  { id: 'privacy', key: 'privacy', updated: '2026-12-08' },
-  { id: 'kvkk', key: 'kvkk', updated: '2026-12-08' },
+  { id: 'privacy', key: 'privacy', updated: '2026-12-12' },
+  { id: 'kvkk', key: 'kvkk', updated: '2026-12-12' },
   { id: 'cookies', key: 'cookies', updated: '2026-10-07' },
 ] as const
 
@@ -678,6 +678,15 @@ export const contactPhone = {
   display: '0534 317 55 65',
   href: 'tel:+905343175565',
 }
+
+/**
+ * WhatsApp: aynı numara. Hazır mesaj metni çeviri dosyasındadır
+ * (whatsapp.message), bağlantı whatsAppUrl(metin) ile kurulur.
+ */
+export const contactWhatsApp = '905343175565'
+
+export const whatsAppUrl = (text?: string) =>
+  `https://wa.me/${contactWhatsApp}${text ? `?text=${encodeURIComponent(text)}` : ''}`
 
 /**
  * Dijital kartvizitler: /card/<id> (QR kodları bu adrese yönlenir).

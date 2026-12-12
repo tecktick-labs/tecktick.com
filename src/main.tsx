@@ -5,6 +5,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { CookieConsent } from './components/CookieConsent'
+import { WhatsAppButton } from './components/WhatsAppButton'
 import { Home } from './pages/Home'
 import { localizedPath, routePath, stripLanguagePath } from './lib/routes'
 import { LANGUAGE_STORAGE_KEY, initI18n, loadMessages } from './i18n'
@@ -119,7 +120,8 @@ function App() {
         </Suspense>
       </main>
       <Footer />
-      <CookieConsent />
+      <WhatsAppButton />
+          <CookieConsent />
     </div>
   )
 }

@@ -7,6 +7,7 @@ import en from './locales/en.json'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { CookieConsent } from './components/CookieConsent'
+import { WhatsAppButton } from './components/WhatsAppButton'
 import { Home } from './pages/Home'
 import { ProductsPage } from './pages/ProductsPage'
 import { ProductPage } from './pages/ProductPage'
@@ -127,6 +128,7 @@ export function renderRoute(url: string) {
             </Suspense>
           </main>
           <Footer />
+          <WhatsAppButton />
           <CookieConsent />
         </div>
         )}

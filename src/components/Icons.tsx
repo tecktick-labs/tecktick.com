@@ -139,6 +139,14 @@ const paths: Record<string, ReactNode> = {
       <path d="M17.5 13h.01" />
     </>
   ),
+  /* WhatsApp: konuşma balonu içinde ahize, aynı çizgi dilinde */
+  whatsapp: (
+    <>
+      <path d="M3.5 20.5 4.8 16A8.5 8.5 0 1 1 8 19.2Z" />
+      <path d="M9 8.6c0-.5.4-.9.9-.9h.6l1 2.2-.8.9a5.6 5.6 0 0 0 2.5 2.5l.9-.8 2.2 1v.6c0 .5-.4.9-.9.9A6.4 6.4 0 0 1 9 8.6Z" />
+    </>
+  ),
+  chevronDown: <path d="m6 9 6 6 6-6" />,
   spark: (
     <>
       <path d="M12 3v18" />

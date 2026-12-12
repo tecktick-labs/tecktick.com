@@ -1,5 +1,5 @@
 // logo.png'nin 256px webp kopyası (107 KB yerine 6 KB); kaynak yine kökteki logo.png
-import logoUrl from '../assets/logo-256.webp'
+import logoUrl from '../assets/logo-512.webp'
 
 type LogoProps = {
   className?: string

@@ -3,12 +3,11 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Icon } from '../components/Icons'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
-import { contactEmail, contactPhone } from '../data/site'
+import { contactEmail, contactPhone, whatsAppUrl } from '../data/site'
 import { trackEvent } from '../lib/analytics'
 import { routePath } from '../lib/routes'
 
 const FORM_NAME = 'contact'
-const SUBJECT_KEYS = ['project', 'web', 'app', 'chatbot', 'seo', 'game', 'other'] as const
 
 type Status = 'idle' | 'sending' | 'success' | 'error'
 
@@ -40,10 +39,7 @@ export function ContactPage() {
       })
       if (!response.ok) throw new Error(String(response.status))
       setStatus('success')
-      trackEvent('generate_lead', {
-        form: FORM_NAME,
-        subject: String(data.get('subject') ?? ''),
-      })
+      trackEvent('generate_lead', { form: FORM_NAME })
       form.reset()
     } catch {
       setStatus('error')
@@ -51,155 +47,138 @@ export function ContactPage() {
   }
 
   return (
-    <div className="page contact-page">
-      <header className="page-head">
+    <div className="page contact-page is-centered">
+      <header className="page-head is-centered">
         <p className="kicker">{t('contact.kicker')}</p>
         <h1 className="multiline">{t('contact.title')}</h1>
         <p className="page-lead">{t('contact.text')}</p>
       </header>
 
-      <div className="contact-layout">
-        <section className="contact-form-card">
-          <h2 className="contact-form-title">{t('contact.form.title')}</h2>
+      {/* Form kod editörü penceresi gibi görünür; alanlar satır satır */}
+      <section className="dev-window" aria-labelledby="contact-form-title">
+        <div className="dev-window-bar">
+          <span className="code-card-dots" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
+          <span className="dev-window-tab">{t('contact.code.file')}</span>
+          <h2 className="visually-hidden" id="contact-form-title">{t('contact.form.title')}</h2>
+        </div>
 
-          <form
-            name={FORM_NAME}
-            method="post"
-            data-netlify="true"
-            data-netlify-honeypot="bot-field"
-            onSubmit={handleSubmit}
-            noValidate={false}
-          >
-            <input type="hidden" name="form-name" value={FORM_NAME} />
-            <p className="hidden-field">
-              <label>
-                <input name="bot-field" tabIndex={-1} autoComplete="off" />
-              </label>
-            </p>
-
-            <div className="field-row">
-              <label className="field">
-                <span>{t('contact.form.name')}</span>
-                <input
-                  type="text"
-                  name="name"
-                  required
-                  autoComplete="name"
-                  placeholder={t('contact.form.namePlaceholder')}
-                />
-              </label>
-              <label className="field">
-                <span>{t('contact.form.phone')}</span>
-                <input
-                  type="tel"
-                  name="phone"
-                  required
-                  autoComplete="tel"
-                  inputMode="tel"
-                  placeholder={t('contact.form.phonePlaceholder')}
-                />
-              </label>
-            </div>
-
-            <div className="field-row">
-              <label className="field">
-                <span>
-                  {t('contact.form.email')}
-                  <i>{t('contact.form.optional')}</i>
-                </span>
-                <input
-                  type="email"
-                  name="email"
-                  autoComplete="email"
-                  placeholder={t('contact.form.emailPlaceholder')}
-                />
-              </label>
-              <label className="field">
-                <span>
-                  {t('contact.form.company')}
-                  <i>{t('contact.form.optional')}</i>
-                </span>
-                <input
-                  type="text"
-                  name="company"
-                  autoComplete="organization"
-                  placeholder={t('contact.form.companyPlaceholder')}
-                />
-              </label>
-            </div>
-
-            <label className="field">
-              <span>{t('contact.form.subject')}</span>
-              <select name="subject" defaultValue="project">
-                {SUBJECT_KEYS.map((key) => (
-                  <option key={key} value={key}>
-                    {t(`contact.form.subjects.${key}`)}
-                  </option>
-                ))}
-              </select>
+        <form
+          className="dev-form"
+          name={FORM_NAME}
+          method="post"
+          data-netlify="true"
+          data-netlify-honeypot="bot-field"
+          onSubmit={handleSubmit}
+        >
+          <input type="hidden" name="form-name" value={FORM_NAME} />
+          <p className="hidden-field">
+            <label>
+              <input name="bot-field" tabIndex={-1} autoComplete="off" />
             </label>
+          </p>
 
-            <label className="field">
-              <span>{t('contact.form.message')}</span>
-              <textarea
-                name="message"
-                rows={6}
-                required
-                placeholder={t('contact.form.messagePlaceholder')}
-              />
-            </label>
+          <p className="dev-comment" aria-hidden="true">{t('contact.code.comment')}</p>
 
-            <div className="form-foot">
-              <button
-                className="btn btn-dark"
-                type="submit"
-                disabled={status === 'sending'}
-              >
-                {status === 'sending'
-                  ? t('contact.form.sending')
-                  : t('contact.form.submit')}
-                <Icon name="arrow" className="btn-icon" />
-              </button>
+          <label className="dev-line">
+            <span className="dev-key">
+              {t('contact.code.name')}
+              <span className="visually-hidden"> {t('contact.form.name')}</span>
+            </span>
+            <input
+              type="text"
+              name="name"
+              required
+              autoComplete="name"
+              placeholder={t('contact.form.namePlaceholder')}
+            />
+          </label>
 
-              {status === 'success' && (
-                <p className="form-note is-success" role="status">
-                  {t('contact.form.success')}
-                </p>
-              )}
-              {status === 'error' && (
-                <p className="form-note is-error" role="alert">
-                  {t('contact.form.error')}
-                </p>
-              )}
-            </div>
-          </form>
-        </section>
+          <label className="dev-line">
+            <span className="dev-key">
+              {t('contact.code.phone')}
+              <span className="visually-hidden"> {t('contact.form.phone')}</span>
+            </span>
+            <input
+              type="tel"
+              name="phone"
+              required
+              autoComplete="tel"
+              inputMode="tel"
+              placeholder={t('contact.form.phonePlaceholder')}
+            />
+          </label>
 
-        <aside className="contact-aside">
-          <div className="contact-detail contact-quote-link">
-            <span className="section-label">{t('nav.quote')}</span>
-            <p>{t('quote.cta')}</p>
-            <Link className="contact-email" to={routePath('quote')}>
-              {t('quote.submit')}
+          <label className="dev-line is-block">
+            <span className="dev-key">
+              {t('contact.code.message')}
+              <span className="visually-hidden"> {t('contact.form.message')}</span>
+            </span>
+            <textarea
+              name="message"
+              rows={5}
+              required
+              placeholder={t('contact.form.messagePlaceholder')}
+            />
+          </label>
+
+          <div className="dev-actions">
+            <button className="dev-submit" type="submit" disabled={status === 'sending'}>
+              {status === 'sending' ? t('contact.form.sending') : t('contact.code.submit')}
               <Icon name="arrow" className="btn-icon" />
-            </Link>
+            </button>
+            {status === 'success' && (
+              <p className="dev-status is-success" role="status">{t('contact.form.success')}</p>
+            )}
+            {status === 'error' && (
+              <p className="dev-status is-error" role="alert">{t('contact.form.error')}</p>
+            )}
           </div>
-          <div className="contact-detail">
-            <span className="section-label">{t('contact.emailLabel')}</span>
-            <a className="contact-email" href={`mailto:${contactEmail}`}>
-              {contactEmail}
-              <Icon name="arrow" className="btn-icon" />
-            </a>
-          </div>
-          <div className="contact-detail">
-            <span className="section-label">{t('contact.phoneLabel')}</span>
-            <a className="contact-email" href={contactPhone.href}>
-              {contactPhone.display}
-              <Icon name="arrow" className="btn-icon" />
-            </a>
-          </div>
-        </aside>
-      </div>
+        </form>
+      </section>
+
+      {/* Hızlı yollar: WhatsApp, telefon, e-posta, teklif formu */}
+      <ul className="contact-quick">
+        <li>
+          <a href={whatsAppUrl(t('whatsapp.message'))} target="_blank" rel="noreferrer" className="is-primary">
+            <Icon name="whatsapp" />
+            <span>
+              <strong>{t('contact.quick.whatsapp')}</strong>
+              <small>{contactPhone.display}</small>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href={contactPhone.href}>
+            <Icon name="phone" />
+            <span>
+              <strong>{t('contact.quick.call')}</strong>
+              <small>{contactPhone.display}</small>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${contactEmail}`}>
+            <Icon name="mail" />
+            <span>
+              <strong>{t('contact.emailLabel')}</strong>
+              <small>{contactEmail}</small>
+            </span>
+          </a>
+        </li>
+        <li>
+          <Link to={routePath('quote')}>
+            <Icon name="rocket" />
+            <span>
+              <strong>{t('nav.quote')}</strong>
+              <small>{t('contact.quick.quote')}</small>
+            </span>
+          </Link>
+        </li>
+      </ul>
     </div>
   )
 }

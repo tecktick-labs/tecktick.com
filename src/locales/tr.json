@@ -685,19 +685,14 @@
   },
   "contact": {
     "kicker": "Konuşalım",
-    "title": "Teck tick atın,\ngerisini bize bırakın.",
-    "text": "Web sitesi, mobil uygulama, chatbot ya da SEO çalışması; ne kurmak istediğini birkaç cümleyle anlat. Aynı gün dönüş yapıyoruz.",
+    "title": "Projeni anlat,\nbirlikte kuralım.",
+    "text": "Adını, telefonunu ve kısaca ne istediğini yaz; aynı gün dönüş yapıyoruz. Acelen varsa WhatsApp'tan yaz ya da ara.",
     "emailLabel": "E-posta",
     "phoneLabel": "Telefon",
     "form": {
       "title": "Kısa bir not bırak",
       "name": "Adın",
       "namePlaceholder": "Adın ve soyadın",
-      "email": "E-posta",
-      "emailPlaceholder": "ornek@sirket.com",
-      "company": "Şirket",
-      "companyPlaceholder": "Şirket ya da proje adı",
-      "subject": "Konu",
       "subjects": {
         "project": "Yeni proje / Özel yazılım",
         "web": "Web sitesi & Web paneli",
@@ -713,11 +708,24 @@
       "submit": "Gönder",
       "sending": "Gönderiliyor...",
       "success": "Teşekkürler, mesajın bize ulaştı. En kısa sürede döneceğiz.",
-      "error": "Mesaj gönderilemedi. Doğrudan e-posta ile yazabilirsin.",
+      "error": "Mesaj gönderilemedi. WhatsApp'tan yazabilir ya da arayabilirsin.",
       "required": "Zorunlu alan",
       "optional": "isteğe bağlı",
       "phone": "Telefon",
       "phonePlaceholder": "05xx xxx xx xx"
+    },
+    "code": {
+      "file": "iletisim.ts",
+      "comment": "// üç satır yeterli, gerisini telefonda konuşuruz",
+      "name": "adSoyad",
+      "phone": "telefon",
+      "message": "mesaj",
+      "submit": "gonder()"
+    },
+    "quick": {
+      "whatsapp": "WhatsApp'tan yaz",
+      "call": "Hemen ara",
+      "quote": "Üç adımda teklif iste"
     }
   },
   "servicesPage": {
@@ -946,9 +954,7 @@
             "items": [
               "Ad ve soyad",
               "Telefon numarası",
-              "E-posta adresi (isteğe bağlı)",
-              "Şirket veya proje adı (isteğe bağlı)",
-              "Seçtiğiniz konu başlığı ve mesajınızın içeriği (iletişim formu)",
+              "Mesajınızın içeriği (iletişim formu)",
               "Seçtiğiniz hizmetler, başlamak istediğiniz zaman ve proje açıklamanız (teklif formu)"
             ]
           },
@@ -1012,8 +1018,8 @@
             ],
             "items": [
               "Kimlik bilgisi: ad ve soyad",
-              "İletişim bilgisi: telefon numarası ve e-posta adresi (isteğe bağlı)",
-              "Müşteri işlem bilgisi: iletişim veya teklif formuna yazdığınız şirket veya proje adı, konu başlığı, mesaj içeriği, seçtiğiniz hizmetler ve başlamak istediğiniz zaman",
+              "İletişim bilgisi: telefon numarası",
+              "Müşteri işlem bilgisi: iletişim veya teklif formuna yazdığınız mesaj, seçtiğiniz hizmetler ve başlamak istediğiniz zaman",
               "İşlem güvenliği ve kullanım bilgisi: ziyaret ettiğiniz sayfalar, cihaz ve tarayıcı türü, IP adresinden çıkarılan yaklaşık konum. Analiz çerezi yalnızca onay verirseniz yazılır."
             ]
           },
@@ -1399,6 +1405,60 @@
         "text": "Kapsam, süre ve fiyat tek sayfada, sürprizsiz."
       }
     },
-    "cta": "Projen netleştiyse teklif formunu doldur"
+    "cta": "Projen netleştiyse teklif formunu doldur",
+    "file": "teklif.ts"
+  },
+  "whatsapp": {
+    "label": "WhatsApp'tan yaz",
+    "message": "Merhaba Tecktick Labs, bir proje hakkında konuşmak istiyorum."
+  },
+  "techShowcase": {
+    "kicker": "Bilişim çözümleri",
+    "title": "İşinizi yürüten yazılımı kuruyoruz.",
+    "file": "tecktick ~ terminal",
+    "live": "yayında",
+    "open": "Hizmeti incele",
+    "items": {
+      "webPanels": {
+        "command": "tecktick kur kurumsal-web --panel",
+        "steps": {
+          "s1": "İhtiyaç ve akış birlikte çıkarıldı",
+          "s2": "Site ve yönetim paneli aynı veriye bağlandı",
+          "s3": "Hızlı, iki dilli ve aramada bulunur yayına alındı"
+        }
+      },
+      "mobile": {
+        "command": "tecktick kur mobil --ios --android",
+        "steps": {
+          "s1": "iPhone ve Android tek kod tabanıyla geliştirildi",
+          "s2": "Hesap, bildirim ve panel tarafı kuruldu",
+          "s3": "App Store ve Google Play'de yayına alındı"
+        }
+      },
+      "automation": {
+        "command": "tecktick otomatiklestir --excel --whatsapp --qr",
+        "steps": {
+          "s1": "Elle yapılan adımlar tek tek çıkarıldı",
+          "s2": "Tablo, panel ve servisler birbirine bağlandı",
+          "s3": "Her gönderim ve kayıt izlenebilir hale geldi"
+        }
+      },
+      "aiAssistant": {
+        "command": "tecktick asistan --kaynak sirket-bilgisi",
+        "steps": {
+          "s1": "Asistanın okuyacağı kaynaklar belirlendi",
+          "s2": "Yetki kuralları ve insan onayı tanımlandı",
+          "s3": "Yanıtlar kaynağıyla birlikte veriliyor"
+        }
+      },
+      "seo": {
+        "command": "tecktick hizlandir --seo --geo",
+        "steps": {
+          "s1": "Sayfa hızı ve indeksleme ölçüldü",
+          "s2": "Yapısal veri, SSS ve hizmet sayfaları kuruldu",
+          "s3": "Google'da ve yapay zekâ aramalarında görünürlük artırıldı"
+        }
+      }
+    }
   }
 }

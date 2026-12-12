@@ -144,6 +144,15 @@ başlığın yanına açıklama paragrafı veya bağlantı konmaz. Liste içeren
 bölümün (hizmetler, ürünler, atölye) altında ortalanmış tek bir "Tümünü gör"
 butonu durur (`SectionMore`, `common.viewAll`).
 
+**Menü:** Hizmetler ve Projeler öğelerinin üzerine gelince alt menü açılır
+(`submenus`, `Header.tsx`); hizmetler kendi sayfalarına, projeler filtreli
+listeye gider. Mobilde alt menüler girintili liste olarak görünür.
+
+**Teknik vitrin:** ana sayfada Hero'nun hemen altında `TechShowcase` durur.
+Beş hizmet sekmesi, terminal görünümünde satır satır yazılan komut, üç adım ve
+o hizmetteki gerçek projeler gösterir (`techShowcase.items.<id>`). Kendiliğinden
+döner, üzerine gelince durur; hareket azaltma tercihinde dönmez.
+
 **Çalışma akışı** üç adımdır: Analiz Et → Planla → İnşa Et (`approachSteps`,
 metinler `approach.steps.<key>`). Ana sayfa, Hizmetler ve Hakkımızda aynı
 listeden beslenir; "Anla / Kur / Geliştir / Büyüt" kullanılmaz.
@@ -396,9 +405,13 @@ parçası vardır:
 2. `ContactPage` içindeki gerçek form; gönderimi `fetch` ile kök adrese
    `application/x-www-form-urlencoded` olarak yollar.
 
-Alanlar: `name` (zorunlu), `phone` (zorunlu, `type="tel"`), `email` ve
-`company` (isteğe bağlı), `subject`, `message` (zorunlu). Dönüş telefonla
-yapılabildiği için e-posta zorunlu değildir. Toplanan alanlar değişirse
+Alanlar (Hakan, 12 Ara 2026): `name` (zorunlu), `phone` (zorunlu,
+`type="tel"`), `message` (zorunlu). E-posta, şirket ve konu sorulmaz. Form
+kod editörü penceresi görünümündedir (`.dev-window`, `.dev-form`,
+`.dev-line`) ve sayfanın ortasında durur; altında WhatsApp, arama, e-posta ve
+teklif kısayolları (`.contact-quick`) vardır. Teklif formu aynı pencereyi
+kullanır. Sağ altta sabit WhatsApp butonu durur (`WhatsAppButton`, numara
+`contactWhatsApp`, adres `whatsAppUrl()`, `src/data/site.ts`). Toplanan alanlar değişirse
 Gizlilik Politikası ve KVKK metnindeki veri listesi ile `updated` tarihi de
 güncellenir. Form alanları `--line-strong` çerçeveli ve dolguludur; beyaz
 kart üzerinde net görünmesi için soluk gri tonlara geri dönülmez.
@@ -457,7 +470,7 @@ src/
   components/         Header, Hero, Services, Products, Approach, Insights,
                       Footer, Logo, Icons, ProductIcon, Breadcrumbs,
                       LanguageSwitcher
-  assets/             logo-256.webp (logo.png'nin küçük kopyası), proje logoları
+  assets/             logo-512.webp (logo.png'nin küçük kopyası), proje logoları
   styles.css          tasarım token'ları ve tüm stiller
 ```
 
@@ -472,7 +485,7 @@ src/
   (`scripts/prerender.mjs`, Vite manifest'i).
 - Inter yazı tipi `public/fonts/` altından gelir (değişken, latin +
   latin-ext); Google Fonts'a bağlantı yoktur.
-- Logo bileşeni `src/assets/logo-256.webp` kullanır; kaynak yine `logo.png`.
+- Logo bileşeni `src/assets/logo-512.webp` kullanır; kaynak yine `logo.png`.
 
 ## Tasarım sistemi
 

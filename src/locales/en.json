@@ -685,19 +685,14 @@
   },
   "contact": {
     "kicker": "Let's Talk",
-    "title": "Just one Teck tick,\nleave the rest to us.",
-    "text": "A website, mobile app, chatbot or SEO work; tell us in a few sentences what you want to build. We reply the same day.",
+    "title": "Tell us about your project,\nlet's build it together.",
+    "text": "Write your name, phone and briefly what you need; we reply the same day. In a hurry? Message us on WhatsApp or call.",
     "emailLabel": "Email",
     "phoneLabel": "Phone",
     "form": {
       "title": "Leave a short note",
       "name": "Your name",
       "namePlaceholder": "First and last name",
-      "email": "Email",
-      "emailPlaceholder": "you@company.com",
-      "company": "Company",
-      "companyPlaceholder": "Company or project name",
-      "subject": "Subject",
       "subjects": {
         "project": "New project / Custom software",
         "web": "Website & Web panel",
@@ -713,11 +708,24 @@
       "submit": "Send",
       "sending": "Sending...",
       "success": "Thanks, your message reached us. We will get back to you shortly.",
-      "error": "The message could not be sent. You can email us directly.",
+      "error": "The message could not be sent. You can message us on WhatsApp or call.",
       "required": "Required field",
       "optional": "optional",
       "phone": "Phone",
       "phonePlaceholder": "+90 5xx xxx xx xx"
+    },
+    "code": {
+      "file": "contact.ts",
+      "comment": "// three lines are enough, we'll talk the rest over the phone",
+      "name": "fullName",
+      "phone": "phone",
+      "message": "message",
+      "submit": "send()"
+    },
+    "quick": {
+      "whatsapp": "Message on WhatsApp",
+      "call": "Call now",
+      "quote": "Get a quote in three steps"
     }
   },
   "servicesPage": {
@@ -946,9 +954,7 @@
             "items": [
               "Name and surname",
               "Phone number",
-              "Email address (optional)",
-              "Company or project name (optional)",
-              "The subject you select and the content of your message (contact form)",
+              "The content of your message (contact form)",
               "The services you select, when you want to start and your project description (quote form)"
             ]
           },
@@ -1012,8 +1018,8 @@
             ],
             "items": [
               "Identity data: name and surname",
-              "Contact data: phone number and email address (optional)",
-              "Transaction data: the company or project name, subject, message, selected services and preferred start time you enter in the contact or quote form",
+              "Contact data: phone number",
+              "Transaction data: the message, selected services and preferred start time you enter in the contact or quote form",
               "Usage and security data: pages you visit, device and browser type, and approximate location derived from your IP address. The analytics cookie is written only if you consent."
             ]
           },
@@ -1399,6 +1405,60 @@
         "text": "Scope, timing and price on one page, no surprises."
       }
     },
-    "cta": "If your project is clear, fill in the quote form"
+    "cta": "If your project is clear, fill in the quote form",
+    "file": "quote.ts"
+  },
+  "whatsapp": {
+    "label": "Message on WhatsApp",
+    "message": "Hello Tecktick Labs, I'd like to talk about a project."
+  },
+  "techShowcase": {
+    "kicker": "IT solutions",
+    "title": "We build the software that runs your business.",
+    "file": "tecktick ~ terminal",
+    "live": "live",
+    "open": "Explore the service",
+    "items": {
+      "webPanels": {
+        "command": "tecktick build corporate-web --dashboard",
+        "steps": {
+          "s1": "Needs and workflow mapped together",
+          "s2": "Site and dashboard connected to the same data",
+          "s3": "Shipped fast, bilingual and findable in search"
+        }
+      },
+      "mobile": {
+        "command": "tecktick build mobile --ios --android",
+        "steps": {
+          "s1": "iPhone and Android built from one codebase",
+          "s2": "Accounts, notifications and admin side set up",
+          "s3": "Released on the App Store and Google Play"
+        }
+      },
+      "automation": {
+        "command": "tecktick automate --excel --whatsapp --qr",
+        "steps": {
+          "s1": "Manual steps mapped one by one",
+          "s2": "Spreadsheets, dashboards and services connected",
+          "s3": "Every send and record made traceable"
+        }
+      },
+      "aiAssistant": {
+        "command": "tecktick assistant --source company-knowledge",
+        "steps": {
+          "s1": "Sources the assistant may read defined",
+          "s2": "Access rules and human approval set",
+          "s3": "Answers come with their sources"
+        }
+      },
+      "seo": {
+        "command": "tecktick speedup --seo --geo",
+        "steps": {
+          "s1": "Page speed and indexing measured",
+          "s2": "Structured data, FAQs and service pages built",
+          "s3": "Visibility on Google and in AI search improved"
+        }
+      }
+    }
   }
 }

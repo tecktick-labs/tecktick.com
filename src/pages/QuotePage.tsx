@@ -77,15 +77,24 @@ export function QuotePage() {
   }
 
   return (
-    <div className="page contact-page quote-page">
-      <header className="page-head">
+    <div className="page contact-page quote-page is-centered">
+      <header className="page-head is-centered">
         <p className="kicker">{t('quote.kicker')}</p>
         <h1 className="multiline">{t('quote.heading')}</h1>
         <p className="page-lead">{t('quote.lead')}</p>
       </header>
 
-      <div className="contact-layout">
-        <section className="contact-form-card">
+      {/* Form kod editörü penceresi gibi görünür ve sayfanın ortasında durur */}
+      <section className="dev-window quote-window">
+        <div className="dev-window-bar">
+          <span className="code-card-dots" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
+          <span className="dev-window-tab">{t('quote.file')}</span>
+        </div>
+        <div className="dev-window-body">
           {status === 'success' ? (
             <div className="quote-done" role="status">
               <Icon name="check" className="quote-done-icon" />
@@ -172,30 +181,22 @@ export function QuotePage() {
               {step === 2 && (
                 <fieldset className="quote-step">
                   <legend className="contact-form-title">{t('quote.steps.contact')}</legend>
-                  <div className="field-row">
-                    <label className="field">
-                      <span>{t('contact.form.name')}</span>
-                      <input type="text" name="name" required autoComplete="name"
-                        placeholder={t('contact.form.namePlaceholder')} />
-                    </label>
-                    <label className="field">
-                      <span>{t('contact.form.phone')}</span>
-                      <input type="tel" name="phone" required autoComplete="tel" inputMode="tel"
-                        placeholder={t('contact.form.phonePlaceholder')} />
-                    </label>
-                  </div>
-                  <div className="field-row">
-                    <label className="field">
-                      <span>{t('contact.form.email')}<i>{t('contact.form.optional')}</i></span>
-                      <input type="email" name="email" autoComplete="email"
-                        placeholder={t('contact.form.emailPlaceholder')} />
-                    </label>
-                    <label className="field">
-                      <span>{t('contact.form.company')}<i>{t('contact.form.optional')}</i></span>
-                      <input type="text" name="company" autoComplete="organization"
-                        placeholder={t('contact.form.companyPlaceholder')} />
-                    </label>
-                  </div>
+                  <label className="dev-line">
+                    <span className="dev-key">
+                      {t('contact.code.name')}
+                      <span className="visually-hidden"> {t('contact.form.name')}</span>
+                    </span>
+                    <input type="text" name="name" required autoComplete="name"
+                      placeholder={t('contact.form.namePlaceholder')} />
+                  </label>
+                  <label className="dev-line">
+                    <span className="dev-key">
+                      {t('contact.code.phone')}
+                      <span className="visually-hidden"> {t('contact.form.phone')}</span>
+                    </span>
+                    <input type="tel" name="phone" required autoComplete="tel" inputMode="tel"
+                      placeholder={t('contact.form.phonePlaceholder')} />
+                  </label>
                 </fieldset>
               )}
 
@@ -205,18 +206,18 @@ export function QuotePage() {
 
               <div className="form-foot quote-foot">
                 {step > 0 && (
-                  <button type="button" className="btn btn-outline" onClick={() => setStep(step - 1)}>
+                  <button type="button" className="dev-back" onClick={() => setStep(step - 1)}>
                     <Icon name="arrowLeft" className="btn-icon" />
                     {t('quote.back')}
                   </button>
                 )}
                 {step < STEP_COUNT - 1 ? (
-                  <button key="next" type="button" className="btn btn-dark" onClick={next}>
+                  <button key="next" type="button" className="dev-submit" onClick={next}>
                     {t('quote.next')}
                     <Icon name="arrow" className="btn-icon" />
                   </button>
                 ) : (
-                  <button key="submit" className="btn btn-dark" type="submit" disabled={status === 'sending'}>
+                  <button key="submit" className="dev-submit" type="submit" disabled={status === 'sending'}>
                     {status === 'sending' ? t('contact.form.sending') : t('quote.submit')}
                     <Icon name="arrow" className="btn-icon" />
                   </button>
@@ -229,9 +230,10 @@ export function QuotePage() {
               </div>
             </form>
           )}
-        </section>
+        </div>
+      </section>
 
-        <aside className="contact-aside quote-aside">
+      <section className="quote-after-row">
           <span className="section-label">{t('quote.afterTitle')}</span>
           <ol className="quote-after">
             {quoteSteps.map((key, index) => (
@@ -244,8 +246,7 @@ export function QuotePage() {
               </li>
             ))}
           </ol>
-        </aside>
-      </div>
+      </section>
     </div>
   )
 }
