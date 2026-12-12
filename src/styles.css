@@ -6144,3 +6144,17 @@ a.code-string:hover {
     font-size: 0.84rem;
   }
 }
+
+/* Formun altındaki onay notu; KVKK metnine bağlanır */
+.dev-consent {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.dev-consent a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

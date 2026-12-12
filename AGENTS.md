@@ -399,14 +399,16 @@ durur.
 ### 9. İletişim ve teklif formları
 İki form vardır: `contact` (İletişim) ve `quote` (Teklif al, üç adım: ihtiyaç,
 zaman ve ayrıntı, iletişim). Teklif seçenekleri `src/data/site.ts` içindeki
-`quoteNeeds`, `quoteTimelines` dizilerinde, etiketleri
-`quote.*` altındadır. İkisi de **Netlify Forms** üzerinden çalışır ve iki
-parçası vardır:
+`quoteNeeds`, `quoteTimelines` dizilerinde, etiketleri `quote.*` altındadır.
 
-1. `index.html` içindeki gizli statik form (Netlify derleme sırasında burayı
-   tarar). Alan adları React formuyla birebir aynı olmalıdır.
-2. `ContactPage` içindeki gerçek form; gönderimi `fetch` ile kök adrese
-   `application/x-www-form-urlencoded` olarak yollar.
+İkisi de **AS Kadro mesaj paneline** gider (Hakan, 12 Ara 2026): `sendInquiry`
+(`src/lib/inquiry.ts`) JSON'u `inquiryEndpoint` adresine (askadro-api,
+`POST /website/inquiries`, `mode: "tecktick"`) yollar. Panelde "Tecktick Labs"
+sekmesinde, yalnızca rolünde `inquiries.tecktick` yazılı kişilere görünür.
+Teklif formunun ihtiyaç ve zaman seçimleri mesaj metnine yazılır. Sunucu
+yalnızca `WEBSITE_ORIGINS` içindeki sitelerden kabul eder; yerel önizlemeden
+gönderim reddedilir ve kullanıcıya hata gösterilir. Netlify Forms kullanılmaz.
+Bal küpü alanının adı `website`'tır.
 
 Alanlar (Hakan, 12 Ara 2026): `name` (zorunlu), `phone` (zorunlu,
 `type="tel"`), `message` (zorunlu). E-posta, şirket ve konu sorulmaz. Form
@@ -419,9 +421,8 @@ Gizlilik Politikası ve KVKK metnindeki veri listesi ile `updated` tarihi de
 güncellenir. Form alanları `--line-strong` çerçeveli ve dolguludur; beyaz
 kart üzerinde net görünmesi için soluk gri tonlara geri dönülmez.
 
-Yeni bir alan eklerken **her iki forma da** eklenmelidir, yoksa Netlify o
-alanı kaydetmez. Form yalnızca yayındaki Netlify sitesinde çalışır; yerel
-geliştirmede gönderim başarısız olur ve kullanıcıya e-posta adresi gösterilir.
+Yeni bir alan eklemek API'de de değişiklik ister: kurallar
+`askadrovip.com/functions/src/inquiry-rules.ts` içindeki `tecktick` türündedir.
 
 İletişim bilgileri (`contactEmail`, `contactPhone`) `src/data/site.ts`
 içindedir, metin değil veri oldukları için çeviri dosyalarında tutulmaz.

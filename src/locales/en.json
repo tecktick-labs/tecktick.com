@@ -712,7 +712,11 @@
       "required": "Required field",
       "optional": "optional",
       "phone": "Phone",
-      "phonePlaceholder": "+90 5xx xxx xx xx"
+      "phonePlaceholder": "+90 5xx xxx xx xx",
+      "invalid": "Please check the details: a name, a valid phone number and a message are required.",
+      "phoneHint": "Phone number; digits, spaces, brackets and + are allowed.",
+      "consent": "By sending, you agree that we process your details to get back to you.",
+      "consentLink": "Privacy notice (KVKK)"
     },
     "code": {
       "file": "contact.ts",
@@ -968,7 +972,7 @@
           {
             "heading": "Who we share it with",
             "body": [
-              "Form submissions reach us through Netlify, the platform hosting this site, and are forwarded to our email account. These providers may run servers outside Türkiye.",
+              "Details you send through the contact and quote forms are stored in the message panel our team uses and are seen only by people authorised to read these messages.",
               "Google Firebase Analytics is used for visit statistics; it writes no cookies without your consent. Details are on the cookie policy page.",
               "We do not otherwise share your data with third parties. Information may be provided to authorities where legally required."
             ]
@@ -1046,7 +1050,7 @@
           {
             "heading": "Transfer abroad",
             "body": [
-              "The site is published through a hosting service (Netlify) whose servers may be located outside Türkiye. Because form submissions reach us through that infrastructure, your data may be processed temporarily on servers abroad.",
+              "The site is published through a hosting service (Netlify) whose servers may be located outside Türkiye. Form submissions are stored directly in our message panel.",
               "Usage data is processed on Google's servers abroad through the Google Firebase Analytics service."
             ]
           },
@@ -1389,7 +1393,7 @@
     "submit": "Request a quote",
     "successTitle": "Your request reached us",
     "successText": "Thank you. We will read your request and call you shortly.",
-    "error": "The request could not be sent. You can write to {{email}} directly.",
+    "error": "We couldn't send your request. Please try again shortly or write to {{email}}.",
     "afterTitle": "What happens next?",
     "after": {
       "read": {
@@ -1406,7 +1410,11 @@
       }
     },
     "cta": "If your project is clear, fill in the quote form",
-    "file": "quote.ts"
+    "file": "quote.ts",
+    "summary": {
+      "needs": "Need",
+      "timeline": "Timeline"
+    }
   },
   "whatsapp": {
     "label": "Message on WhatsApp",

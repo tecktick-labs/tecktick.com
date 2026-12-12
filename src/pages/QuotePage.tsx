@@ -1,28 +1,29 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '../components/Icons'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { contactEmail, quoteNeeds, quoteSteps, quoteTimelines } from '../data/site'
 import { trackEvent } from '../lib/analytics'
+import { newSubmissionId, sendInquiry } from '../lib/inquiry'
+import { routePath } from '../lib/routes'
 
 const FORM_NAME = 'quote'
 const STEP_COUNT = 3
+/** Sunucu mesajı en fazla 2500 karakter kabul eder; ihtiyaç ve zaman satırlarına yer kalır */
+const DETAILS_MAX = 2200
 
-type Status = 'idle' | 'sending' | 'success' | 'error'
-
-const encode = (data: Record<string, string>) =>
-  Object.entries(data)
-    .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`)
-    .join('&')
+type Status = 'idle' | 'sending' | 'success' | 'invalid' | 'error'
 
 /**
  * Teklif formu: üç kısa adım (ne, zaman ve ayrıntı, iletişim).
  * İlk iki adım durumda tutulur, gönderimde son adımın alanlarıyla birleşir.
- * Alan adları index.html içindeki gizli "quote" formuyla birebir aynıdır.
+ * Gönderimde ihtiyaç, zaman ve ayrıntı tek bir mesaj metnine yazılır ve
+ * iletişim formuyla aynı yere gider (sendInquiry).
  */
 export function QuotePage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   useDocumentMeta(t('quote.title'), t('quote.description'))
+  const submissionId = useRef('')
   const [step, setStep] = useState(0)
   const [needs, setNeeds] = useState<string[]>([])
   const [timeline, setTimeline] = useState('')
@@ -50,25 +51,33 @@ export function QuotePage() {
       next()
       return
     }
-    const form = event.currentTarget
-    const payload: Record<string, string> = {
-      'form-name': FORM_NAME,
-      needs: needs.join(', '),
-      timeline,
-      details,
-    }
-    new FormData(form).forEach((value, key) => {
-      if (!(key in payload)) payload[key] = String(value)
-    })
+    const data = new FormData(event.currentTarget)
+    const field = (key: string) => String(data.get(key) ?? '')
+    // Panelde okunacak tek metin: seçilen ihtiyaçlar, zaman ve ayrıntı
+    const message = [
+      `${t('quote.summary.needs')}: ${needs.map((key) => t(`contact.form.subjects.${key}`)).join(', ')}`,
+      `${t('quote.summary.timeline')}: ${t(`quote.timelines.${timeline}`)}`,
+      details.trim() ? `\n${details.trim()}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n')
+    submissionId.current ||= newSubmissionId()
 
     setStatus('sending')
     try {
-      const response = await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: encode(payload),
+      const result = await sendInquiry({
+        submissionId: submissionId.current,
+        name: field('name'),
+        phone: field('phone'),
+        message,
+        website: field('website'),
+        language: i18n.language === 'en' ? 'en' : 'tr',
+        page: routePath('quote'),
       })
-      if (!response.ok) throw new Error(String(response.status))
+      if (!result.ok) {
+        setStatus(result.fields ? 'invalid' : 'error')
+        return
+      }
       setStatus('success')
       trackEvent('generate_lead', { form: FORM_NAME, subject: needs.join(',') })
     } catch {
@@ -105,14 +114,12 @@ export function QuotePage() {
             <form
               name={FORM_NAME}
               method="post"
-              data-netlify="true"
-              data-netlify-honeypot="bot-field"
               onSubmit={handleSubmit}
             >
-              <input type="hidden" name="form-name" value={FORM_NAME} />
-              <p className="hidden-field">
+              {/* Bal küpü: ziyaretçi görmez, dolduran bot sayılır */}
+              <p className="hidden-field" aria-hidden="true">
                 <label>
-                  <input name="bot-field" tabIndex={-1} autoComplete="off" />
+                  <input name="website" tabIndex={-1} autoComplete="off" />
                 </label>
               </p>
 
@@ -170,6 +177,7 @@ export function QuotePage() {
                     </span>
                     <textarea
                       rows={4}
+                      maxLength={DETAILS_MAX}
                       value={details}
                       onChange={(event) => setDetails(event.target.value)}
                       placeholder={t('quote.detailsPlaceholder')}
@@ -195,6 +203,7 @@ export function QuotePage() {
                       <span className="visually-hidden"> {t('contact.form.phone')}</span>
                     </span>
                     <input type="tel" name="phone" required autoComplete="tel" inputMode="tel"
+                      pattern="\+?[0-9 ()\-]{7,20}" title={t('contact.form.phoneHint')}
                       placeholder={t('contact.form.phonePlaceholder')} />
                   </label>
                 </fieldset>
@@ -221,6 +230,9 @@ export function QuotePage() {
                     {status === 'sending' ? t('contact.form.sending') : t('quote.submit')}
                     <Icon name="arrow" className="btn-icon" />
                   </button>
+                )}
+                {status === 'invalid' && (
+                  <p className="form-note is-error" role="alert">{t('contact.form.invalid')}</p>
                 )}
                 {status === 'error' && (
                   <p className="form-note is-error" role="alert">

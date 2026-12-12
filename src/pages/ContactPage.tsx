@@ -1,45 +1,49 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Icon } from '../components/Icons'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { contactEmail, contactPhone, whatsAppUrl } from '../data/site'
 import { trackEvent } from '../lib/analytics'
-import { routePath } from '../lib/routes'
+import { newSubmissionId, sendInquiry } from '../lib/inquiry'
+import { legalPath, routePath } from '../lib/routes'
 
 const FORM_NAME = 'contact'
 
-type Status = 'idle' | 'sending' | 'success' | 'error'
-
-const encode = (data: Record<string, string>) =>
-  Object.entries(data)
-    .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`)
-    .join('&')
+type Status = 'idle' | 'sending' | 'success' | 'invalid' | 'error'
 
 export function ContactPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   useDocumentMeta(t('contact.kicker'), t('contact.text'))
   const [status, setStatus] = useState<Status>('idle')
+  // Aynı mesajın tekrar gönderimi tek kayıt olsun diye her mesajın kendi kimliği vardır
+  const submissionId = useRef('')
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = event.currentTarget
     const data = new FormData(form)
-    const payload: Record<string, string> = { 'form-name': FORM_NAME }
-    data.forEach((value, key) => {
-      payload[key] = String(value)
-    })
+    const field = (key: string) => String(data.get(key) ?? '')
+    submissionId.current ||= newSubmissionId()
 
     setStatus('sending')
     try {
-      const response = await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: encode(payload),
+      const result = await sendInquiry({
+        submissionId: submissionId.current,
+        name: field('name'),
+        phone: field('phone'),
+        message: field('message'),
+        website: field('website'),
+        language: i18n.language === 'en' ? 'en' : 'tr',
+        page: routePath('contact'),
       })
-      if (!response.ok) throw new Error(String(response.status))
+      if (!result.ok) {
+        setStatus(result.fields ? 'invalid' : 'error')
+        return
+      }
       setStatus('success')
       trackEvent('generate_lead', { form: FORM_NAME })
+      submissionId.current = ''
       form.reset()
     } catch {
       setStatus('error')
@@ -70,14 +74,12 @@ export function ContactPage() {
           className="dev-form"
           name={FORM_NAME}
           method="post"
-          data-netlify="true"
-          data-netlify-honeypot="bot-field"
           onSubmit={handleSubmit}
         >
-          <input type="hidden" name="form-name" value={FORM_NAME} />
-          <p className="hidden-field">
+          {/* Bal küpü: ziyaretçi görmez, dolduran bot sayılır */}
+          <p className="hidden-field" aria-hidden="true">
             <label>
-              <input name="bot-field" tabIndex={-1} autoComplete="off" />
+              <input name="website" tabIndex={-1} autoComplete="off" />
             </label>
           </p>
 
@@ -108,6 +110,8 @@ export function ContactPage() {
               required
               autoComplete="tel"
               inputMode="tel"
+              pattern="\+?[0-9 ()\-]{7,20}"
+              title={t('contact.form.phoneHint')}
               placeholder={t('contact.form.phonePlaceholder')}
             />
           </label>
@@ -121,6 +125,7 @@ export function ContactPage() {
               name="message"
               rows={5}
               required
+              maxLength={2500}
               placeholder={t('contact.form.messagePlaceholder')}
             />
           </label>
@@ -133,10 +138,17 @@ export function ContactPage() {
             {status === 'success' && (
               <p className="dev-status is-success" role="status">{t('contact.form.success')}</p>
             )}
+            {status === 'invalid' && (
+              <p className="dev-status is-error" role="alert">{t('contact.form.invalid')}</p>
+            )}
             {status === 'error' && (
               <p className="dev-status is-error" role="alert">{t('contact.form.error')}</p>
             )}
           </div>
+          <p className="dev-consent">
+            {t('contact.form.consent')}{' '}
+            <Link to={legalPath('kvkk')}>{t('contact.form.consentLink')}</Link>
+          </p>
         </form>
       </section>
 

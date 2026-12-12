@@ -712,7 +712,11 @@
       "required": "Zorunlu alan",
       "optional": "isteğe bağlı",
       "phone": "Telefon",
-      "phonePlaceholder": "05xx xxx xx xx"
+      "phonePlaceholder": "05xx xxx xx xx",
+      "invalid": "Bilgileri kontrol et: ad, geçerli bir telefon numarası ve mesaj gerekli.",
+      "phoneHint": "Telefon numarası; rakam, boşluk, parantez ve + kullanılabilir.",
+      "consent": "Göndererek bilgilerinin geri dönüş için işlenmesini kabul edersin.",
+      "consentLink": "KVKK Aydınlatma Metni"
     },
     "code": {
       "file": "iletisim.ts",
@@ -968,7 +972,7 @@
           {
             "heading": "Kimlerle paylaşıyoruz",
             "body": [
-              "Form gönderimleri, siteyi yayınladığımız Netlify altyapısı üzerinden bize ulaşır ve e-posta hesabımıza iletilir. Bu hizmet sağlayıcıların sunucuları yurt dışında bulunabilir.",
+              "İletişim ve teklif formlarından gönderdiğin bilgiler, ekibimizin kullandığı mesaj paneline kaydedilir ve yalnızca bu mesajları görmekle yetkilendirilmiş kişiler tarafından görülür.",
               "Ziyaret istatistikleri için Google Firebase Analytics kullanılır; onayınız olmadan çerez yazmaz. Ayrıntılar Çerez Politikası sayfasındadır.",
               "Bunun dışında verilerinizi üçüncü taraflarla paylaşmayız. Yasal bir zorunluluk doğması hâlinde yetkili kurumlara bilgi verilebilir."
             ]
@@ -1046,7 +1050,7 @@
           {
             "heading": "Yurt dışına aktarım",
             "body": [
-              "Site, sunucuları yurt dışında bulunabilen bir barındırma hizmeti (Netlify) üzerinden yayımlanmaktadır. Form gönderimleri bu altyapı üzerinden bize ulaştığı için verileriniz yurt dışındaki sunucularda geçici olarak işlenebilir.",
+              "Site, sunucuları yurt dışında bulunabilen bir barındırma hizmeti (Netlify) üzerinden yayımlanmaktadır. Form gönderimleri doğrudan mesaj panelimize kaydedilir.",
               "Kullanım bilgisi, Google Firebase Analytics hizmeti aracılığıyla Google'ın yurt dışındaki sunucularında işlenir."
             ]
           },
@@ -1389,7 +1393,7 @@
     "submit": "Teklif iste",
     "successTitle": "Talebin bize ulaştı",
     "successText": "Teşekkürler. Talebini okuyup en kısa sürede seni arayacağız.",
-    "error": "Talep gönderilemedi. {{email}} adresine doğrudan yazabilirsin.",
+    "error": "Talep gönderilemedi. Biraz sonra tekrar dene ya da {{email}} adresine yaz.",
     "afterTitle": "Sonra ne olacak?",
     "after": {
       "read": {
@@ -1406,7 +1410,11 @@
       }
     },
     "cta": "Projen netleştiyse teklif formunu doldur",
-    "file": "teklif.ts"
+    "file": "teklif.ts",
+    "summary": {
+      "needs": "İhtiyaç",
+      "timeline": "Zaman"
+    }
   },
   "whatsapp": {
     "label": "WhatsApp'tan yaz",

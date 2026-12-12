@@ -687,6 +687,13 @@ export const quoteSteps = ['read', 'call', 'offer'] as const
 
 export const contactEmail = 'hakan.dursun@tecktick.com'
 
+/**
+ * İletişim ve teklif formlarının gönderildiği adres (askadro-api, tür "tecktick").
+ * Mesajlar panelde "Tecktick Labs" sekmesinde görünür. Sunucu yalnızca izinli
+ * sitelerden kabul eder (WEBSITE_ORIGINS); yerel önizlemeden gönderim reddedilir.
+ */
+export const inquiryEndpoint = 'https://api.askadrovip.com/website/inquiries'
+
 /** Görünen biçim ve tel: bağlantısı için ham numara */
 export const contactPhone = {
   display: '0534 317 55 65',
