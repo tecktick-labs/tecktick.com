@@ -15,6 +15,8 @@ export type PrerenderMeta = {
     description: string
     date: string
   }
+  /** Sayfaya özel JSON-LD blokları (SSS, hizmet, vaka) */
+  schemas?: object[]
 }
 
 let activePrerenderMeta: PrerenderMeta | null = null
@@ -128,4 +130,33 @@ export function useArticleSchema(article?: {
       script.remove()
     }
   }, [article?.title, article?.description, article?.date])
+}
+
+/**
+ * Sayfaya özel yapısal veri (JSON-LD): SSS, hizmet, vaka çalışması.
+ * Ön render bu blokları HTML'e yazar; tarayıcıda sayfa değişince kaldırılır.
+ * `data` kararlı olmalıdır (useMemo veya sabit), her çizimde yeniden kurulmaz.
+ */
+export function useStructuredData(data: object | null) {
+  if (activePrerenderMeta && data) {
+    activePrerenderMeta.schemas = [...(activePrerenderMeta.schemas ?? []), data]
+  }
+
+  const json = data ? JSON.stringify(data) : null
+  useEffect(() => {
+    if (!json) return
+    // Ön render edilen aynı blok varsa yenisi eklenmez
+    const existing = [...document.querySelectorAll('script[type="application/ld+json"][data-page]')]
+      .find((script) => script.textContent === json)
+    const script = existing ?? document.createElement('script')
+    if (!existing) {
+      script.setAttribute('type', 'application/ld+json')
+      script.setAttribute('data-page', '')
+      script.textContent = json
+      document.head.appendChild(script)
+    }
+    return () => {
+      script.remove()
+    }
+  }, [json])
 }

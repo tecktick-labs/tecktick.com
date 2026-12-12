@@ -1,59 +1,63 @@
 import { StrictMode, Suspense, lazy, useEffect } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { useTranslation } from 'react-i18next'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { CookieConsent } from './components/CookieConsent'
 import { Home } from './pages/Home'
-import { localizedPath, routePath } from './lib/routes'
+import { localizedPath, routePath, stripLanguagePath } from './lib/routes'
 import { LANGUAGE_STORAGE_KEY, initI18n, loadMessages } from './i18n'
 import './lib/analytics'
 import './styles.css'
 
 /**
  * Ana sayfa dışındaki sayfalar ayrı paketlere bölünür.
- * Sayfa sayısı arttıkça ilk yükleme boyutu sabit kalır.
+ * Sayfa sayısı arttıkça ilk yükleme boyutu sabit kalır. Açılan sayfanın
+ * paketi, dil dosyasıyla aynı anda indirilmeye başlar (preloadPage).
  */
-const ProductsPage = lazy(() =>
-  import('./pages/ProductsPage').then((m) => ({ default: m.ProductsPage })),
-)
-const ProductPage = lazy(() =>
-  import('./pages/ProductPage').then((m) => ({ default: m.ProductPage })),
-)
-const ServicesPage = lazy(() =>
-  import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })),
-)
-const AboutPage = lazy(() =>
-  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })),
-)
-const InsightsPage = lazy(() =>
-  import('./pages/InsightsPage').then((m) => ({ default: m.InsightsPage })),
-)
-const InsightPage = lazy(() =>
-  import('./pages/InsightPage').then((m) => ({ default: m.InsightPage })),
-)
-const ContactPage = lazy(() =>
-  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })),
-)
-const LegalPage = lazy(() =>
-  import('./pages/LegalPage').then((m) => ({ default: m.LegalPage })),
-)
-const NotFoundPage = lazy(() =>
-  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
-)
-const PanelPage = lazy(() =>
-  import('./pages/PanelPage').then((m) => ({ default: m.PanelPage })),
-)
-const QuotePage = lazy(() =>
-  import('./pages/QuotePage').then((m) => ({ default: m.QuotePage })),
-)
-const CardPage = lazy(() =>
-  import('./pages/CardPage').then((m) => ({ default: m.CardPage })),
-)
-const ServiceTopicPage = lazy(() =>
-  import('./pages/ServiceTopicPage').then((m) => ({ default: m.ServiceTopicPage })),
-)
+const pageLoaders = {
+  products: () => import('./pages/ProductsPage').then((m) => ({ default: m.ProductsPage })),
+  product: () => import('./pages/ProductPage').then((m) => ({ default: m.ProductPage })),
+  services: () => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })),
+  service: () => import('./pages/ServiceTopicPage').then((m) => ({ default: m.ServiceTopicPage })),
+  about: () => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })),
+  insights: () => import('./pages/InsightsPage').then((m) => ({ default: m.InsightsPage })),
+  insight: () => import('./pages/InsightPage').then((m) => ({ default: m.InsightPage })),
+  contact: () => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })),
+  quote: () => import('./pages/QuotePage').then((m) => ({ default: m.QuotePage })),
+  legal: () => import('./pages/LegalPage').then((m) => ({ default: m.LegalPage })),
+  card: () => import('./pages/CardPage').then((m) => ({ default: m.CardPage })),
+  notFound: () => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
+  panel: () => import('./pages/PanelPage').then((m) => ({ default: m.PanelPage })),
+}
+
+const ProductsPage = lazy(pageLoaders.products)
+const ProductPage = lazy(pageLoaders.product)
+const ServicesPage = lazy(pageLoaders.services)
+const ServiceTopicPage = lazy(pageLoaders.service)
+const AboutPage = lazy(pageLoaders.about)
+const InsightsPage = lazy(pageLoaders.insights)
+const InsightPage = lazy(pageLoaders.insight)
+const ContactPage = lazy(pageLoaders.contact)
+const QuotePage = lazy(pageLoaders.quote)
+const LegalPage = lazy(pageLoaders.legal)
+const CardPage = lazy(pageLoaders.card)
+const NotFoundPage = lazy(pageLoaders.notFound)
+const PanelPage = lazy(pageLoaders.panel)
+
+/** Adresin sayfa paketini erkenden indirir; ana sayfa zaten ana pakettedir. */
+function preloadPage(pathname: string): Promise<unknown> {
+  const [first, second] = pathname.split('/').filter(Boolean)
+  const loader =
+    first === undefined ? null
+    : first === 'products' ? (second ? pageLoaders.product : pageLoaders.products)
+    : first === 'services' ? (second ? pageLoaders.service : pageLoaders.services)
+    : first === 'insights' ? (second ? pageLoaders.insight : pageLoaders.insights)
+    : first in pageLoaders ? pageLoaders[first as keyof typeof pageLoaders]
+    : pageLoaders.notFound
+  return loader ? loader().catch(() => undefined) : Promise.resolve()
+}
 
 /** Dil değişince <html lang> ve site geneli başlık güncellenir. */
 function useLanguageSync() {
@@ -139,15 +143,22 @@ if (pageUrl.pathname !== routePath('panel') &&
   // Yalnızca adresin dili indirilir; diğer dil hiç yüklenmez.
   const language = isEnglishUrl ? 'en' : 'tr'
   localStorage.setItem(LANGUAGE_STORAGE_KEY, language)
-  void loadMessages(language)
-    .then((translation) => initI18n({ [language]: { translation } }, language))
-    .then(() => {
-      ReactDOM.createRoot(document.getElementById('root')!).render(
-        <StrictMode>
-          <BrowserRouter basename={isEnglishUrl ? '/en' : undefined}>
-            <App />
-          </BrowserRouter>
-        </StrictMode>,
-      )
-    })
+  const isPanel = pageUrl.pathname === routePath('panel')
+  const app = (
+    <StrictMode>
+      <BrowserRouter basename={isEnglishUrl ? '/en' : undefined}>
+        <App />
+      </BrowserRouter>
+    </StrictMode>
+  )
+  const container = document.getElementById('root')!
+  void Promise.all([
+    loadMessages(language).then((translation) => initI18n({ [language]: { translation } }, language)),
+    preloadPage(stripLanguagePath(pageUrl.pathname)),
+  ]).then(() => {
+    // Sayfalar derlemede HTML olarak basılır; React bu HTML'i baştan çizmez,
+    // üzerine bağlanır. Panel ön render edilmediği için sıfırdan çizilir.
+    if (isPanel || !container.firstElementChild) createRoot(container).render(app)
+    else hydrateRoot(container, app)
+  })
 }

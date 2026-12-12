@@ -53,14 +53,23 @@ import { LogoMark, Wordmark } from './components/Logo'
 adı, bağlantı, durum, tema. Metin alanı eklenmez.
 
 ### 4. Yeni proje eklemek
-Ürünler bölümü iki seviyelidir:
+Site bir **bilişim çözümleri** şirketini anlatır (Aralık 2026'dan beri).
+Barbaros: Kızıl Sakal (BKS) oyunu siteden çıkarıldı; ürünlere, ana sayfaya
+ve notlara geri eklenmez. Eski adresleri `netlify.toml` 301 ile yönlendirir.
 
-- **Ürün kartları** — `products` dizisi (`src/data/site.ts`). Her kayıt bir
-  i18n anahtarı (`products.items.<key>`), durum (`live` / `soon`), ikon URL'si
-  ve bağlantı listesi tutar. Bağlantılar `{ kind: 'web' | 'appStore', url }`
-  biçimindedir; bir ürünün hem sitesi hem uygulaması varsa iki bağlantı yazılır.
-- **Küçük işler** — `smallWorks` dizisi. Daha küçük ölçekli, tek bağlantılı
-  işler kartlara değil, kartların altındaki sade listeye eklenir.
+Bütün işler (kendi ürünlerimiz, müşteri siteleri, otomasyonlar) tek bir
+`products` dizisindedir (`src/data/site.ts`); ayrı "küçük işler" listesi
+yoktur, her işin kendi sayfası vardır (`/products/<id>`). Her kayıt bir i18n
+anahtarı (`products.items.<key>`: name, category, tagline, description),
+durum (`live` / `soon`), tür (`kind`), **hizmetler** (`services`: işin ait
+olduğu hizmet kimlikleri), ikon ve bağlantı listesi tutar. Bağlantılar
+`{ kind: 'web' | 'appStore' | 'playStore', url }` biçimindedir.
+
+**Her proje sorun, çözüm ve sonuçla anlatılır:** `detail.hasCase: true` ve
+`productPages.items.<key>.case.{problem,solution,result}` (tek cümle, iki
+dilde). Sonuç cümlesine doğrulanmamış rakam yazılmaz. Müşteri adı yalnızca
+izin verilmişse yazılır: Trader Teck müşteri adıyla **anılmaz**, Girişim
+Akademi anılabilir (Hakan, 12 Ara 2026).
 
 Birden çok parçadan oluşan ürünler (web + panel + mobil gibi) **tek ürün
 olarak** listelenir; parçalar ürün sayfasındaki "Neler geliştirdik"
@@ -95,6 +104,7 @@ veya `productPath(id)` kullanılır.
 | `/products` | Tüm ürünler (`src/pages/ProductsPage.tsx`) |
 | `/products/:productId` | Ürün sayfası (`src/pages/ProductPage.tsx`) |
 | `/services` | Hizmetler (`src/pages/ServicesPage.tsx`) |
+| `/services/:slug` | Hizmet sayfası (`src/pages/ServiceTopicPage.tsx`) |
 | `/about` | Hakkımızda (`src/pages/AboutPage.tsx`) |
 | `/insights` | Çalışma notları (`src/pages/InsightsPage.tsx`) |
 | `/contact` | İletişim ve form (`src/pages/ContactPage.tsx`) |
@@ -126,9 +136,8 @@ aynı içeriği baştan listelemez; kısa bir özet gösterir ve ilgili sayfaya
 bağlanır (örnek: ana sayfada iki ürün, `/products` sayfasında tamamı).
 
 **Ana sayfada yalnızca iki ürün** gösterilir: Anlık Eleman ve SigortaMobil,
-bu sırayla (`HOME_PRODUCT_IDS`, `src/data/site.ts`). Diğer ürünler ve küçük
-işler ("diğer projelerimiz") yalnızca `/products` sayfasındadır; ana sayfaya
-eklenmez. Ürünler sayfasının üst vitrini (`featured`) bundan bağımsızdır.
+bu sırayla (`HOME_PRODUCT_IDS`, `src/data/site.ts`). Diğer işler yalnızca
+`/products` sayfasındadır; ana sayfaya eklenmez. Ürünler sayfasının üst vitrini (`featured`) bundan bağımsızdır.
 
 **Ana sayfa bölüm başlıkları** tek satırdır (`.section-title`: kicker + `h2`);
 başlığın yanına açıklama paragrafı veya bağlantı konmaz. Liste içeren her
@@ -155,16 +164,14 @@ boyutu uydurulmaz.
 **Uzun sayfalar tek bir düzeni tekrarlamaz.** Bölümler birbirinden farklı
 kurulur ve aralarına nefes alanı konur. Hizmetler sayfası bu kalıbın örneğidir:
 
-1. Numaralı geniş satırlar (`.service-index`) — 01–04, hizmet adı, tek
+1. Numaralı geniş satırlar (`.service-index`) — 01–05, hizmet adı, tek
    cümle ve sağda kapsadığı işler etiket olarak (`services[].capabilityKeys`).
    Ana sayfadaki hizmet kartları ve koyu panel burada **tekrarlanmaz**; bir alt
    sayfa, ana sayfadan geldiği bölümün bileşenini yeniden kullanmaz.
    Satırlar açılır (`ServiceIndex`): açılan kısımda tek cümle, üç madde ve
-   iletişim bağlantısı durur (`servicesPage.details.<id>.text` ve
-   `.points.p1–p3`). Ana sayfadaki her hizmet kartı `serviceFocusPath(id)` ile
-   `/services?service=<id>` adresine gider; sayfa o satırı açık, üst barın
-   altına kaydırılmış ve klavye odağında getirir. Sayfa içinde başka satır
-   açmak adresi günceller ama sayfayı kaydırmaz.
+   hizmetin kendi sayfasına bağlantı durur (`servicesPage.details.<id>.text`
+   ve `.points.p1–p3`). Eski `/services?service=<id>` adresleri hâlâ o satırı
+   açık getirir (`serviceFocusPath`).
 2. Tam genişlikte **slogan bandı** (`.slogan-band`) — bölümleri ayırır
 3. Yoğun iki sütunlu liste (`.capability-grid`) — ikon + başlık + tek cümle
 4. Dar dikey akış (`.process-steps`) + yanında koyu söz bloğu (`.promise`)
@@ -340,15 +347,29 @@ Döngü, listeyi üç kez basıp orta kopyadan başlatarak kurulur. Konum
 düzeltmesi kaydırma **bittikten sonra** yapılır; kaydırma sırasında yapılınca
 tarayıcının snap davranışıyla çakışıp konumu sıfırlıyordu.
 
-Her ürün ayrıca `kind` alanı taşır (`app`, `game`, `platform`). Filtreler
-`productFilters` dizisinden gelir ve seçim **adres satırında** tutulur
+Filtreler hizmetlere göredir (Web ve panel, Mobil, Otomasyon, Yapay zekâ,
+Oyunlar) ve işin `services` alanına bakar; bir iş birden çok filtrede
+çıkabilir. Filtreler `productFilters` dizisinden gelir ve seçim **adres satırında** tutulur
 (`/products?filter=game`), böylece filtrelenmiş görünüm paylaşılabilir.
 Yeni bir filtre eklemek için diziye bir kayıt ve `productsPage.filters`
 altına etiket eklemek yeterlidir.
 
 Metin konusunda ölçü: sayfa başlığı kendi kendini anlatır. Başlığın üstüne
-bölüm etiketi, altına uzun tanıtım paragrafı yazılmaz. Küçük ölçekli işler
-"küçük işler" değil **"diğer projelerimiz"** başlığıyla listelenir.
+bölüm etiketi, altına uzun tanıtım paragrafı yazılmaz. Menüde bu sayfanın
+adı **Projeler**'dir (EN: Work); adres `/products` olarak kalır.
+
+### Hizmet sayfaları
+Beş hizmet vardır ve her birinin kendi sayfası bulunur (`/services/<slug>`,
+`services` dizisi, `src/data/site.ts`): Kurumsal web ve paneller, Mobil
+uygulama, Otomasyon ve entegrasyon, Yapay zekâ asistanları, SEO/GEO ve
+performans. Metinler `serviceTopicsPage.items.<id>` altındadır: `title`,
+`description`, `lead`, `parts.problem/approach/delivery`, `questions.q1–q4`.
+Sayfa; bu hizmette yapılan işleri (`services` alanı o hizmeti içeren ürünler),
+SSS'yi ve diğer hizmetleri gösterir; `Service` ve `FAQPage` yapısal verisi
+yayınlar (`useStructuredData`). Ana sayfadaki hizmet kartları doğrudan bu
+sayfalara gider. Yeni hizmet için diziye kayıt ve dört çeviri grubu
+(`services.items`, `servicesPage.details`, `serviceTopicsPage.items`) yeterlidir;
+rota ön render listesine kendiliğinden girer.
 
 ### 8. İkon stili (değiştirilmez)
 Tüm ikonlar `src/components/Icons.tsx` içindeki `paths` sözlüğünde, tek bir
@@ -392,7 +413,7 @@ içindedir, metin değil veri oldukları için çeviri dosyalarında tutulmaz.
 Ürün sayfasının içeriği `productPages.items.<key>` altındadır.
 `overview.p1` ve `overview.p2` her ürün için zorunludur. Ek bölümler
 (sayılar, öne çıkanlar, yolculuk, perde arkası, durum) yalnızca üründeki
-`detail` alanında anahtarları verildiğinde görünür; örnek için Barbaros
+`detail` alanında anahtarları verildiğinde görünür; örnek için Anlık Eleman
 kaydına bakın. Böylece her ürün sayfası açılır, içerik derinliği ürüne göre
 değişir.
 
@@ -402,8 +423,9 @@ dosya yüklenemezse otomatik olarak yer tutucuya düşer. Bu yüzden henüz
 yüklenmemiş bir görselin yolu veriye yazılabilir.
 
 Proje görselleri `src/assets/` altında durur ve veri dosyasına `import`
-edilir (örnek: `src/assets/bks-logo.png` → Barbaros: Kızıl Sakal). Böylece
-Vite dosyayı işler ve eksik dosya derlemede hata verir.
+edilir (örnek: `src/assets/references/kurufasulyem.webp`). Böylece
+Vite dosyayı işler ve eksik dosya derlemede hata verir. Görseller eklenmeden
+önce küçültülür (en fazla ~480px, webp); yüzlerce KB'lık PNG eklenmez.
 
 ### 11. Görsel yer tutucuları
 Gerçek görseller henüz yok. Görsel alanları `mock-image` sınıfıyla CSS
@@ -435,9 +457,22 @@ src/
   components/         Header, Hero, Services, Products, Approach, Insights,
                       Footer, Logo, Icons, ProductIcon, Breadcrumbs,
                       LanguageSwitcher
-  assets/             proje görselleri (bks-logo.png ve 512px sürümü)
+  assets/             logo-256.webp (logo.png'nin küçük kopyası), proje logoları
   styles.css          tasarım token'ları ve tüm stiller
 ```
+
+## Hız
+
+- Sayfalar derlemede HTML olarak basılır ve tarayıcıda **hydrateRoot** ile
+  devralınır (baştan çizilmez). Bu yüzden ön render ile istemcinin ilk çizimi
+  aynı olmalıdır: `localStorage`, `window` gibi yalnızca tarayıcıda olan
+  değerler `useEffect` içinde okunur (örnek: `CookieConsent`). Sunucu
+  `MemoryRouter`'ı İngilizce sayfalarda `basename="/en"` ile çalışır.
+- Açılan sayfanın paketi ve dil dosyası `modulepreload` ile HTML'e yazılır
+  (`scripts/prerender.mjs`, Vite manifest'i).
+- Inter yazı tipi `public/fonts/` altından gelir (değişken, latin +
+  latin-ext); Google Fonts'a bağlantı yoktur.
+- Logo bileşeni `src/assets/logo-256.webp` kullanır; kaynak yine `logo.png`.
 
 ## Tasarım sistemi
 

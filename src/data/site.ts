@@ -1,10 +1,10 @@
-// Kart ikonu için 512px'e indirilmiş sürüm; kaynak dosya bks-logo.png
-import bksLogo from '../assets/bks-logo-512.png'
-// Referans logoları kendi sitelerinden alındı; ileride veritabanından gelecek
-import askadroVipLogo from '../assets/references/askadro-vip.jpeg'
-import elysPrimeLogo from '../assets/references/elys-prime.png'
-import inceptionRentLogo from '../assets/references/inception-rent.png'
-import veraxisHrLogo from '../assets/references/veraxis-hr.png'
+// Proje logoları kendi sitelerinden alınıp küçültüldü (webp); ileride veritabanından gelecek
+import askadroVipLogo from '../assets/references/askadro-vip.webp'
+import ekareSanatLogo from '../assets/references/ekare-sanat.svg'
+import elysPrimeLogo from '../assets/references/elys-prime.webp'
+import inceptionRentLogo from '../assets/references/inception-rent.webp'
+import kurufasulyemLogo from '../assets/references/kurufasulyem.webp'
+import veraxisHrLogo from '../assets/references/veraxis-hr.webp'
 import { markdownInsights, type InsightLanguage, type InsightText } from './insightPosts'
 
 /**
@@ -41,10 +41,18 @@ export type ProductDetail = {
   featureKeys?: string[]
   hasTech?: boolean
   hasStatus?: boolean
+  /**
+   * Vaka anlatımı: productPages.items.<key>.case.{problem,solution,result}.
+   * Her proje sayfasında sorun, çözüm ve sonuç olarak görünür.
+   */
+  hasCase?: boolean
 }
 
-/** Ürünler sayfasındaki filtre grupları */
-export type ProductKind = 'app' | 'game' | 'platform'
+/** İşin türü: kurumsal web, mobil uygulama, çok parçalı platform, otomasyon veya oyun */
+export type ProductKind = 'web' | 'app' | 'platform' | 'automation' | 'game'
+
+/** Hizmet kimlikleri; metinler services.items.<id> ve serviceTopicsPage.items.<id> altında */
+export type ServiceId = 'webPanels' | 'mobile' | 'automation' | 'aiAssistant' | 'seo'
 
 export type Product = {
   id: string
@@ -52,6 +60,8 @@ export type Product = {
   key: string
   status: 'live' | 'soon'
   kind: ProductKind
+  /** İşin ait olduğu hizmetler; ürünler sayfasındaki filtre ve hizmet sayfalarındaki iş listesi buradan gelir */
+  services: ServiceId[]
   /** Ürünler sayfasının üst vitrininde gösterilir */
   featured?: boolean
   /** Görsel yoksa arayüz otomatik olarak yer tutucuya düşer */
@@ -79,6 +89,7 @@ export const products: Product[] = [
     key: 'anlikEleman',
     status: 'live',
     kind: 'platform',
+    services: ['mobile', 'webPanels'],
     featured: true,
     icon: 'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/25/37/1c/25371c3b-bb08-275d-4fa3-55eaba68ef3d/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg',
     tone: 'mint',
@@ -117,6 +128,7 @@ export const products: Product[] = [
       ],
       hasTech: true,
       hasStatus: true,
+      hasCase: true,
     },
   },
   {
@@ -124,6 +136,7 @@ export const products: Product[] = [
     key: 'sigortaMobil',
     status: 'live',
     kind: 'app',
+    services: ['mobile'],
     icon: 'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/83/19/e4/8319e467-c259-a03f-a3cf-6f06b78da560/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg',
     tone: 'mint',
     screenshots: [
@@ -140,13 +153,143 @@ export const products: Product[] = [
       },
     ],
     metaKeys: ['ios', 'android', 'free'],
-    detail: {},
+    detail: { hasCase: true },
+  },
+  {
+    id: 'askadro-vip',
+    key: 'askadroVip',
+    status: 'live',
+    kind: 'platform',
+    services: ['webPanels', 'automation', 'seo'],
+    featured: true,
+    icon: askadroVipLogo,
+    tone: 'ink',
+    links: [{ kind: 'web', url: 'https://askadrovip.com/' }],
+    metaKeys: ['web', 'panel', 'server'],
+    detail: {
+      platforms: [
+        { key: 'web', icon: 'web', url: 'https://askadrovip.com/' },
+        { key: 'panel', icon: 'grid' },
+        { key: 'personnel', icon: 'people' },
+        { key: 'api', icon: 'server' },
+      ],
+      hasCase: true,
+    },
+  },
+  {
+    id: 'askadro-saha-qr',
+    key: 'askadroQr',
+    status: 'live',
+    kind: 'automation',
+    services: ['automation'],
+    icon: askadroVipLogo,
+    tone: 'ink',
+    links: [],
+    metaKeys: ['qr', 'notifications', 'server'],
+    detail: { hasCase: true },
+  },
+  {
+    id: 'girisim-akademi-whatsapp',
+    key: 'girisimAkademi',
+    status: 'live',
+    kind: 'automation',
+    services: ['automation'],
+    icon: null,
+    tone: 'mint',
+    links: [],
+    metaKeys: ['whatsapp', 'sheets', 'server'],
+    detail: { hasCase: true },
+  },
+  {
+    id: 'astalentvip',
+    key: 'asTalentVip',
+    status: 'live',
+    kind: 'web',
+    services: ['webPanels', 'seo'],
+    icon: null,
+    tone: 'ink',
+    links: [{ kind: 'web', url: 'https://astalentvip.com/' }],
+    metaKeys: ['web', 'seo'],
+    detail: { hasCase: true },
+  },
+  {
+    id: 'veraxis-hr',
+    key: 'veraxisHr',
+    status: 'live',
+    kind: 'web',
+    services: ['webPanels'],
+    icon: veraxisHrLogo,
+    tone: 'mint',
+    links: [{ kind: 'web', url: 'https://veraxishr.com/' }],
+    metaKeys: ['web', 'multilingual'],
+    detail: { hasCase: true },
+  },
+  {
+    id: 'kurufasulyem',
+    key: 'kurufasulyem',
+    status: 'live',
+    kind: 'web',
+    services: ['webPanels', 'seo'],
+    icon: kurufasulyemLogo,
+    tone: 'mint',
+    links: [{ kind: 'web', url: 'https://kurufasulyem.com/' }],
+    metaKeys: ['web', 'seo'],
+    detail: { hasCase: true },
+  },
+  {
+    id: 'ekare-sanat',
+    key: 'ekareSanat',
+    status: 'live',
+    kind: 'web',
+    services: ['webPanels'],
+    icon: ekareSanatLogo,
+    tone: 'violet',
+    links: [{ kind: 'web', url: 'https://ekare-sanat.web.app/' }],
+    metaKeys: ['web', 'threeD'],
+    detail: { hasCase: true },
+  },
+  {
+    id: 'inception-rent',
+    key: 'inceptionRent',
+    status: 'live',
+    kind: 'web',
+    services: ['webPanels'],
+    icon: inceptionRentLogo,
+    tone: 'ink',
+    links: [{ kind: 'web', url: 'https://belekcarrent.com/' }],
+    metaKeys: ['web', 'booking'],
+    detail: { hasCase: true },
+  },
+  {
+    id: 'emras-kitchen',
+    key: 'emrasKitchen',
+    status: 'live',
+    kind: 'web',
+    services: ['webPanels'],
+    icon: null,
+    tone: 'mint',
+    links: [{ kind: 'web', url: 'https://emraninmutfagi.com/' }],
+    metaKeys: ['web'],
+    detail: { hasCase: true },
+  },
+  {
+    id: 'elys-prime',
+    key: 'elysPrime',
+    status: 'live',
+    kind: 'web',
+    services: ['webPanels'],
+    icon: elysPrimeLogo,
+    tone: 'ink',
+    links: [{ kind: 'web', url: 'https://elysprime.com/' }],
+    metaKeys: ['web'],
+    detail: { hasCase: true },
   },
   {
     id: 'ai-asistan-platformu',
     key: 'aiPlatform',
     status: 'soon',
     kind: 'platform',
+    services: ['aiAssistant', 'automation'],
     icon: null,
     tone: 'mint',
     links: [],
@@ -169,6 +312,7 @@ export const products: Product[] = [
       ],
       hasTech: true,
       hasStatus: true,
+      hasCase: true,
     },
   },
   {
@@ -176,6 +320,7 @@ export const products: Product[] = [
     key: 'nappsa',
     status: 'live',
     kind: 'app',
+    services: ['mobile'],
     icon: 'https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/de/64/7d/de647d90-3890-8c0a-2e01-d7fa5f4b652a/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg',
     tone: 'ink',
     screenshots: [
@@ -188,13 +333,14 @@ export const products: Product[] = [
       { kind: 'appStore', url: 'https://apps.apple.com/tr/app/nappsa/id6744270311' },
     ],
     metaKeys: ['ios', 'free', 'year'],
-    detail: {},
+    detail: { hasCase: true },
   },
   {
     id: 'tilo',
     key: 'tilo',
     status: 'live',
     kind: 'game',
+    services: ['mobile'],
     icon: 'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f0/4a/ce/f04acefc-e39b-5c1a-da06-cd2b5ac578f7/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg',
     tone: 'mint',
     screenshots: [
@@ -214,6 +360,7 @@ export const products: Product[] = [
     key: 'gridGrin',
     status: 'live',
     kind: 'game',
+    services: ['mobile'],
     icon: 'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f8/83/fc/f883fcb2-223e-1878-56d3-41fb65b548ec/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg',
     tone: 'ink',
     screenshots: [
@@ -227,53 +374,19 @@ export const products: Product[] = [
     metaKeys: ['ios', 'free', 'year'],
     detail: {},
   },
-  {
-    id: 'bks',
-    key: 'bks',
-    status: 'soon',
-    kind: 'game',
-    featured: true,
-    icon: bksLogo,
-    tone: 'violet',
-    iconTheme: 'dark',
-    links: [],
-    metaKeys: ['unity', 'server', 'mmo'],
-    detail: {
-      statKeys: ['levels', 'ships', 'maps', 'classes', 'party'],
-      highlightKeys: ['factions', 'classes', 'combat', 'ships', 'world', 'social'],
-      journeyKeys: [
-        'smallBoat',
-        'firstQuests',
-        'newShips',
-        'build',
-        'combat',
-        'party',
-        'fleet',
-        'island',
-        'endgame',
-      ],
-      hasTech: true,
-      hasStatus: true,
-    },
-  },
 ]
 
-/** Daha küçük ölçekli, yayında olan işler. Ürün kartlarının altında listelenir. */
-export const smallWorks = [
-  { id: 'askadro-vip', key: 'askadroVip', url: 'https://askadrovip.com/' },
-  { id: 'veraxis-hr', key: 'veraxisHr', url: 'https://veraxishr.com/' },
-  { id: 'emras-kitchen', key: 'emrasKitchen', url: 'https://emraninmutfagi.com/' },
-  { id: 'inception-rent', key: 'inceptionRent', url: 'https://belekcarrent.com/' },
-  { id: 'elys-prime', key: 'elysPrime', url: 'https://elysprime.com/' },
-] as const
-
-/** Ürünler sayfasındaki filtre seçenekleri; sırayla gösterilir */
+/**
+ * Ürünler sayfasındaki filtre seçenekleri; sırayla gösterilir.
+ * Hizmet filtreleri işin `services` alanına bakar, bir iş birden çok filtrede çıkabilir.
+ */
 export const productFilters = [
   { key: 'all', match: () => true },
-  { key: 'app', match: (p: Product) => p.kind === 'app' },
+  { key: 'web', match: (p: Product) => p.services.includes('webPanels') },
+  { key: 'mobile', match: (p: Product) => p.services.includes('mobile') && p.kind !== 'game' },
+  { key: 'automation', match: (p: Product) => p.services.includes('automation') },
+  { key: 'ai', match: (p: Product) => p.services.includes('aiAssistant') },
   { key: 'game', match: (p: Product) => p.kind === 'game' },
-  { key: 'platform', match: (p: Product) => p.kind === 'platform' },
-  { key: 'soon', match: (p: Product) => p.status === 'soon' },
 ] as const
 
 export type ProductFilterKey = (typeof productFilters)[number]['key']
@@ -298,7 +411,7 @@ export const homeProducts = HOME_PRODUCT_IDS.map((id) => findProduct(id)).filter
 )
 
 /** Hero'daki telefon çiziminde görünen gerçek ürünler, bu sırayla */
-const HERO_PHONE_PRODUCT_IDS = ['anlik-eleman', 'sigortamobil', 'bks'] as const
+const HERO_PHONE_PRODUCT_IDS = ['anlik-eleman', 'sigortamobil', 'askadro-vip'] as const
 
 export const heroPhoneProducts = HERO_PHONE_PRODUCT_IDS.map((id) => findProduct(id)).filter(
   (product): product is Product => product !== undefined,
@@ -337,6 +450,7 @@ export const references: Reference[] = [
     url: 'https://belekcarrent.com/',
   },
   { id: 'elys-prime', name: 'Elys Prime', logo: elysPrimeLogo, url: 'https://elysprime.com/' },
+  { id: 'girisim-akademi', name: 'Girişim Akademi', logo: null },
 ]
 
 /**
@@ -344,19 +458,13 @@ export const references: Reference[] = [
  * Yeni bir kayıt eklendiğinde rakamlar kendiliğinden güncellenir.
  */
 export const siteStats = {
-  shipped:
-    products.filter((product) => product.status === 'live').length +
-    smallWorks.length,
+  shipped: products.filter((product) => product.status === 'live').length,
   apps: products.filter((product) =>
     product.links.some(
       (link) => link.kind === 'appStore' || link.kind === 'playStore',
     ),
   ).length,
-  web:
-    smallWorks.length +
-    products.filter((product) =>
-      product.links.some((link) => link.kind === 'web'),
-    ).length,
+  web: products.filter((product) => product.services.includes('webPanels')).length,
   building: products.filter((product) => product.status === 'soon').length,
 }
 
@@ -376,41 +484,40 @@ export const experienceKeys = [
 export const valueKeys = ['clarity', 'ownership', 'craft'] as const
 
 /**
- * Hizmetler. `capabilityKeys` Hizmetler sayfasındaki dizin satırında etiket
- * olarak görünür; metinler servicesPage.capabilities.<key>.title altındadır.
+ * Hizmetler: her biri kendi sayfasındadır (/services/<slug>).
+ * Metinler: kısa kart services.items.<id>, açılır satır servicesPage.details.<id>,
+ * ayrıntı sayfası serviceTopicsPage.items.<id> (giriş, üç bölüm, SSS).
+ * `capabilityKeys` Hizmetler sayfasındaki satırda etiket olarak görünür.
+ * O hizmette yapılan işler ürünlerin `services` alanından bulunur.
  */
-export const services = [
-  {
-    id: 'customSoftware',
-    icon: 'code',
-    featured: true,
-    capabilityKeys: ['web', 'mobile', 'product'],
-  },
-  {
-    id: 'product',
-    icon: 'chat',
-    featured: false,
-    capabilityKeys: ['chatbot', 'ai', 'integration'],
-  },
-  {
-    id: 'consulting',
-    icon: 'search',
-    featured: false,
-    capabilityKeys: ['seo', 'web', 'consulting'],
-  },
-  {
-    id: 'integration',
-    icon: 'grid',
-    featured: false,
-    capabilityKeys: ['services', 'integration', 'cloud'],
-  },
-] as const
+export type Service = {
+  id: ServiceId
+  slug: string
+  icon: string
+  featured: boolean
+  capabilityKeys: readonly string[]
+}
 
-/** Ayrıntılı hizmet sayfaları; metinler yalnızca çeviri dosyalarındadır. */
-export const serviceTopics = [
-  { id: 'kurumsal-yapay-zeka-asistani', key: 'aiAssistant', productId: 'ai-asistan-platformu' },
-  { id: 'is-akisi-otomasyonu', key: 'automation', productId: 'ai-asistan-platformu' },
-] as const
+export const services: Service[] = [
+  { id: 'webPanels', slug: 'kurumsal-web-ve-panel', icon: 'web', featured: true, capabilityKeys: ['web', 'services', 'integration'] },
+  { id: 'mobile', slug: 'mobil-uygulama-gelistirme', icon: 'mobile', featured: false, capabilityKeys: ['mobile', 'product', 'services'] },
+  { id: 'automation', slug: 'is-akisi-otomasyonu', icon: 'plug', featured: false, capabilityKeys: ['integration', 'services', 'cloud'] },
+  { id: 'aiAssistant', slug: 'kurumsal-yapay-zeka-asistani', icon: 'chat', featured: false, capabilityKeys: ['chatbot', 'ai', 'integration'] },
+  { id: 'seo', slug: 'seo-geo-performans', icon: 'search', featured: false, capabilityKeys: ['seo', 'geo', 'web'] },
+]
+
+export function findServiceBySlug(slug: string | undefined): Service | undefined {
+  return services.find((service) => service.slug === slug)
+}
+
+export function findService(id: string | null | undefined): Service | undefined {
+  return services.find((service) => service.id === id)
+}
+
+/** Bir hizmette yapılan işler; ürün listesindeki sırayla */
+export function productsForService(id: ServiceId): Product[] {
+  return products.filter((product) => product.services.includes(id))
+}
 
 /**
  * Hizmetler sayfasındaki yetenek listesi.
@@ -422,10 +529,11 @@ export const capabilities = [
   { key: 'web', icon: 'web' },
   { key: 'chatbot', icon: 'chat' },
   { key: 'seo', icon: 'search' },
+  { key: 'geo', icon: 'sparkle' },
   { key: 'services', icon: 'server' },
   { key: 'integration', icon: 'plug' },
   { key: 'product', icon: 'rocket' },
-  { key: 'ai', icon: 'sparkle' },
+  { key: 'ai', icon: 'compass' },
 ] as const
 
 /** Süreç bölümünün yanındaki değişmez söz listesi */
@@ -457,7 +565,7 @@ export const approachSteps = [
  * (bkz. insightPosts.ts). Aşağıdaki eski notların metinleri
  * locales/insights.items.<key> altındadır.
  */
-export type InsightProject = 'anlikEleman' | 'barbaros' | 'studio' | 'aiPlatform' | 'askadro'
+export type InsightProject = 'anlikEleman' | 'studio' | 'aiPlatform' | 'askadro'
 
 /** Notun hangi parçayla ilgili olduğu; listede rozet olarak görünür */
 export type InsightPlatform = 'web' | 'mobile' | 'panel' | 'backend' | 'game' | 'studio' | 'ai'
@@ -518,20 +626,6 @@ const legacyInsights: Insight[] = [
     date: '2026-09-02',
   },
   {
-    id: 'barbaros-sunucu-unity',
-    key: 'barbarosServer',
-    project: 'barbaros',
-    platform: 'backend',
-    date: '2026-08-28',
-  },
-  {
-    id: 'barbaros-harita-uretimi',
-    key: 'barbarosMaps',
-    project: 'barbaros',
-    platform: 'game',
-    date: '2026-08-21',
-  },
-  {
     id: 'calisma-ritmimiz',
     key: 'process',
     project: 'studio',
@@ -573,7 +667,7 @@ export function findLegalPage(id: string | undefined) {
  * Teklif formu seçenekleri; etiketler locales/quote altındadır.
  * İhtiyaç etiketleri iletişim formunun konu listesini (contact.form.subjects) paylaşır.
  */
-export const quoteNeeds = ['web', 'app', 'chatbot', 'project', 'seo', 'game', 'other'] as const
+export const quoteNeeds = ['web', 'app', 'automation', 'chatbot', 'seo', 'project', 'other'] as const
 export const quoteTimelines = ['asap', 'quarter', 'half', 'flexible'] as const
 export const quoteSteps = ['read', 'call', 'offer'] as const
 

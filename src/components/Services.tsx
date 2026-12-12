@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Icon } from './Icons'
 import { SectionMore } from './SectionMore'
 import { services } from '../data/site'
-import { routePath, serviceFocusPath } from '../lib/routes'
+import { routePath, serviceTopicPath } from '../lib/routes'
 
 export function Services() {
   const { t } = useTranslation()
@@ -15,14 +15,14 @@ export function Services() {
         <h2>{t('services.title')}</h2>
       </div>
 
-      <div className="services-layout">
-        <div className="service-grid">
+      {/* Beş hizmet kartı ve koyu panel tek ızgarada: masaüstünde 3x2 */}
+      <div className="service-grid">
           {services.map((service) => (
-            // Kart, Hizmetler sayfasında kendi satırını açık getirir
+            // Her hizmetin kendi sayfası vardır
             <Link
               className={`service-card${service.featured ? ' is-featured' : ''}`}
               key={service.id}
-              to={serviceFocusPath(service.id)}
+              to={serviceTopicPath(service.slug)}
             >
               <Icon name={service.icon} className="service-icon" />
               <h3>{t(`services.items.${service.id}.title`)}</h3>
@@ -32,7 +32,6 @@ export function Services() {
               </span>
             </Link>
           ))}
-        </div>
 
         <article className="panel panel-dark panel-globe">
           <div className="mock-image mock-globe" />

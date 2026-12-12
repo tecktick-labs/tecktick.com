@@ -10,7 +10,7 @@ export function Footer() {
   const { t } = useTranslation()
   const { pathname } = useLocation()
   // İletişim sayfasında aynı çağrı iki kez görünmesin
-  const showCta = pathname !== '/contact'
+  const showCta = pathname.replace(/\/$/, '') !== routePath('contact')
 
   return (
     <footer className="footer" id="contact">

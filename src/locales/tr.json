@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "Tecktick Labs",
-    "homeTitle": "Tecktick Labs — Web sitesi, mobil uygulama ve yapay zekâ çözümleri",
-    "description": "Tecktick Labs; web sitesi, mobil uygulama, yapay zekâ destekli chatbot, SEO geliştirmeleri ve özel yazılım çözümleri üreten teknoloji stüdyosu. Teck tick atın, gerisini bize bırakın."
+    "homeTitle": "Tecktick Labs — Bilişim çözümleri: web, panel, mobil, otomasyon ve yapay zekâ",
+    "description": "Tecktick Labs; işletmeler için kurumsal web siteleri, yönetim panelleri, mobil uygulamalar, iş akışı otomasyonları ve yapay zekâ asistanları geliştiren İstanbul merkezli bir bilişim çözümleri şirketi."
   },
   "language": {
     "label": "Dil",
@@ -14,7 +14,7 @@
   "nav": {
     "home": "Ana sayfa",
     "homeAria": "Tecktick Labs ana sayfa",
-    "products": "Ürünler",
+    "products": "Projeler",
     "services": "Hizmetler",
     "about": "Hakkımızda",
     "insights": "Atölyeden",
@@ -41,10 +41,10 @@
     "viewAll": "Tümünü gör"
   },
   "hero": {
-    "kicker": "Teknoloji Stüdyosu",
+    "kicker": "Bilişim Çözümleri",
     "titleStrong": "Teck tick atın.",
     "titleSoft": "Gerisini bize bırakın.",
-    "lead": "Web siteleri, mobil uygulamalar, yapay zekâ destekli chatbot sistemleri ve SEO çalışmalarıyla fikirleri çalışan dijital ürünlere dönüştürüyoruz.",
+    "lead": "İşletmeler için web siteleri, yönetim panelleri, mobil uygulamalar, otomasyonlar ve yapay zekâ asistanları geliştiriyoruz. İşinizi kolaylaştıran yazılımı birlikte kuruyoruz.",
     "ctaPrimary": "Birlikte inşa edelim",
     "ctaSecondary": "Hizmetler",
     "mock": {
@@ -77,21 +77,25 @@
     "kicker": "Hizmetlerimiz",
     "title": "Fikirden etkiye.",
     "items": {
-      "customSoftware": {
-        "title": "Web & Mobil Uygulama",
-        "description": "Kurumsal web siteleri, yönetim panelleri, iOS ve Android uygulamalar."
+      "webPanels": {
+        "title": "Kurumsal web ve paneller",
+        "description": "Hızlı açılan kurumsal siteler, müşteri portalları ve ekibin işini yönettiği paneller."
       },
-      "product": {
-        "title": "Chatbot & Yapay Zekâ",
-        "description": "Verinizle konuşan akıllı asistanlar, destek botları ve otomasyon."
+      "mobile": {
+        "title": "Mobil uygulama",
+        "description": "iPhone ve Android'de çalışan, mağazada yayına alınmış uygulamalar."
       },
-      "consulting": {
-        "title": "SEO & Performans",
-        "description": "Arama motoru görünürlüğü, teknik SEO ve açılış hızı iyileştirmeleri."
+      "automation": {
+        "title": "Otomasyon ve entegrasyon",
+        "description": "Elle yapılan tekrar eden işleri yazılıma devreden akışlar ve sistem bağlantıları."
       },
-      "integration": {
-        "title": "Özel Yazılım & Entegrasyon",
-        "description": "İş kurallarınıza özel sistemler ve dış servis bağlantıları."
+      "aiAssistant": {
+        "title": "Yapay zekâ asistanları",
+        "description": "Şirketin kendi bilgisiyle cevap veren, yetki kurallarına bağlı asistanlar."
+      },
+      "seo": {
+        "title": "SEO, GEO ve performans",
+        "description": "Google'da ve yapay zekâ aramalarında bulunur, hızlı açılan siteler."
       }
     },
     "panel": {
@@ -101,8 +105,8 @@
     }
   },
   "products": {
-    "kicker": "Ürünlerimiz",
-    "title": "Ürünler ve işler.",
+    "kicker": "Projelerimiz",
+    "title": "Projeler ve işler.",
     "items": {
       "anlikEleman": {
         "name": "Anlık Eleman",
@@ -140,11 +144,65 @@
         "tagline": "Okuması kolay, bırakması zor.",
         "description": "Blokları yerleştir, alan aç, komboları kovala. Süre baskısı yok. Sadece temiz bir bulmaca ritmi ve kendi rekorun."
       },
-      "bks": {
-        "name": "Barbaros: Kızıl Sakal",
-        "category": "MMO Oyun / Geliştiriliyor",
-        "tagline": "Akdeniz'de geçen çok oyunculu korsan dünyası.",
-        "description": "Kendi ekibimizle geliştirdiğimiz MMO. Unity istemcisi, oyun sunucusu, API ve veritabanı birlikte ilerliyor; dünya, savaş ve ilerleme sistemleri şekilleniyor."
+      "askadroVip": {
+        "name": "AS Kadro VIP",
+        "category": "Personel temini / Web + Panel",
+        "tagline": "Site, yönetim paneli ve personel ekranı tek sistemde.",
+        "description": "Otel, depo, mağaza ve etkinliklere personel sağlayan AS Kadro için kurumsal site, iç yönetim paneli ve çalışanlara özel ekran."
+      },
+      "askadroQr": {
+        "name": "AS Kadro saha QR ve bildirim sistemi",
+        "category": "Otomasyon / QR + Bildirim",
+        "tagline": "Sahada giriş çıkış QR ile, haberler doğru kişiye kendiliğinden.",
+        "description": "Onaylanan işin sahasında personel giriş ve çıkışını QR ile kaydeden, talep ve değişiklikleri ilgili kişilere otomatik bildiren sistem."
+      },
+      "girisimAkademi": {
+        "name": "Girişim Akademi WhatsApp otomasyonu",
+        "category": "Otomasyon / WhatsApp + Excel",
+        "tagline": "Tablodan seç, mesajı yaz, gönder; sonuç tabloya yazılsın.",
+        "description": "Girişim Akademi ekibinin Excel ve Google Sheets tablolarından seçtiği kişilere WhatsApp mesajı gönderdiği ve sonucu tabloya geri yazdığı panel."
+      },
+      "asTalentVip": {
+        "name": "AS Talent VIP",
+        "category": "İK danışmanlığı / Web",
+        "tagline": "Beyaz yaka işe alım ve İK danışmanlığı için kurumsal site.",
+        "description": "Seçme ve yerleştirme, teknik bordrolama, teşvik ve İK danışmanlığı hizmetlerini ayrı sayfalarda anlatan kurumsal site."
+      },
+      "veraxisHr": {
+        "name": "Veraxis HR",
+        "category": "İK & yönetim danışmanlığı / Web",
+        "tagline": "Danışmanlık hizmetlerini çok dilli anlatan kurumsal site.",
+        "description": "İşe alım, performans yönetimi ve organizasyonel gelişim alanlarında danışmanlık sunan şirket için çok dilli kurumsal site."
+      },
+      "kurufasulyem": {
+        "name": "Kuru Fasulyem",
+        "category": "Yöresel ürünler / Web",
+        "tagline": "İspir'in ürünlerini tanıtan, sipariş WhatsApp'tan.",
+        "description": "İspir yöresinin kuru fasulye, dut, pekmez, pestil ve bal gibi ürünlerini tanıtan, siparişi telefon ve WhatsApp'a bağlayan katalog sitesi."
+      },
+      "ekareSanat": {
+        "name": "Ekare Sanat Akademi",
+        "category": "Sanat akademisi / Web + 3D",
+        "tagline": "Kaydırdıkça dans eden üç boyutlu bir tanıtım sitesi.",
+        "description": "Dans, müzik ve bale eğitimi veren Ekare Sanat Akademi için sayfa kaydırıldıkça dans eden üç boyutlu karakterle hazırlanan tanıtım sitesi."
+      },
+      "inceptionRent": {
+        "name": "Inception Rent a Car",
+        "category": "Araç kiralama / Web",
+        "tagline": "Filoyu gösteren, rezervasyonu kolaylaştıran site.",
+        "description": "Belek ve Antalya çevresinde araç kiralama; filo listeleme, fiyat ve teslim noktası seçimiyle rezervasyon."
+      },
+      "emrasKitchen": {
+        "name": "Emran'ın Mutfağı",
+        "category": "Butik pastane / Web",
+        "tagline": "Özel pasta ve tatlı masası için tanıtım ve sipariş sitesi.",
+        "description": "Doğum günü, nişan ve kurumsal etkinlikler için özel pasta ve tatlı masası hazırlayan butik mutfağın tanıtım ve sipariş sitesi."
+      },
+      "elysPrime": {
+        "name": "Elys Prime",
+        "category": "Konut projesi / Web",
+        "tagline": "Bir konut projesini tek sayfada anlatan tanıtım sitesi.",
+        "description": "Bulki Yapı'nın Elys Prime yaşam projesi için proje görselleri ve daire planlarını tek sayfada toplayan tanıtım sitesi."
       }
     },
     "meta": {
@@ -160,37 +218,16 @@
       "mmo": "MMO",
       "server": "Sunucu + API",
       "android": "Android",
-      "ai": "Chatbot + AI"
-    },
-    "smallWorks": {
-      "slogan": "Bazen 1 saat, bazen 1 yıl. Hepsi Tecktick.",
-      "items": {
-        "askadroVip": {
-          "name": "AS Kadro VIP",
-          "category": "İnsan kaynakları & personel temini / Web",
-          "description": "Otelcilik, lojistik, perakende ve etkinlik sektörleri için dönemsel ve tam zamanlı personel temini sunan kurumsal İK platformu."
-        },
-        "veraxisHr": {
-          "name": "Veraxis HR",
-          "category": "İK & yönetim danışmanlığı / Web",
-          "description": "İşe alım, performans yönetimi ve organizasyonel gelişim süreçlerinde stratejik danışmanlık sunan çok dilli kurumsal site."
-        },
-        "emrasKitchen": {
-          "name": "Emran'ın Mutfağı",
-          "category": "Butik pastane / Web",
-          "description": "Doğum günü, nişan ve kurumsal etkinlikler için özel pasta ve tatlı masası sunan butik mutfağın tanıtım ve sipariş sitesi."
-        },
-        "inceptionRent": {
-          "name": "Inception Rent a Car",
-          "category": "Araç kiralama / Web",
-          "description": "Belek ve Antalya çevresinde ekonomiden lükse araç kiralama; filo listeleme, fiyatlandırma ve teslim noktası seçimiyle rezervasyon."
-        },
-        "elysPrime": {
-          "name": "Elys Prime",
-          "category": "Konut projesi / Web",
-          "description": "Bulki Yapı'nın Elys Prime yaşam projesi için tanıtım sitesi; proje görselleri ve daire planları tek sayfada."
-        }
-      }
+      "ai": "Chatbot + AI",
+      "panel": "Yönetim paneli",
+      "qr": "QR",
+      "notifications": "Bildirim",
+      "whatsapp": "WhatsApp",
+      "sheets": "Excel + Sheets",
+      "seo": "SEO",
+      "multilingual": "Çok dilli",
+      "threeD": "3D",
+      "booking": "Rezervasyon"
     }
   },
   "approach": {
@@ -260,28 +297,6 @@
           "p3": "Web ve mobil birlikte ilerliyor; iki taraf da aynı ekranları ve aynı dili kullanıyor."
         }
       },
-      "barbarosServer": {
-        "tag": "Barbaros: Kızıl Sakal",
-        "status": "Geliştiriliyor",
-        "title": "Sunucu ve Unity aynı ritimde",
-        "excerpt": "MMO tarafında oyun sunucusu, API ve veritabanı ile Unity istemcisini senkron geliştiriyoruz. Her yeni mekanik önce sunucuda karşılığını buluyor, ardından oyun içinde oynanabilir hâle geliyor.",
-        "body": {
-          "p1": "Barbaros: Kızıl Sakal'da oyunun kuralları sunucuda çalışıyor. Unity tarafı görüntüyü, kontrolü ve oyunun hissini taşıyor.",
-          "p2": "Oyun sunucusu, API ve veritabanını Unity istemcisiyle senkron geliştiriyoruz. Yeni bir mekanik önce veri modelinde ve sunucuda karşılığını buluyor, ardından oyun içinde oynanabilir hâle geliyor.",
-          "p3": "Bu sıralama, denizdeki herkesin aynı gerçeği görmesini sağlıyor: bir atışın isabet edip etmediğine istemci değil sunucu karar veriyor."
-        }
-      },
-      "barbarosMaps": {
-        "tag": "Barbaros: Kızıl Sakal",
-        "status": "Geliştiriliyor",
-        "title": "Unity'de haritaları kuruyoruz",
-        "excerpt": "Oyun dünyasının haritalarını Unity tarafında üretiyoruz: adalar, limanlar, açık deniz alanları ve haritalar arası geçiş noktaları.",
-        "body": {
-          "p1": "Oyun dünyasının haritalarını Unity tarafında üretiyoruz. Adalar, limanlar, açık deniz alanları ve haritalar arası geçiş noktaları tek tek kuruluyor.",
-          "p2": "Her harita yalnızca görsel bir alan değil; hangi bölgenin daha tehlikeli olduğu, nerede ganimet çıktığı ve nereden başka bir haritaya geçildiği de bu aşamada belirleniyor.",
-          "p3": "Hedef, yüzlerce geminin aynı anda görülebileceği, okunabilir ve performanslı bir deniz oluşturmak."
-        }
-      },
       "process": {
         "tag": "Stüdyo",
         "status": "Her hafta",
@@ -301,7 +316,7 @@
     "copyright": "© {{year}} Tecktick Labs"
   },
   "productPages": {
-    "back": "Tüm ürünler",
+    "back": "Tüm projeler",
     "overviewTitle": "Genel bakış",
     "highlightsTitle": "Öne çıkanlar",
     "journeyTitle": "Oyuncunun yolculuğu",
@@ -390,12 +405,22 @@
         },
         "status": {
           "text": "Platform yayında ve gelişmeye devam ediyor. Şu anki ağırlık işveren panelinde, mobil deneyimde ve başvuru akışının sadeleştirilmesinde."
+        },
+        "case": {
+          "problem": "Günlük ve sezonluk işlerde işveren aynı gün çalışan arıyor, çalışan da müsait olduğu günlerde iş bulmak istiyor; ama bu buluşma çoğu zaman telefon zincirleriyle ve tanıdıklar üzerinden yürüyor.",
+          "solution": "İşverenin ilan açtığı, çalışanın konumuna yakın ilanlara başvurduğu, iki tarafın mesajlaştığı bir platform kurduk: halka açık site, işveren paneli, iOS ve Android uygulaması ve hepsini besleyen tek bir arka plan sistemi.",
+          "result": "Anlık Eleman web'de ve App Store'da yayında; işveren ve çalışan aynı ilanı, başvuruyu ve mesajı hangi ekrandan girerse girsin aynı şekilde görüyor."
         }
       },
       "sigortaMobil": {
         "overview": {
           "p1": "SigortaMobil, sigorta işlerini tek bir uygulamada toplayan bir mobil çözüm. Kullanıcı teklifini alıyor, aktif poliçelerini görüyor ve istediği zaman PDF olarak indiriyor.",
           "p2": "Uygulamayı iOS ve Android için birlikte geliştirdik. Arayüzü sadeleştirerek teklif alma ve poliçe görüntüleme akışını birkaç adıma indirdik; hasar anında destek talebi de aynı yerden açılıyor."
+        },
+        "case": {
+          "problem": "Sigorta işlerinde teklif almak, aktif poliçeyi bulmak ve hasar anında destek istemek farklı kanallara dağılmış durumdaydı.",
+          "solution": "Teklif, poliçe görüntüleme, PDF indirme ve hasar destek talebini tek bir uygulamada topladık; akışları birkaç adıma indirdik.",
+          "result": "SigortaMobil iOS ve Android'de yayında; kullanıcı poliçesine ve destek talebine tek uygulamadan ulaşıyor."
         }
       },
       "aiPlatform": {
@@ -466,12 +491,22 @@
         },
         "status": {
           "text": "Platformun çekirdek mimarisi, veri bağlayıcıları, yetki senaryoları ve widget altyapısı geliştirme aşamasında. İlk kurumsal pilot kurulumlar için hazırlıklar sürüyor."
+        },
+        "case": {
+          "problem": "Şirket bilgisi dokümanlara, panellere ve farklı sistemlere dağıldığında aynı sorular tekrar tekrar insanlara soruluyor.",
+          "solution": "Şirketin kendi kaynaklarıyla cevap veren, yetki kurallarına bağlı, web sohbeti, yönetim paneli ve servis bağlantısı olarak kullanılabilen bir asistan platformu geliştiriyoruz.",
+          "result": "Platform geliştirme aşamasında; hizmet olarak kurduğumuz asistanlar bu çalışmanın üzerine inşa ediliyor."
         }
       },
       "nappsa": {
         "overview": {
           "p1": "Nappsa, gün içinde verilen küçük kararları hafifletmek için kurulmuş bir öneri uygulaması. Bugün ne yesem, ne izlesem, ne yapsam sorularına kısa ve derlenmiş cevaplar verir.",
           "p2": "Amaç sonsuz bir liste sunmak değil, seçmeyi kolaylaştırmak. Öneriler günlük olarak tazelenir ve kullanıcıyı uzun aramalar yerine tek bir karara götürür."
+        },
+        "case": {
+          "problem": "Ne yesem, ne izlesem, ne yapsam gibi küçük kararlar gün içinde fark edilmeden yorucu hale geliyor.",
+          "solution": "Güne özel derlenmiş, kısa öneriler sunan sade bir iOS uygulaması tasarladık; uzun listeler yerine tek bir karara götüren bir akış kurduk.",
+          "result": "Nappsa App Store'da ücretsiz olarak yayında."
         }
       },
       "tilo": {
@@ -486,95 +521,157 @@
           "p2": "Süre baskısı yerine yer açma ve kombo kurma üzerine oynanır. Asıl rakip kendi rekorundur."
         }
       },
-      "bks": {
+      "askadroVip": {
         "overview": {
-          "p1": "Barbaros: Kızıl Sakal, 1300–1500 arası denizcilik atmosferinden beslenen, yukarıdan bakışlı ve gerçek zamanlı çok oyunculu bir deniz dünyası. Oyuncu küçük bir tekneyle başlar; görevler, savaşlar ve ticaretle güçlendikçe daha büyük gemilere ve daha derin sulara açılır.",
-          "p2": "Oyun tek bir savaş alanından ibaret değil. Keşif, deniz savaşı, ekipman geliştirme, ticaret ve filo siyaseti aynı denizde iç içe geçer. Uzun soluklu bir MMO olarak tasarlanıyor: hedef bir maçı kazanmak değil, denizde kendi adını duyurmak."
+          "p1": "AS Kadro; otellere, depolara, mağazalara ve etkinliklere personel sağlayan bir ekip. İş çoğu zaman çok hızlı ilerliyor: bir otel sabah arayıp akşam için on kişi isteyebiliyor.",
+          "p2": "Bu hıza ayak uyduracak araçları AS Kadro'yla birlikte kurduk: yeni kurumsal site, ekibin talepleri ve personeli yönettiği panel ve her çalışanın kendi işini gördüğü ekran. İş her hafta biraz daha gelişiyor."
         },
-        "stats": {
-          "levels": {
-            "value": "128",
-            "label": "Karakter seviyesi"
+        "platforms": {
+          "web": {
+            "title": "Kurumsal site",
+            "text": "İş arayanın ve personel arayan şirketin ne yapacağını birkaç adımda gördüğü, Türkçe ve İngilizce site."
           },
-          "ships": {
-            "value": "10",
-            "label": "Gemi kademesi"
+          "panel": {
+            "title": "Yönetim paneli",
+            "text": "Şirket talepleri, personel havuzu, toplu atama ve raporların yönetildiği iç panel."
           },
-          "maps": {
-            "value": "14",
-            "label": "Harita"
+          "personnel": {
+            "title": "Personel ekranı",
+            "text": "Her çalışanın kendi işini, gününü ve belgelerini tek yerde gördüğü ekran."
           },
-          "classes": {
-            "value": "4",
-            "label": "Oyun tarzı"
-          },
-          "party": {
-            "value": "6",
-            "label": "Gemilik takım"
+          "api": {
+            "title": "Arka plan sistemi",
+            "text": "Hesaplar, yetkiler, talepler, giriş çıkış kayıtları ve bildirimleri yöneten sistem."
           }
         },
-        "highlights": {
-          "factions": {
-            "title": "İki taraf, iki dünya",
-            "description": "Korsanlar ve Şehirliler birbirine rakip iki taraf. Her birinin kendi başlangıç bölgesi, gemileri, mimarisi ve karakterleri var. Seçtiğin taraf denizde nasıl karşılandığını belirliyor."
-          },
-          "classes": {
-            "title": "Aynı gemi, dört ayrı kaptan",
-            "description": "Gonzales hız ve manevra, Marta iyileştirme ve destek, Zoro doğrudan hasar, Bruno ön hatta dayanıklılık üzerine oynar. Gemi görünümü sınıftan bağımsız olduğu için aynı gemiyle bambaşka iki oyun tarzı çıkabiliyor."
-          },
-          "combat": {
-            "title": "Doğru anda doğru gülle",
-            "description": "Savaşın merkezinde top ve zıpkın var, ama farkı mühimmat yaratıyor. Kimi gülle yavaşlatır, kimi zırh kırar, kimi ateş ya da zehir bırakır, kimi rakibin iyileşmesini keser. Kazanan en büyük topu değil, o anın doğru seçimini yapan olur."
-          },
-          "ships": {
-            "title": "Küçük tekneden amiral gemisine",
-            "description": "On gemi kademesi boyunca gövde büyür, top sayısı artar, yelkenler ve süslemeler değişir. Yelken, dümen, gövde, pruva figürü ve mürettebat gibi alanlar ayrı ayrı geliştirilir. Yükseltme risklidir: seviye arttıkça şans azalır, bu yüzden iyi bir parça denizde gerçekten değerlidir."
-          },
-          "world": {
-            "title": "Sisin ardındaki deniz",
-            "description": "Harita baştan açık değil; görüş alanının dışı savaş sisiyle kaplı, bu yüzden rakibi önce fark etmek avantaj. Sunucu zaman zaman denizde daha tehlikeli ve daha çok ödül veren bölgeler açar. Sandıklar, deniz canavarları, boss'lar ve balıkçılık bu dünyaya dağılmış durumda."
-          },
-          "social": {
-            "title": "Takımdan filoya",
-            "description": "Altı gemiye kadar birlikte hareket eden takımlar, uzun vadede kalıcı filolara dönüşür. Filolar ada sahibi olabilir, savunma kuleleri dikebilir ve bölgenin kontrolü için savaşır. Oyuncular arası pazar da bu dengeyi besler."
-          }
+        "case": {
+          "problem": "Talepler telefonda, personel listeleri tablolarda, siteden gelen mesajlar e-postada dağınık duruyordu; hızlı bir işte kimin nereye gideceğini takip etmek zorlaşıyordu.",
+          "solution": "Siteyi yeniledik, siteden gelen her talebin düştüğü bir yönetim paneli ve çalışanlara özel bir ekran kurduk; hepsini aynı veriye bağladık.",
+          "result": "Yeni site Kasım 2026'da yayına alındı; talepler, personel ve atamalar artık tek panelden yönetiliyor ve eski bağlantılar da çalışmaya devam ediyor."
+        }
+      },
+      "askadroQr": {
+        "overview": {
+          "p1": "AS Kadro'nun sahadaki işlerinde personelin işe geldiğini ve ayrıldığını kayda geçirmek, şirkete ve ekibe doğru anda haber vermek önemli bir yük.",
+          "p2": "Bu yükü QR kodlar ve otomatik bildirimlerle yazılıma devrettik. Sistem, AS Kadro panelinin bir parçası olarak çalışıyor."
         },
-        "journey": {
-          "smallBoat": "Küçük tekne",
-          "firstQuests": "İlk görevler",
-          "newShips": "Yeni gemiler",
-          "build": "Yetenek ve ekipman",
-          "combat": "Boss ve PvP",
-          "party": "Takım",
-          "fleet": "Filo",
-          "island": "Ada hakimiyeti",
-          "endgame": "Büyük filo savaşları"
+        "case": {
+          "problem": "Sahada giriş çıkış kâğıtla ya da telefonla tutuluyor, talepteki bir değişiklik de ilgili herkese tek tek haber verilerek duyuruluyordu.",
+          "solution": "AS Kadro ekibi işi onayladığında sahaya özel bir QR oluşuyor; personel kendi telefonundan okutarak giriş ve çıkışını yapıyor. Talep, onay ve değişiklikler ise ilgili kişilere e-posta ve panel bildirimi olarak kendiliğinden gidiyor.",
+          "result": "Giriş çıkışlar sırasız ve kâğıtsız kayda geçiyor; bildirimler aynı işlemle kaydedildiği için gönderilmeden kalan haber olmuyor."
+        }
+      },
+      "girisimAkademi": {
+        "overview": {
+          "p1": "Girişim Akademi ekibi, öğrencilerine ve adaylarına ulaşmak için WhatsApp'ı yoğun kullanıyor. Kişi listeleri ise Excel ve Google Sheets tablolarında duruyor.",
+          "p2": "Ekibin alıştığı tabloları değiştirmeden, mesaj gönderimini tabloların içinden yapılabilir hale getirdik."
         },
-        "tech": {
-          "text": "Oyunun kuralları sunucuda işler; Unity tarafı görüntüyü, kontrolü ve oyunun hissini taşır. Bir atışın isabet edip etmediğine istemci değil sunucu karar verir, bu yüzden denizdeki herkes aynı gerçeği görür. Kalıcı ilerleme ile anlık savaş verisi ayrı katmanlarda tutulur, böylece dünya büyüdükçe sistem birlikte büyüyebilir."
+        "case": {
+          "problem": "Tablodaki kişilere tek tek WhatsApp mesajı göndermek saatler alıyor, kime gönderildiği ve kime ulaşmadığı da ayrıca takip edilmek zorunda kalıyordu.",
+          "solution": "Excel eklentisi ve Google Sheets menüsünden açılan bir panel kurduk: ekip satırları seçiyor, ortak ya da kişiye özel mesajını yazıyor ve gönderiyor; gönderim sunucuda sırayla ilerliyor ve gerektiğinde durdurulabiliyor.",
+          "result": "Gönderim sonucu ve zamanı tabloya kendiliğinden yazılıyor, geçmiş ayrı bir sayfada izlenebiliyor; ekip saatlerini mesaj kopyalamaya değil, öğrencileriyle konuşmaya ayırıyor."
+        }
+      },
+      "asTalentVip": {
+        "overview": {
+          "p1": "AS Talent VIP, beyaz yaka işe alım ve İK danışmanlığı alanında çalışıyor: seçme ve yerleştirme, teknik bordrolama, teşvik danışmanlığı ve insan kaynakları danışmanlığı.",
+          "p2": "Her hizmete kendi sayfasını veren, iş arayanlara ayrı bir bölüm ayıran ve arama motorları için baştan hazırlanan bir kurumsal site kurduk."
         },
-        "status": {
-          "text": "Proje artık konsept aşamasında değil. Hareket, savaş, yetenekler, NPC'ler, ganimet, ekipman, takım ve filo sistemlerinin omurgası kurulu durumda. Şimdiki ağırlık bu sistemleri birbirine bağlamak, performansı ölçmek, içerik üretmek ve görsel ile ses kalitesini yükseltmek."
+        "case": {
+          "problem": "Birbirinden farklı dört hizmeti tek sayfada anlatmak hem ziyaretçiyi hem arama motorlarını zorluyordu; iş arayanla şirket aynı kapıdan giriyordu.",
+          "solution": "Her hizmet için ayrı sayfa, iş arayanlar için ayrı bölüm ve iletişim formları hazırladık; başlıkları, paylaşım görsellerini ve site haritasını arama motorlarına göre düzenledik.",
+          "result": "Şirket aradığı hizmetin sayfasına, aday da kendi bölümüne doğrudan ulaşıyor; site her hizmet için ayrı ayrı bulunabilir durumda."
+        }
+      },
+      "veraxisHr": {
+        "overview": {
+          "p1": "Veraxis HR; işe alım, performans yönetimi ve organizasyonel gelişim alanlarında şirketlere danışmanlık veriyor.",
+          "p2": "Danışmanlık hizmetlerini sade ve güven veren bir dille anlatan, birden fazla dilde çalışan bir kurumsal site hazırladık."
+        },
+        "case": {
+          "problem": "Farklı dillerden müşterilere hitap eden bir danışmanlık şirketinin, hizmetlerini her dilde aynı açıklıkla anlatması gerekiyordu.",
+          "solution": "Çok dilli, hızlı açılan ve hizmetleri ayrı başlıklarla anlatan bir kurumsal site kurduk.",
+          "result": "Veraxis HR'ın sitesi yayında; ziyaretçi kendi dilinde hizmetleri inceleyip iletişime geçebiliyor."
+        }
+      },
+      "kurufasulyem": {
+        "overview": {
+          "p1": "Kuru Fasulyem, Erzurum İspir'de köyde yetiştirilip hazırlanan kuru fasulye, kuru dut, dut pekmezi, pestil, ceviz ve bal gibi ürünleri satıyor.",
+          "p2": "Ürünleri anlatan, siparişi telefon ve WhatsApp'a bağlayan ve içeriği tek bir dosyadan güncellenebilen bir katalog sitesi kurduk."
+        },
+        "case": {
+          "problem": "Küçük bir üreticinin ürünlerini tanıtacak, Google'da bulunacak ama sepet ve ödeme ekranı gibi ağır bir sisteme ihtiyaç duymayacak bir siteye ihtiyacı vardı.",
+          "solution": "Her ürüne açıklama, görsel, sık sorulan sorular ve arama motoru bilgileriyle kendi sayfasını verdik; mevsime göre önerilen ürünler kendiliğinden değişiyor, sipariş tek tıkla WhatsApp'a gidiyor.",
+          "result": "Site yayında; ürün açıp kapatmak veya fiyat eklemek tek bir alanı değiştirmek kadar kolay ve siparişler doğrudan üreticiye ulaşıyor."
+        }
+      },
+      "ekareSanat": {
+        "overview": {
+          "p1": "Ekare Sanat Akademi, İstanbul Maltepe'de dans, müzik ve bale eğitimi veriyor.",
+          "p2": "Bir sanat akademisinin enerjisini yansıtmak için sayfa kaydırıldıkça farklı danslar yapan üç boyutlu bir karakterle tanıtım sitesi hazırladık."
+        },
+        "case": {
+          "problem": "Dans eğitimini fotoğraflar ve düz metinle anlatmak, akademinin hareketli ve canlı yanını yansıtmıyordu.",
+          "solution": "Her bölümde farklı bir dans yapan, kamerası bölüme göre değişen üç boyutlu bir sahne kurduk; telefonda da akıcı çalışması için modelleri sıkıştırdık. Bilgi alma formu doğrudan WhatsApp mesajına dönüşüyor.",
+          "result": "Ziyaretçi akademinin derslerini dans eden bir karakterle keşfediyor ve tek adımda WhatsApp'tan bilgi isteyebiliyor."
+        }
+      },
+      "inceptionRent": {
+        "overview": {
+          "p1": "Inception Rent a Car, Belek ve Antalya çevresinde ekonomiden lükse araç kiralıyor.",
+          "p2": "Filoyu listeleyen, fiyatı ve teslim noktasını seçtirerek rezervasyon talebini kolaylaştıran bir site hazırladık."
+        },
+        "case": {
+          "problem": "Turistik bölgede araç kiralayan bir firmanın, müşterinin aracı ve fiyatı hızla görüp karar verebileceği bir siteye ihtiyacı vardı.",
+          "solution": "Filoyu sınıflara göre listeleyen, fiyatları gösteren ve teslim noktası seçimiyle rezervasyon talebi alan bir site kurduk.",
+          "result": "Site yayında; müşteri aracı, fiyatı ve teslim yerini tek akışta seçip rezervasyon isteyebiliyor."
+        }
+      },
+      "emrasKitchen": {
+        "overview": {
+          "p1": "Emran'ın Mutfağı; doğum günü, nişan ve kurumsal etkinlikler için özel pasta ve tatlı masası hazırlayan butik bir mutfak.",
+          "p2": "Ürünleri iştah açıcı şekilde gösteren ve sipariş isteğini kolaylaştıran bir tanıtım sitesi hazırladık."
+        },
+        "case": {
+          "problem": "Siparişleri çoğunlukla sosyal medya mesajlarıyla gelen butik bir mutfağın, ürünlerini derli toplu gösterecek bir adrese ihtiyacı vardı.",
+          "solution": "Pasta ve tatlı masası seçeneklerini anlatan, sipariş isteğini kolaylaştıran sade bir site kurduk.",
+          "result": "Site yayında; müşteriler seçenekleri tek yerde görüp sipariş için iletişime geçiyor."
+        }
+      },
+      "elysPrime": {
+        "overview": {
+          "p1": "Elys Prime, Bulki Yapı'nın konut projesi.",
+          "p2": "Proje görsellerini ve daire planlarını tek sayfada toplayan bir tanıtım sitesi hazırladık."
+        },
+        "case": {
+          "problem": "Yeni bir konut projesinin görsellerini ve daire planlarını alıcılara derli toplu gösterecek bir adrese ihtiyaç vardı.",
+          "solution": "Görselleri, daire planlarını ve iletişim bilgisini tek sayfada toplayan hızlı bir tanıtım sitesi kurduk.",
+          "result": "Site yayında; ilgilenen alıcı projeyi ve planları tek sayfada inceleyebiliyor."
         }
       }
     },
-    "relatedTitle": "Diğer işler",
+    "relatedTitle": "Diğer projeler",
     "ctaButton": "İletişime geç",
     "platformsTitle": "Neler geliştirdik?",
     "featuresTitle": "Öne çıkan özellikler",
-    "screenshotsTitle": "Uygulamadan görüntüler"
+    "screenshotsTitle": "Uygulamadan görüntüler",
+    "caseTitle": "Sorun, çözüm, sonuç",
+    "caseLabels": {
+      "problem": "Sorun",
+      "solution": "Çözüm",
+      "result": "Sonuç"
+    }
   },
   "productsPage": {
     "title": "Yaptığımız işler",
-    "description": "Tecktick Labs tarafından geliştirilen mobil uygulamalar, web platformları, yapay zekâ asistanları, oyunlar ve kurumsal web projeleri.",
-    "ownTitle": "Ürünler ve oyunlar",
-    "clientTitle": "Diğer projelerimiz",
+    "description": "Tecktick Labs'in geliştirdiği kurumsal web siteleri, yönetim panelleri, mobil uygulamalar, otomasyonlar ve yapay zekâ çalışmaları; her proje sorun, çözüm ve sonuçla.",
     "filters": {
       "all": "Tümü",
-      "app": "Uygulamalar",
       "game": "Oyunlar",
-      "platform": "Platformlar",
-      "soon": "Yakında"
+      "web": "Web ve panel",
+      "mobile": "Mobil",
+      "automation": "Otomasyon",
+      "ai": "Yapay zekâ"
     },
     "featured": "Öne çıkan",
     "count_one": "{{count}} iş",
@@ -608,7 +705,8 @@
         "chatbot": "Chatbot & Yapay zekâ asistanı",
         "seo": "SEO & Performans geliştirmeleri",
         "game": "Oyun geliştirme",
-        "other": "Diğer"
+        "other": "Diğer",
+        "automation": "Otomasyon & entegrasyon"
       },
       "message": "Mesaj",
       "messagePlaceholder": "Ne yapmak istediğini kısaca anlat.",
@@ -624,11 +722,11 @@
   },
   "servicesPage": {
     "title": "Ne yapıyoruz?",
-    "description": "Web sitesi ve mobil uygulama geliştirme, yapay zekâ destekli chatbot kurulumu, teknik SEO ve performans iyileştirmeleri ile özel yazılım çözümleri.",
+    "description": "Kurumsal web siteleri ve yönetim panelleri, mobil uygulamalar, iş akışı otomasyonu ve entegrasyon, yapay zekâ asistanları, SEO, GEO ve performans çalışmaları.",
     "howTitle": "Nasıl çalışıyoruz?",
     "ctaTitle": "Aklındaki işi konuşalım",
     "ctaText": "Kapsamı birlikte netleştirelim, sonrasında nasıl ilerleyeceğimizi anlatalım.",
-    "offerTitle": "Temel akışımız",
+    "offerTitle": "Beş ana başlık",
     "slogan1": "Fikri sen anlat, kuracak ekip burada.",
     "slogan2": "Çalışan bir şey görmeden emin olmayız.",
     "capabilityTitle": "Neler yapabiliyoruz?",
@@ -672,6 +770,10 @@
       "ai": {
         "title": "İş akışı otomasyonu",
         "text": "Yapay zekâ modelleriyle belge işleme, veri analizi ve tekrar eden işlerin azaltılması."
+      },
+      "geo": {
+        "title": "Yapay zekâ aramalarında görünürlük (GEO)",
+        "text": "ChatGPT ve benzeri araçların şirketinizi doğru anlatması için açık ve yapılandırılmış içerik."
       }
     },
     "toolsTitle": "Meraklısına",
@@ -694,44 +796,53 @@
     "toolsCount_one": "{{count}} araç",
     "toolsCount_other": "{{count}} araç",
     "details": {
-      "customSoftware": {
-        "text": "Markanı temsil eden hızlı bir kurumsal web sitesinden, iOS ve Android mağazalarında çalışan kapsamlı mobil uygulamalara kadar uçtan uca geliştiriyoruz.",
+      "webPanels": {
+        "text": "Şirketinizi doğru anlatan bir siteden, ekibin her gün kullandığı bir yönetim paneline kadar web tarafını baştan sona kuruyoruz.",
         "points": {
-          "p1": "Mobil uyumlu, hızlı açılan ve arama motorlarına hazır web siteleri ve yönetim panelleri kurulur.",
-          "p2": "iOS ve Android uygulamaları tek kod tabanından geliştirilip App Store ve Google Play'de yayına alınır.",
-          "p3": "Teslimden sonra kullanım takip edilir, güncellemeler ve bakım birlikte yürütülür."
+          "p1": "Kurumsal site, iki dilli sayfalar ve iletişim formları hızlı açılacak şekilde hazırlanır.",
+          "p2": "Talep, personel, sipariş veya müşteri takibi için ekibe özel paneller kurulur.",
+          "p3": "Yayından sonra bakım ve yeni ihtiyaçlar birlikte yürütülür."
         }
       },
-      "product": {
-        "text": "Müşterilerinin sorularını 7/24 yanıtlayan, kendi dokümanların ve veritabanınla konuşabilen yapay zekâ destekli chatbot ve asistan sistemleri kuruyoruz.",
+      "mobile": {
+        "text": "Kullanıcının cebinde duracak uygulamayı iPhone ve Android için birlikte geliştirip mağazalarda yayına alıyoruz.",
         "points": {
-          "p1": "Web sitene veya paneline eklenen sohbet widget'ı, şirket bilgi tabanından kaynak göstererek yanıt verir.",
-          "p2": "Sipariş durumu, randevu, teklif veya veri sorgulama gibi işlemler için mevcut sistemlerinle güvenli bağ kurulur.",
-          "p3": "Yetki sınırları ve insan onayı gerektiren adımlar tanımlanarak kontrol her zaman sende kalır."
+          "p1": "Tek kod tabanıyla iki platform aynı anda geliştirilir.",
+          "p2": "App Store ve Google Play yayın süreci bizden yürür.",
+          "p3": "Uygulamanın arkasındaki hesap, bildirim ve yönetim tarafı da kurulur."
         }
       },
-      "consulting": {
-        "text": "Sitenin Google ve diğer arama motorlarında üst sıralarda yer alması, hızlı açılması ve ziyaretçiyi müşteriye dönüştürmesi için teknik SEO ve performans çalışmaları yapıyoruz.",
+      "automation": {
+        "text": "Excel'den mesaj göndermek, gelen talebi doğru kişiye iletmek, kâğıtla tutulan kaydı QR'a taşımak gibi tekrar eden işleri yazılıma devrediyoruz.",
         "points": {
-          "p1": "Sayfa açılış hızı (Core Web Vitals), mobil uyumluluk, site haritası ve indeksleme sorunları giderilir.",
-          "p2": "Sayfa başlıkları, meta etiketler, anlamsal HTML ve Schema.org yapısal verileri arama motorlarına uygun kurulur.",
-          "p3": "Mevcut sitendeki yavaşlayan noktalar ve dönüşüm kayıpları incelenip öncelik sırasıyla iyileştirilir."
+          "p1": "Mevcut tablo, panel ve servisler birbirine bağlanır.",
+          "p2": "Her adım kayda geçer, hata olduğunda kim devreye gireceği bellidir.",
+          "p3": "Kritik kararlar ekipte kalır, yazılım yalnızca yükü alır."
         }
       },
-      "integration": {
-        "text": "Hazır paketlerin karşılamadığı iş akışların için özel yazılım geliştiriyor, kullandığın araçları birbirine bağlayarak elle taşınan veriyi ortadan kaldırıyoruz.",
+      "aiAssistant": {
+        "text": "Müşterilerin ve ekibin sorularını şirketin kendi dokümanları ve verisiyle yanıtlayan asistanlar kuruyoruz.",
         "points": {
-          "p1": "Ödeme sistemleri, harita, bildirim, CRM/ERP ve analiz servisleri mevcut yazılımına bağlanır.",
-          "p2": "Şirket içi operasyon, yetkilendirme ve raporlama için sana özel arka plan servisleri kurulur.",
-          "p3": "Bağlantı koptuğunda veya hata oluştuğunda anında haberin olması için izleme ve uyarı mekanizması eklenir."
+          "p1": "Sitenize veya panelinize eklenen asistan, yanıtını hangi kaynağa dayandırdığını gösterir.",
+          "p2": "Sipariş, randevu veya kayıt sorgusu gibi işlemler yetki kurallarıyla bağlanır.",
+          "p3": "Emin olmadığı soruda cevap uydurmaz, ekibe yönlendirir."
+        }
+      },
+      "seo": {
+        "text": "Sitenizin Google'da bulunması, yapay zekâ araçlarında doğru anlatılması ve hızlı açılması için teknik altyapıyı düzenliyoruz.",
+        "points": {
+          "p1": "Sayfa hızı, mobil uyum, site haritası ve indeksleme sorunları giderilir.",
+          "p2": "Başlıklar, yapısal veri ve SSS gibi içerikler arama ve yapay zekâ araçları için düzenlenir.",
+          "p3": "Hizmet ve proje sayfaları, aranan sorulara cevap verecek şekilde kurulur."
         }
       }
-    }
+    },
+    "detailLink": "Ayrıntılı incele"
   },
   "aboutPage": {
     "kicker": "Hakkımızda",
     "title": "Fikirleri çalışan\ndijital ürünlere dönüştürüyoruz",
-    "lead": "Tecktick Labs, İstanbul merkezli bir teknoloji stüdyosu. Web siteleri, mobil uygulamalar, yapay zekâ destekli chatbot sistemleri, SEO geliştirmeleri ve özel yazılım çözümleri üretiyoruz.",
+    "lead": "Tecktick Labs, İstanbul merkezli bir bilişim çözümleri şirketi. İşletmeler için web siteleri, yönetim panelleri, mobil uygulamalar, otomasyonlar ve yapay zekâ asistanları geliştiriyoruz.",
     "journeyTitle": "Yeni şirket, yeni olmayan deneyim",
     "journeyText": "Tecktick Labs 2026'da kuruldu. Ekipte kurumsal projelerde, mobil uygulamalarda ve iş platformlarında çalışmış kişiler var; bu deneyimi şimdi kendi stüdyomuzda bir araya getiriyoruz.",
     "approachTitle": "Bir projeye nasıl bakıyoruz?",
@@ -763,7 +874,7 @@
   "insightsPage": {
     "kicker": "Bizden haberler",
     "title": "Atölyeden",
-    "text": "Üzerinde çalıştığımız işler, çıkardığımız sürümler ve stüdyodan notlar.",
+    "text": "Üzerinde çalıştığımız işler, çıkardığımız sürümler ve atölyeden notlar.",
     "featured": "Öne çıkan",
     "readMore": "Devamını gör",
     "backToList": "Tüm haberler",
@@ -992,18 +1103,14 @@
     }
   },
   "serviceTopicsPage": {
-    "kicker": "Hizmetler",
-    "listTitle": "Yapay zekâ çözümlerini ayrıntılı inceleyin",
+    "kicker": "Hizmet",
     "questionsTitle": "Sık sorulan sorular",
-    "productKicker": "Geliştirdiğimiz ürün",
-    "productText": "Kurumsal AI Asistan Platformu, bu alandaki ürün çalışmamızdır ve geliştirme aşamasındadır.",
-    "productLink": "Ürünü incele",
     "ctaTitle": "İhtiyacınızı birlikte tanımlayalım",
-    "ctaText": "Mevcut verinizi, iş akışınızı ve erişim gereksinimlerinizi anlatarak başlayabilirsiniz.",
+    "ctaText": "Ne yapmak istediğinizi kısaca anlatın, nasıl ilerleyebileceğimizi ve kapsamı birlikte netleştirelim.",
     "items": {
       "aiAssistant": {
-        "title": "Kurumsal yapay zekâ asistanı",
-        "description": "Şirket dokümanları ve verileriyle çalışan, erişim kurallarına bağlı yapay zekâ asistanları.",
+        "title": "Kurumsal yapay zekâ asistanları",
+        "description": "Şirketin kendi dokümanları ve verisiyle çalışan, erişim kurallarına bağlı yapay zekâ asistanları.",
         "lead": "Ekiplerin ve müşterilerin doğru bilgiye ulaşması için şirketin kendi kaynaklarıyla konuşan bir asistan tasarlıyoruz.",
         "parts": {
           "problem": {
@@ -1031,43 +1138,164 @@
           "q3": {
             "title": "Hatalı yanıtlar nasıl ele alınır?",
             "answer": "Yanıtların dayandığı kaynaklar görünür kılınır, belirsiz sorularda yanıt vermeme veya insana yönlendirme kuralları kurulur ve gerçek kullanım örnekleriyle düzenli değerlendirme yapılır."
+          },
+          "q4": {
+            "title": "Asistanı nerede kullanabiliriz?",
+            "answer": "Web sitenizde bir sohbet alanı, ekibin kullandığı panelde bir yardımcı ya da başka bir yazılıma bağlanan bir servis olarak kullanılabilir."
           }
         }
       },
       "automation": {
-        "title": "İş akışı otomasyonu",
-        "description": "Belge işleme, veri aktarımı ve onay adımlarını mevcut sistemlerle birleştiren yazılım akışları.",
-        "lead": "Tekrarlanan işleri azaltmak için verinin nereden gelip nereye gittiğini ve hangi kararın insanda kalacağını birlikte tanımlıyoruz.",
+        "title": "İş akışı otomasyonu ve entegrasyon",
+        "description": "Tablodan mesaj göndermekten QR ile kayıt almaya, tekrar eden işleri yazılıma devreden akışlar.",
+        "lead": "Ekibin her gün elle yaptığı işi yazılıma devrederken kontrolü ekipte bırakıyoruz.",
         "parts": {
           "problem": {
-            "title": "Tekrar eden adımlar işi yavaşlatır",
-            "text": "Bir belgedeki bilgiyi başka sisteme aktarmak, gelen talebi sınıflandırmak veya aynı kontrol listesini her defasında elle yürütmek zaman alır; otomasyona başlamadan önce sürecin istisnalarını ve hata olduğunda kimin devreye gireceğini çıkarırız."
+            "title": "Tekrar eden işler vakit yer",
+            "text": "Bir tablodaki yüzlerce kişiye tek tek mesaj atmak, gelen talebi doğru kişiye iletmek ya da kâğıt üzerinde imza toplamak hem zaman alır hem de hata yapmaya açıktır. Önce süreci olduğu gibi çıkarır, istisnalarını konuşuruz."
           },
           "approach": {
-            "title": "Akışı küçük parçalara böleriz",
-            "text": "Veri alma, doğrulama, karar, onay ve kayıt adımlarını ayrı ele alır; kurala dayalı işleri yazılımla, yoruma ihtiyaç duyan belge ve metin işlemlerini uygun olduğunda yapay zekâyla destekleriz."
+            "title": "Mevcut araçlarınızın içine kurarız",
+            "text": "Ekibinizin alıştığı Excel, Google Sheets veya paneli değiştirmek yerine otomasyonu onların içine bağlarız. Kurala dayalı adımlar yazılımla, yorum gerektiren adımlar ekiple yürür."
           },
           "delivery": {
-            "title": "Kontrolü ekipte bırakırız",
-            "text": "Otomasyon mevcut panel, API, bildirim veya dış servislerle bağlanabilir; kritik işlemler için insan onayı, hata kaydı ve yeniden deneme yolu tanımlanır, böylece akışın ne yaptığı izlenebilir."
+            "title": "Her adım izlenebilir",
+            "text": "Gönderilen her mesaj, alınan her kayıt ve olası hatalar kayda geçer; sonuç tabloya ya da panele geri yazılır. Bir şey ters gittiğinde neyin, nerede olduğu görünür."
           }
         },
         "questions": {
           "q1": {
-            "title": "Her adımda yapay zekâ gerekli mi?",
-            "answer": "Hayır, kesin kuralları olan adımlar çoğu zaman geleneksel yazılımla daha açık ve öngörülebilir biçimde çözülür; yapay zekâyı yalnızca uygun belirsiz görevlerde değerlendiririz."
+            "title": "Her otomasyonda yapay zekâ gerekir mi?",
+            "answer": "Hayır. Kuralları belli olan işler çoğu zaman klasik yazılımla daha açık ve öngörülebilir çözülür; yapay zekâyı yalnızca gerçekten işe yaradığı adımlarda kullanırız."
           },
           "q2": {
-            "title": "Mevcut CRM veya muhasebe sistemine bağlanabilir mi?",
-            "answer": "Sistemin sunduğu API ve erişim izinlerine göre bağlantı planlanır; veri eşleme, yetki ve hata durumları entegrasyonun kapsamına dahil edilir."
+            "title": "Excel veya Google Sheets ile çalışabilir mi?",
+            "answer": "Evet. Girişim Akademi için kurduğumuz WhatsApp gönderim aracı, ekibin kullandığı Excel ve Google Sheets tablolarının içinden çalışıyor."
           },
           "q3": {
-            "title": "İlk olarak hangi süreç seçilmeli?",
-            "answer": "Sık tekrarlanan, adımları açıkça tarif edilebilen ve sonucu kontrol edilebilen tek bir süreçle başlamak uygulamayı değerlendirmeyi kolaylaştırır."
+            "title": "Mevcut CRM veya muhasebe sistemimize bağlanabilir mi?",
+            "answer": "Sistemin sunduğu bağlantı imkânlarına göre planlanır; hangi verinin okunacağı, neyin yazılacağı ve hata durumunda ne olacağı kapsamın parçasıdır."
+          },
+          "q4": {
+            "title": "İlk olarak hangi süreçle başlamalıyız?",
+            "answer": "Sık tekrarlanan, adımları net tarif edilebilen ve sonucu kolayca kontrol edilebilen tek bir işle başlamak en doğrusudur."
+          }
+        }
+      },
+      "webPanels": {
+        "title": "Kurumsal web siteleri ve yönetim panelleri",
+        "description": "Şirketinizi doğru anlatan hızlı siteler ve ekibin işini tek yerden yönettiği paneller.",
+        "lead": "Bir site yalnızca vitrin değildir; gelen talebin kaybolmadığı, ekibin işini kolaylaştıran bir araç da olabilir.",
+        "parts": {
+          "problem": {
+            "title": "Site var ama iş başka yerde yürüyor",
+            "text": "Çoğu şirkette site bir tanıtım sayfası olarak kalır; talepler telefonda, kayıtlar tablolarda, takip ise birilerinin aklında yürür. Önce bu dağınıklığı ve en çok vakit kaybettiren adımı birlikte buluruz."
+          },
+          "approach": {
+            "title": "Siteyi ve paneli birlikte düşünürüz",
+            "text": "Ziyaretçinin gördüğü site ile ekibin kullandığı panel aynı verinin iki yüzüdür. Formdan gelen talep panele düşer, panelde yapılan güncelleme siteye yansır; kimin neyi göreceği yetkilerle ayrılır."
+          },
+          "delivery": {
+            "title": "Hızlı, iki dilli ve bulunur",
+            "text": "Sayfalar hızlı açılacak, telefonda rahat okunacak ve arama motorlarında doğru görünecek şekilde yayına alınır. Panel, ekibin gerçek işiyle denenerek adım adım genişler."
+          }
+        },
+        "questions": {
+          "q1": {
+            "title": "Sadece kurumsal bir site yaptırabilir miyim?",
+            "answer": "Evet. Panel gerekmiyorsa hızlı açılan, iki dilli ve arama motorlarına hazır bir kurumsal siteyle başlayabiliriz; ihtiyaç doğduğunda panel sonradan eklenebilir."
+          },
+          "q2": {
+            "title": "Yönetim paneli neleri kapsayabilir?",
+            "answer": "Talep ve form takibi, personel veya müşteri kayıtları, içerik düzenleme, raporlar ve yetkiye göre ayrılmış ekranlar gibi işinizde her gün tekrarlanan adımları kapsayabilir."
+          },
+          "q3": {
+            "title": "Mevcut sitemdeki eski bağlantılar ne olacak?",
+            "answer": "Eski adresler yeni sayfalara yönlendirilir; arama motorunda veya bir yerde kayıtlı kalmış bağlantılar doğru sayfaya açılmaya devam eder."
+          },
+          "q4": {
+            "title": "Site yayına alındıktan sonra kim ilgileniyor?",
+            "answer": "Bakım, güncelleme ve yeni ihtiyaçlar için bizimle çalışmaya devam edebilirsiniz; ekibiniz metinleri kendisi güncelleyebilsin diye düzenleme ekranı da kurulabilir."
+          }
+        }
+      },
+      "mobile": {
+        "title": "Mobil uygulama geliştirme",
+        "description": "iPhone ve Android için birlikte geliştirilen, mağazada yayına alınan uygulamalar.",
+        "lead": "Uygulama, kullanıcının her gün açmak isteyeceği kadar sade olmalı; arkasında da onu besleyen sağlam bir sistem durmalı.",
+        "parts": {
+          "problem": {
+            "title": "Uygulama tek başına yetmez",
+            "text": "Bir uygulamanın değeri ekrandaki tasarımdan çok, arkasındaki hesaplar, bildirimler ve yönetim tarafıyla ortaya çıkar. Önce kullanıcının uygulamayı hangi anda ve ne için açacağını netleştiririz."
+          },
+          "approach": {
+            "title": "İki platform, tek ekip",
+            "text": "iPhone ve Android uygulamasını aynı kod tabanıyla geliştirir, gerekiyorsa web sitesi ve yönetim paneliyle aynı veriye bağlarız. Böylece bir değişiklik her yerde aynı anda görünür."
+          },
+          "delivery": {
+            "title": "Mağazaya kadar biz götürürüz",
+            "text": "App Store ve Google Play'in yayın kurallarına uygun hazırlık, inceleme süreci ve sonraki güncellemeler bizden yürür; yayından sonra kullanıcı geri bildirimleriyle uygulama gelişmeye devam eder."
+          }
+        },
+        "questions": {
+          "q1": {
+            "title": "iPhone ve Android için ayrı ayrı mı geliştiriyorsunuz?",
+            "answer": "Hayır, iki platformu tek kod tabanıyla birlikte geliştiriyoruz; bu hem süreyi hem bakım yükünü azaltır."
+          },
+          "q2": {
+            "title": "Mağaza yayınını siz mi yapıyorsunuz?",
+            "answer": "Evet. App Store ve Google Play hesap hazırlığı, ekran görüntüleri, inceleme süreci ve güncellemeler bizim tarafımızda yürür."
+          },
+          "q3": {
+            "title": "Uygulamanın bir yönetim paneli olur mu?",
+            "answer": "Gerekiyorsa olur. İçerik, kullanıcı, sipariş veya ilan yönetimi için web üzerinden çalışan bir panel uygulamayla aynı veriye bağlanır."
+          },
+          "q4": {
+            "title": "Hangi uygulamaları yaptınız?",
+            "answer": "Anlık Eleman, SigortaMobil ve Nappsa gibi App Store ve Google Play'de yayında olan uygulamaları bu sayfanın altındaki listede inceleyebilirsiniz."
+          }
+        }
+      },
+      "seo": {
+        "title": "SEO, GEO ve site performansı",
+        "description": "Google'da bulunan, yapay zekâ aramalarında doğru anlatılan ve hızlı açılan siteler.",
+        "lead": "Bir siteyi bulunur kılan şey yalnızca anahtar kelime değil; hızlı açılması, açık anlatması ve doğru yapılandırılmasıdır.",
+        "parts": {
+          "problem": {
+            "title": "İyi bir iş, bulunmayan bir site",
+            "text": "Yavaş açılan, telefonda zor okunan ya da ne yaptığını açıkça söylemeyen sayfalar hem Google'da hem de ChatGPT gibi yapay zekâ araçlarında geride kalır. İşe sitenin bugünkü halini ölçerek başlarız."
+          },
+          "approach": {
+            "title": "Teknik altyapı ve anlaşılır içerik",
+            "text": "Sayfa hızını, mobil uyumu, site haritasını ve yapısal veriyi düzenleriz. Her hizmete ve projeye ayrı bir sayfa, sık sorulan sorulara açık cevaplar yazarız; böylece hem arama motorları hem yapay zekâ araçları şirketinizi doğru anlatır (GEO)."
+          },
+          "delivery": {
+            "title": "Ölçerek ilerleriz",
+            "text": "Değişiklikleri Google Search Console ve hız ölçümleriyle takip ederiz. Neyin işe yaradığını görerek bir sonraki adımı birlikte seçeriz."
+          }
+        },
+        "questions": {
+          "q1": {
+            "title": "GEO nedir?",
+            "answer": "GEO (Generative Engine Optimization), ChatGPT, Gemini veya Perplexity gibi yapay zekâ araçlarının şirketinizi sorulduğunda doğru ve kaynak göstererek anlatabilmesi için içeriğin ve sitenin düzenlenmesidir."
+          },
+          "q2": {
+            "title": "SEO sonuçları ne zaman görülür?",
+            "answer": "Teknik düzeltmeler hızlı etki edebilir, içerik ve görünürlük ise haftalar içinde oturur; kesin sıralama sözü vermeyiz, ölçerek ilerleriz."
+          },
+          "q3": {
+            "title": "Mevcut sitemde çalışabilir misiniz?",
+            "answer": "Evet. Önce sitenin hızını, indekslenmesini ve içeriğini inceler, yeniden yapmadan düzeltilebilecek olanları ayırırız."
+          },
+          "q4": {
+            "title": "Site hızı neden önemli?",
+            "answer": "Yavaş açılan sayfa ziyaretçiyi kaybettirir ve Google sıralamasını etkiler; görsellerin, yazı tiplerinin ve kodun hafifletilmesi çoğu zaman en hızlı kazanımdır."
           }
         }
       }
-    }
+    },
+    "worksTitle": "Bu alanda yaptığımız işler",
+    "othersTitle": "Diğer hizmetlerimiz"
   },
   "panel": {
     "brand": "Tecktick labs",

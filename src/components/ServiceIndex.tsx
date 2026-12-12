@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Icon } from './Icons'
 import { services } from '../data/site'
-import { routePath, SERVICE_PARAM } from '../lib/routes'
+import { SERVICE_PARAM, serviceTopicPath } from '../lib/routes'
 
 /** Açılan satırdaki madde anahtarları: servicesPage.details.<id>.points.<key> */
 const POINT_KEYS = ['p1', 'p2', 'p3'] as const
@@ -101,8 +101,8 @@ export function ServiceIndex() {
                   </li>
                 ))}
               </ul>
-              <Link className="text-link" to={routePath('contact')}>
-                {t('productPages.ctaButton')}
+              <Link className="text-link" to={serviceTopicPath(service.slug)}>
+                {t('servicesPage.detailLink')}
                 <Icon name="arrow" className="btn-icon" />
               </Link>
             </div>

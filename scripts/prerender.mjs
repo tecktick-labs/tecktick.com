@@ -27,11 +27,49 @@ const { getLlmsText, getPrerenderRoutes, renderRoute } = await import(
 
 const routes = getPrerenderRoutes()
 
+/**
+ * Her sayfaya kendi dil dosyasının ve sayfa paketinin modulepreload
+ * bağlantısı eklenir; tarayıcı bunları ana paketle aynı anda indirir.
+ */
+const manifest = JSON.parse(fs.readFileSync(path.join(distDir, '.vite', 'manifest.json'), 'utf-8'))
+const entryKey = Object.keys(manifest).find((key) => manifest[key].isEntry)
+const chunkFiles = (key, seen = new Set()) => {
+  const chunk = manifest[key]
+  if (!chunk || seen.has(key) || key === entryKey) return []
+  seen.add(key)
+  return [chunk.file, ...(chunk.imports ?? []).flatMap((child) => chunkFiles(child, seen))]
+}
+const pageFile = (basePath) => {
+  const [first, second] = basePath.split('/').filter(Boolean)
+  if (!first) return null
+  const pages = {
+    products: second ? 'ProductPage' : 'ProductsPage',
+    services: second ? 'ServiceTopicPage' : 'ServicesPage',
+    insights: second ? 'InsightPage' : 'InsightsPage',
+    about: 'AboutPage',
+    contact: 'ContactPage',
+    quote: 'QuotePage',
+    legal: 'LegalPage',
+    card: 'CardPage',
+    panel: 'PanelPage',
+  }
+  return `src/pages/${pages[first] ?? 'NotFoundPage'}.tsx`
+}
+const preloadLinks = (basePath, language) => {
+  const keys = [`src/locales/${language}.json`]
+  const page = pageFile(basePath)
+  if (page) keys.push(page)
+  const seen = new Set()
+  return keys.flatMap((key) => chunkFiles(key, seen))
+    .map((file) => `    <link rel="modulepreload" crossorigin href="/${file}" />`)
+    .join('\n')
+}
+
 // Olmayan adresler için Netlify'ın gerçek 404 yanıtıyla sunduğu sayfa (dist/404.html)
 const notFoundRoute = { path: '/__404', noindex: true, outFile: '404.html' }
 
 for (const route of [...routes, notFoundRoute]) {
-  const { appHtml, fullTitle, description, canonicalUrl, imageUrl, articleSchema } = renderRoute(
+  const { appHtml, fullTitle, description, canonicalUrl, imageUrl, articleSchema, pageSchemas } = renderRoute(
     route.path,
   )
 
@@ -41,10 +79,10 @@ for (const route of [...routes, notFoundRoute]) {
   const basePath = route.path === '/en/' ? '/' : route.path.startsWith('/en/') ? route.path.slice(3) : route.path
   const trUrl = `https://tecktick.com${basePath}`
   const enUrl = `https://tecktick.com/en${basePath}`
-  const isEnglish = route.path.startsWith('/en/')
+  const isEnglish = route.path === '/en/' || route.path.startsWith('/en/')
 
   let html = template
-    .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapedTitle}</title>`)
     .replace(
       /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
@@ -101,6 +139,9 @@ for (const route of [...routes, notFoundRoute]) {
       .replace('<meta property="og:locale:alternate" content="en_US" />', '<meta property="og:locale:alternate" content="tr_TR" />')
   }
 
+  const preload = preloadLinks(route.outFile ? route.path : basePath, isEnglish ? 'en' : 'tr')
+  if (preload) html = html.replace('</head>', `${preload}\n  </head>`)
+
   if (route.noindex) {
     html = html.replace('<meta name="robots" content="index, follow" />', '<meta name="robots" content="noindex, nofollow" />')
   }
@@ -110,6 +151,12 @@ for (const route of [...routes, notFoundRoute]) {
       '</head>',
       `    <script type="application/ld+json">${articleSchema}</script>\n  </head>`,
     )
+  }
+
+  for (const schema of pageSchemas) {
+    // "</" JSON içinde betiği kapatmasın
+    const safe = schema.replace(/<\//g, '<\\/')
+    html = html.replace('</head>', () => `    <script type="application/ld+json" data-page>${safe}</script>\n  </head>`)
   }
 
   const outPath = route.outFile
@@ -151,7 +198,8 @@ const llmsText = getLlmsText()
 fs.writeFileSync(path.join(distDir, 'llms.txt'), llmsText, 'utf-8')
 fs.writeFileSync(path.join(rootDir, 'public', 'llms.txt'), llmsText, 'utf-8')
 
-// Geçici SSR paketini temizle
+// Geçici SSR paketini ve derleme manifestini temizle
 fs.rmSync(ssrDir, { recursive: true, force: true })
+fs.rmSync(path.join(distDir, '.vite'), { recursive: true, force: true })
 
 console.log(`✓ Prerendered ${routes.length} static HTML pages and updated sitemap.xml`)

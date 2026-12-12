@@ -10,11 +10,13 @@ import { legalPath } from '../lib/routes'
  */
 export function CookieConsent() {
   const { t } = useTranslation()
-  const [isOpen, setIsOpen] = useState(
-    () => typeof window !== 'undefined' && readConsent() === null,
-  )
+  // Ön render edilen HTML'de kart yoktur; seçim tarayıcıda okunur (hydrate uyumu)
+  const [isOpen, setIsOpen] = useState(false)
 
-  useEffect(() => onConsentOpen(() => setIsOpen(true)), [])
+  useEffect(() => {
+    if (readConsent() === null) setIsOpen(true)
+    return onConsentOpen(() => setIsOpen(true))
+  }, [])
 
   if (!isOpen) return null
 

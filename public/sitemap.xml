@@ -76,9 +76,89 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/sigortamobil" />
   </url>
   <url>
-    <loc>https://tecktick.com/products/ai-asistan-platformu</loc>
+    <loc>https://tecktick.com/products/askadro-vip</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/askadro-vip" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/askadro-vip" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/askadro-vip" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/products/askadro-saha-qr</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/askadro-saha-qr" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/askadro-saha-qr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/askadro-saha-qr" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/products/girisim-akademi-whatsapp</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/girisim-akademi-whatsapp" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/girisim-akademi-whatsapp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/girisim-akademi-whatsapp" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/products/astalentvip</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/astalentvip" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/astalentvip" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/astalentvip" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/products/veraxis-hr</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/veraxis-hr" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/veraxis-hr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/veraxis-hr" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/products/kurufasulyem</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/kurufasulyem" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/kurufasulyem" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/kurufasulyem" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/products/ekare-sanat</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/ekare-sanat" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/ekare-sanat" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/ekare-sanat" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/products/inception-rent</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/inception-rent" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/inception-rent" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/inception-rent" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/products/emras-kitchen</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/emras-kitchen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/emras-kitchen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/emras-kitchen" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/products/elys-prime</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/elys-prime" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/elys-prime" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/elys-prime" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/products/ai-asistan-platformu</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/ai-asistan-platformu" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/ai-asistan-platformu" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/ai-asistan-platformu" />
@@ -106,14 +186,6 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/grid-grin" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/grid-grin" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/grid-grin" />
-  </url>
-  <url>
-    <loc>https://tecktick.com/products/bks</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/bks" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/bks" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/bks" />
   </url>
   <url>
     <loc>https://tecktick.com/insights/kurumsal-ai-asistan-platformu</loc>
@@ -152,24 +224,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/insights/anlik-eleman-web" />
   </url>
   <url>
-    <loc>https://tecktick.com/insights/barbaros-sunucu-unity</loc>
-    <lastmod>2026-08-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/insights/barbaros-sunucu-unity" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/insights/barbaros-sunucu-unity" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/insights/barbaros-sunucu-unity" />
-  </url>
-  <url>
-    <loc>https://tecktick.com/insights/barbaros-harita-uretimi</loc>
-    <lastmod>2026-08-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/insights/barbaros-harita-uretimi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/insights/barbaros-harita-uretimi" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/insights/barbaros-harita-uretimi" />
-  </url>
-  <url>
     <loc>https://tecktick.com/insights/calisma-ritmimiz</loc>
     <lastmod>2026-08-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -186,15 +240,6 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/insights/askadro-yeni-donem" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/insights/askadro-yeni-donem" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/insights/askadro-yeni-donem" />
-  </url>
-  <url>
-    <loc>https://tecktick.com/insights/bks-son-gelismeler</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/insights/bks-son-gelismeler" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/insights/bks-son-gelismeler" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/insights/bks-son-gelismeler" />
   </url>
   <url>
     <loc>https://tecktick.com/legal/privacy</loc>
@@ -224,20 +269,44 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/legal/cookies" />
   </url>
   <url>
+    <loc>https://tecktick.com/services/kurumsal-web-ve-panel</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/services/kurumsal-web-ve-panel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/services/kurumsal-web-ve-panel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/services/kurumsal-web-ve-panel" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/services/mobil-uygulama-gelistirme</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/services/mobil-uygulama-gelistirme" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/services/mobil-uygulama-gelistirme" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/services/mobil-uygulama-gelistirme" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/services/is-akisi-otomasyonu</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/services/is-akisi-otomasyonu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/services/is-akisi-otomasyonu" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/services/is-akisi-otomasyonu" />
+  </url>
+  <url>
     <loc>https://tecktick.com/services/kurumsal-yapay-zeka-asistani</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/services/kurumsal-yapay-zeka-asistani" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/services/kurumsal-yapay-zeka-asistani" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/services/kurumsal-yapay-zeka-asistani" />
   </url>
   <url>
-    <loc>https://tecktick.com/services/is-akisi-otomasyonu</loc>
+    <loc>https://tecktick.com/services/seo-geo-performans</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/services/is-akisi-otomasyonu" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/services/is-akisi-otomasyonu" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/services/is-akisi-otomasyonu" />
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/services/seo-geo-performans" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/services/seo-geo-performans" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/services/seo-geo-performans" />
   </url>
   <url>
     <loc>https://tecktick.com/en/</loc>
@@ -312,9 +381,89 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/sigortamobil" />
   </url>
   <url>
-    <loc>https://tecktick.com/en/products/ai-asistan-platformu</loc>
+    <loc>https://tecktick.com/en/products/askadro-vip</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/askadro-vip" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/askadro-vip" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/askadro-vip" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/en/products/askadro-saha-qr</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/askadro-saha-qr" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/askadro-saha-qr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/askadro-saha-qr" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/en/products/girisim-akademi-whatsapp</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/girisim-akademi-whatsapp" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/girisim-akademi-whatsapp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/girisim-akademi-whatsapp" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/en/products/astalentvip</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/astalentvip" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/astalentvip" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/astalentvip" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/en/products/veraxis-hr</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/veraxis-hr" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/veraxis-hr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/veraxis-hr" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/en/products/kurufasulyem</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/kurufasulyem" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/kurufasulyem" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/kurufasulyem" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/en/products/ekare-sanat</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/ekare-sanat" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/ekare-sanat" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/ekare-sanat" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/en/products/inception-rent</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/inception-rent" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/inception-rent" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/inception-rent" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/en/products/emras-kitchen</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/emras-kitchen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/emras-kitchen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/emras-kitchen" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/en/products/elys-prime</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/elys-prime" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/elys-prime" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/elys-prime" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/en/products/ai-asistan-platformu</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/ai-asistan-platformu" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/ai-asistan-platformu" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/ai-asistan-platformu" />
@@ -342,14 +491,6 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/grid-grin" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/grid-grin" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/grid-grin" />
-  </url>
-  <url>
-    <loc>https://tecktick.com/en/products/bks</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/products/bks" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/products/bks" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/products/bks" />
   </url>
   <url>
     <loc>https://tecktick.com/en/insights/kurumsal-ai-asistan-platformu</loc>
@@ -388,24 +529,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/insights/anlik-eleman-web" />
   </url>
   <url>
-    <loc>https://tecktick.com/en/insights/barbaros-sunucu-unity</loc>
-    <lastmod>2026-08-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/insights/barbaros-sunucu-unity" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/insights/barbaros-sunucu-unity" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/insights/barbaros-sunucu-unity" />
-  </url>
-  <url>
-    <loc>https://tecktick.com/en/insights/barbaros-harita-uretimi</loc>
-    <lastmod>2026-08-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/insights/barbaros-harita-uretimi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/insights/barbaros-harita-uretimi" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/insights/barbaros-harita-uretimi" />
-  </url>
-  <url>
     <loc>https://tecktick.com/en/insights/calisma-ritmimiz</loc>
     <lastmod>2026-08-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -422,15 +545,6 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/insights/askadro-yeni-donem" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/insights/askadro-yeni-donem" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/insights/askadro-yeni-donem" />
-  </url>
-  <url>
-    <loc>https://tecktick.com/en/insights/bks-son-gelismeler</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/insights/bks-son-gelismeler" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/insights/bks-son-gelismeler" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/insights/bks-son-gelismeler" />
   </url>
   <url>
     <loc>https://tecktick.com/en/legal/privacy</loc>
@@ -460,19 +574,43 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/legal/cookies" />
   </url>
   <url>
+    <loc>https://tecktick.com/en/services/kurumsal-web-ve-panel</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/services/kurumsal-web-ve-panel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/services/kurumsal-web-ve-panel" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/services/kurumsal-web-ve-panel" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/en/services/mobil-uygulama-gelistirme</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/services/mobil-uygulama-gelistirme" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/services/mobil-uygulama-gelistirme" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/services/mobil-uygulama-gelistirme" />
+  </url>
+  <url>
+    <loc>https://tecktick.com/en/services/is-akisi-otomasyonu</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/services/is-akisi-otomasyonu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/services/is-akisi-otomasyonu" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/services/is-akisi-otomasyonu" />
+  </url>
+  <url>
     <loc>https://tecktick.com/en/services/kurumsal-yapay-zeka-asistani</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/services/kurumsal-yapay-zeka-asistani" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/services/kurumsal-yapay-zeka-asistani" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/services/kurumsal-yapay-zeka-asistani" />
   </url>
   <url>
-    <loc>https://tecktick.com/en/services/is-akisi-otomasyonu</loc>
+    <loc>https://tecktick.com/en/services/seo-geo-performans</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/services/is-akisi-otomasyonu" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/services/is-akisi-otomasyonu" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/services/is-akisi-otomasyonu" />
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tecktick.com/services/seo-geo-performans" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tecktick.com/en/services/seo-geo-performans" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tecktick.com/services/seo-geo-performans" />
   </url>
 </urlset>

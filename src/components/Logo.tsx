@@ -1,4 +1,5 @@
-import logoUrl from '../../logo.png'
+// logo.png'nin 256px webp kopyası (107 KB yerine 6 KB); kaynak yine kökteki logo.png
+import logoUrl from '../assets/logo-256.webp'
 
 type LogoProps = {
   className?: string
@@ -15,6 +16,8 @@ export function LogoMark({ className, variant = 'dark' }: LogoProps) {
         .join(' ')}
       src={logoUrl}
       alt=""
+      width={256}
+      height={256}
       draggable={false}
     />
   )

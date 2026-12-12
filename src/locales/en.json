@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "Tecktick Labs",
-    "homeTitle": "Tecktick Labs — Websites, mobile apps and AI solutions",
-    "description": "Tecktick Labs is a technology studio building websites, mobile apps, AI chatbots, SEO improvements and custom software solutions. Just one Teck tick, leave the rest to us."
+    "homeTitle": "Tecktick Labs — IT solutions: web, dashboards, mobile, automation and AI",
+    "description": "Tecktick Labs is an Istanbul-based IT solutions company building corporate websites, management dashboards, mobile apps, workflow automation and AI assistants for businesses."
   },
   "language": {
     "label": "Language",
@@ -14,7 +14,7 @@
   "nav": {
     "home": "Home",
     "homeAria": "Tecktick Labs home",
-    "products": "Products",
+    "products": "Work",
     "services": "Services",
     "about": "About",
     "insights": "From the workshop",
@@ -41,10 +41,10 @@
     "viewAll": "View all"
   },
   "hero": {
-    "kicker": "Technology Studio",
+    "kicker": "IT Solutions",
     "titleStrong": "Just one Teck tick.",
     "titleSoft": "Leave the rest to us.",
-    "lead": "We turn ideas into working digital products through websites, mobile apps, AI chatbot systems and SEO improvements.",
+    "lead": "We build websites, management dashboards, mobile apps, automation and AI assistants for businesses. Software that makes your work easier, built together with you.",
     "ctaPrimary": "Let's build together",
     "ctaSecondary": "Services",
     "mock": {
@@ -77,21 +77,25 @@
     "kicker": "Our Services",
     "title": "From idea to impact.",
     "items": {
-      "customSoftware": {
-        "title": "Web & Mobile Apps",
-        "description": "Company websites, admin panels, and iOS and Android applications."
+      "webPanels": {
+        "title": "Corporate web and dashboards",
+        "description": "Fast corporate sites, customer portals and dashboards your team runs its work from."
       },
-      "product": {
-        "title": "Chatbots & AI",
-        "description": "Smart assistants that talk with your data, support bots and automation."
+      "mobile": {
+        "title": "Mobile apps",
+        "description": "Apps for iPhone and Android, shipped to the stores."
       },
-      "consulting": {
-        "title": "SEO & Performance",
-        "description": "Search engine visibility, technical SEO and page speed improvements."
+      "automation": {
+        "title": "Automation and integration",
+        "description": "Workflows and system connections that hand repetitive manual work to software."
       },
-      "integration": {
-        "title": "Custom Software & Integration",
-        "description": "Systems tailored to your business rules and third-party connections."
+      "aiAssistant": {
+        "title": "AI assistants",
+        "description": "Assistants that answer from your company's own knowledge, within access rules."
+      },
+      "seo": {
+        "title": "SEO, GEO and performance",
+        "description": "Sites that load fast and get found on Google and in AI search."
       }
     },
     "panel": {
@@ -101,8 +105,8 @@
     }
   },
   "products": {
-    "kicker": "Our Products",
-    "title": "Products and work.",
+    "kicker": "Our work",
+    "title": "Projects and work.",
     "items": {
       "anlikEleman": {
         "name": "Anlık Eleman",
@@ -140,11 +144,65 @@
         "tagline": "Simple to read, hard to put down.",
         "description": "Place blocks, clear space, chase combos. No timers, no pressure. Just a clean puzzle rhythm and your own high score."
       },
-      "bks": {
-        "name": "Barbaros: Kızıl Sakal",
-        "category": "MMO Game / In development",
-        "tagline": "A multiplayer pirate world set in the Mediterranean.",
-        "description": "An MMO we build in-house. The Unity client, game server, API and database move together while the world, combat and progression systems take shape."
+      "askadroVip": {
+        "name": "AS Kadro VIP",
+        "category": "Staffing / Web + Dashboard",
+        "tagline": "Website, management dashboard and staff screen in one system.",
+        "description": "Corporate site, internal management dashboard and a staff-only screen for AS Kadro, which supplies staff to hotels, warehouses, stores and events."
+      },
+      "askadroQr": {
+        "name": "AS Kadro on-site QR and notification system",
+        "category": "Automation / QR + Notifications",
+        "tagline": "Check-in and check-out by QR on site; updates reach the right people automatically.",
+        "description": "A system that records staff check-in and check-out by QR at confirmed job sites, and notifies the right people of requests and changes automatically."
+      },
+      "girisimAkademi": {
+        "name": "Girişim Akademi WhatsApp automation",
+        "category": "Automation / WhatsApp + Excel",
+        "tagline": "Pick from the sheet, write the message, send; results go back to the sheet.",
+        "description": "A panel where the Girişim Akademi team sends WhatsApp messages to people selected in Excel and Google Sheets, with results written back to the sheet."
+      },
+      "asTalentVip": {
+        "name": "AS Talent VIP",
+        "category": "HR consulting / Web",
+        "tagline": "Corporate site for white-collar recruitment and HR consulting.",
+        "description": "A corporate site that explains selection and placement, payroll, incentive and HR consulting services on separate pages."
+      },
+      "veraxisHr": {
+        "name": "Veraxis HR",
+        "category": "HR & management consulting / Web",
+        "tagline": "A multilingual corporate site for consulting services.",
+        "description": "A multilingual corporate site for a firm consulting on recruitment, performance management and organisational development."
+      },
+      "kurufasulyem": {
+        "name": "Kuru Fasulyem",
+        "category": "Local produce / Web",
+        "tagline": "Showcasing İspir's produce, with orders over WhatsApp.",
+        "description": "A catalogue site for beans, mulberries, molasses, pestil and honey from the İspir region, with orders by phone and WhatsApp."
+      },
+      "ekareSanat": {
+        "name": "Ekare Sanat Akademi",
+        "category": "Art academy / Web + 3D",
+        "tagline": "A 3D site that dances as you scroll.",
+        "description": "A promotional site for Ekare Sanat Akademi, which teaches dance, music and ballet, featuring a 3D character that dances as the page scrolls."
+      },
+      "inceptionRent": {
+        "name": "Inception Rent a Car",
+        "category": "Car rental / Web",
+        "tagline": "A site that shows the fleet and makes booking easy.",
+        "description": "Car rental around Belek and Antalya: fleet listing, pricing and booking with pick-up point selection."
+      },
+      "emrasKitchen": {
+        "name": "Emran'ın Mutfağı",
+        "category": "Boutique bakery / Web",
+        "tagline": "Showcase and ordering site for custom cakes and dessert tables.",
+        "description": "Showcase and ordering site for a boutique kitchen making custom cakes and dessert tables for birthdays, engagements and corporate events."
+      },
+      "elysPrime": {
+        "name": "Elys Prime",
+        "category": "Residential project / Web",
+        "tagline": "A one-page showcase for a residential project.",
+        "description": "A one-page showcase gathering renders and floor plans for Bulki Yapı's Elys Prime residential project."
       }
     },
     "meta": {
@@ -160,37 +218,16 @@
       "mmo": "MMO",
       "server": "Server + API",
       "android": "Android",
-      "ai": "Chatbot + AI"
-    },
-    "smallWorks": {
-      "slogan": "Sometimes an hour, sometimes a year. All of it Tecktick.",
-      "items": {
-        "askadroVip": {
-          "name": "AS Kadro VIP",
-          "category": "HR & staffing / Web",
-          "description": "Corporate HR platform providing seasonal and full-time staffing for hospitality, logistics, retail and event businesses."
-        },
-        "veraxisHr": {
-          "name": "Veraxis HR",
-          "category": "HR & management consulting / Web",
-          "description": "Multilingual corporate site offering strategic consulting in recruitment, performance management and organisational development."
-        },
-        "emrasKitchen": {
-          "name": "Emran's Kitchen",
-          "category": "Boutique bakery / Web",
-          "description": "Showcase and ordering site for a boutique kitchen making custom cakes and dessert tables for birthdays, engagements and company events."
-        },
-        "inceptionRent": {
-          "name": "Inception Rent a Car",
-          "category": "Car rental / Web",
-          "description": "Car rental around Belek and Antalya, from economy to luxury, with fleet listing, pricing and pickup point selection."
-        },
-        "elysPrime": {
-          "name": "Elys Prime",
-          "category": "Residential project / Web",
-          "description": "Showcase site for Bulki Yapı's Elys Prime residential project, with renders and apartment floor plans on one page."
-        }
-      }
+      "ai": "Chatbot + AI",
+      "panel": "Dashboard",
+      "qr": "QR",
+      "notifications": "Notifications",
+      "whatsapp": "WhatsApp",
+      "sheets": "Excel + Sheets",
+      "seo": "SEO",
+      "multilingual": "Multilingual",
+      "threeD": "3D",
+      "booking": "Booking"
     }
   },
   "approach": {
@@ -260,28 +297,6 @@
           "p3": "Web and mobile move together; both sides use the same screens and the same language."
         }
       },
-      "barbarosServer": {
-        "tag": "Barbaros: Kızıl Sakal",
-        "status": "In development",
-        "title": "Server and Unity in the same rhythm",
-        "excerpt": "On the MMO side we develop the game server, API and database in sync with the Unity client. Every new mechanic lands on the server first, then becomes playable in the game.",
-        "body": {
-          "p1": "In Barbaros: Kızıl Sakal the rules of the game run on the server. Unity carries the visuals, the controls and the feel.",
-          "p2": "We develop the game server, API and database in sync with the Unity client. A new mechanic lands in the data model and on the server first, then becomes playable in the game.",
-          "p3": "That order is what keeps everyone at sea seeing the same truth: whether a shot lands is decided by the server, not the client."
-        }
-      },
-      "barbarosMaps": {
-        "tag": "Barbaros: Kızıl Sakal",
-        "status": "In development",
-        "title": "Building the maps in Unity",
-        "excerpt": "We produce the game world's maps on the Unity side: islands, ports, open sea areas and the crossings between maps.",
-        "body": {
-          "p1": "We produce the game world's maps on the Unity side. Islands, ports, open sea areas and the crossings between maps are each built by hand.",
-          "p2": "A map is not only a visual space. Which region is more dangerous, where loot appears and where you cross into another map are all decided at this stage.",
-          "p3": "The aim is a sea that stays readable and fast with hundreds of ships on screen at once."
-        }
-      },
       "process": {
         "tag": "Studio",
         "status": "Every week",
@@ -301,7 +316,7 @@
     "copyright": "© {{year}} Tecktick Labs"
   },
   "productPages": {
-    "back": "All products",
+    "back": "All work",
     "overviewTitle": "Overview",
     "highlightsTitle": "Highlights",
     "journeyTitle": "The player's journey",
@@ -390,12 +405,22 @@
         },
         "status": {
           "text": "The platform is live and still growing. The current weight is on the employer panel, the mobile experience and simplifying the application flow."
+        },
+        "case": {
+          "problem": "In daily and seasonal work, employers look for staff on the same day and workers want jobs on the days they are free, yet this matching mostly runs through phone chains and acquaintances.",
+          "solution": "We built a platform where employers post jobs, workers apply to nearby listings and both sides can message: a public site, an employer dashboard, iOS and Android apps and one backend system feeding them all.",
+          "result": "Anlık Eleman is live on the web and the App Store; employers and workers see the same listing, application and message whichever screen they use."
         }
       },
       "sigortaMobil": {
         "overview": {
           "p1": "SigortaMobil brings insurance work into a single mobile app. People get a quote, see their active policies and download them as PDF whenever they need to.",
           "p2": "We built the app for iOS and Android together. Simplifying the interface cut the quote and policy flows down to a few steps, and a claim request starts from the same place."
+        },
+        "case": {
+          "problem": "Getting an insurance quote, finding the active policy and asking for help after a claim were scattered across different channels.",
+          "solution": "We brought quotes, policy viewing, PDF downloads and claim support requests into one app and cut the flows down to a few steps.",
+          "result": "SigortaMobil is live on iOS and Android; users reach their policy and support request from a single app."
         }
       },
       "aiPlatform": {
@@ -466,12 +491,22 @@
         },
         "status": {
           "text": "Core architecture, data connectors, permission scenarios and widget infrastructure are in active development, preparing for initial enterprise pilot deployments."
+        },
+        "case": {
+          "problem": "When company knowledge is spread across documents, dashboards and systems, the same questions keep landing on people.",
+          "solution": "We are building an assistant platform that answers from the company's own sources, follows access rules and works as a web chat, a dashboard helper or a connected service.",
+          "result": "The platform is in development; the assistants we build as a service are built on this work."
         }
       },
       "nappsa": {
         "overview": {
           "p1": "Nappsa is a suggestion app built to lighten the small decisions of the day. What to eat, what to watch, what to do: it answers each with a short, curated set of ideas.",
           "p2": "The goal is not an endless list but an easier choice. Suggestions refresh daily and take you to one decision instead of a long search."
+        },
+        "case": {
+          "problem": "Small decisions like what to eat, watch or do quietly become tiring over a day.",
+          "solution": "We designed a simple iOS app with short daily picks, a flow that leads to one decision instead of long lists.",
+          "result": "Nappsa is live on the App Store for free."
         }
       },
       "tilo": {
@@ -486,75 +521,132 @@
           "p2": "Instead of time pressure it runs on making space and setting up combos. Your real opponent is your own high score."
         }
       },
-      "bks": {
+      "askadroVip": {
         "overview": {
-          "p1": "Barbaros: Kızıl Sakal is a top-down, real-time multiplayer sea world drawing on the seafaring era between 1300 and 1500. You start with a small boat and work your way to larger ships and deeper waters through quests, battles and trade.",
-          "p2": "It is not a single battle arena. Exploration, naval combat, equipment progression, trade and fleet politics all share one sea. It is designed as a long-running MMO: the point is not to win a match but to make a name for yourself out there."
+          "p1": "AS Kadro supplies staff to hotels, warehouses, stores and events. The work often moves very fast: a hotel can call in the morning and ask for ten people that evening.",
+          "p2": "Together with AS Kadro we built tools to keep up with that pace: a new corporate site, a dashboard where the team manages requests and staff, and a screen where every worker sees their own jobs. The work keeps improving every week."
         },
-        "stats": {
-          "levels": {
-            "value": "128",
-            "label": "Character levels"
+        "platforms": {
+          "web": {
+            "title": "Corporate site",
+            "text": "A Turkish and English site where job seekers and companies looking for staff see what to do in a few steps."
           },
-          "ships": {
-            "value": "10",
-            "label": "Ship tiers"
+          "panel": {
+            "title": "Management dashboard",
+            "text": "Internal dashboard for company requests, the staff pool, bulk assignment and reports."
           },
-          "maps": {
-            "value": "14",
-            "label": "Maps"
+          "personnel": {
+            "title": "Staff screen",
+            "text": "A screen where each worker sees their jobs, schedule and documents in one place."
           },
-          "classes": {
-            "value": "4",
-            "label": "Play styles"
-          },
-          "party": {
-            "value": "6",
-            "label": "Ships per party"
+          "api": {
+            "title": "Backend system",
+            "text": "The system that manages accounts, permissions, requests, check-in records and notifications."
           }
         },
-        "highlights": {
-          "factions": {
-            "title": "Two sides, two worlds",
-            "description": "Pirates and Cities stand against each other. Each has its own starting region, ships, architecture and characters. The side you pick decides how the sea greets you."
-          },
-          "classes": {
-            "title": "One ship, four captains",
-            "description": "Gonzales plays on speed and manoeuvring, Marta on healing and support, Zoro on raw damage, Bruno on holding the front line. Because the ship's look is independent of the class, the same vessel can produce two completely different play styles."
-          },
-          "combat": {
-            "title": "The right shot at the right moment",
-            "description": "Cannons and harpoons sit at the centre of combat, but ammunition makes the difference. Some rounds slow, some break armour, some leave fire or poison, some cut off the enemy's healing. The winner is not the biggest gun but the right choice in the moment."
-          },
-          "ships": {
-            "title": "From small boat to flagship",
-            "description": "Across ten ship tiers the hull grows, the cannon count rises and sails and ornaments change. Sails, rudder, hull, figurehead and crew all upgrade separately. Upgrading carries risk: the higher the level the lower the odds, which is what makes a good part genuinely valuable."
-          },
-          "world": {
-            "title": "The sea behind the fog",
-            "description": "The map is not open from the start. Everything outside your line of sight is covered by fog of war, so spotting a rival first is an advantage. The server opens up more dangerous, more rewarding regions from time to time. Chests, sea monsters, bosses and fishing are scattered across this world."
-          },
-          "social": {
-            "title": "From party to fleet",
-            "description": "Parties of up to six ships turn into lasting fleets over time. Fleets can hold islands, raise defence towers and fight for control of a region. A player-run market keeps that balance moving."
-          }
+        "case": {
+          "problem": "Requests came by phone, staff lists lived in spreadsheets and website messages in email; on a fast job it was hard to track who was going where.",
+          "solution": "We renewed the site, built a dashboard where every request from the site lands and a screen just for workers, and connected them all to the same data.",
+          "result": "The new site went live in November 2026; requests, staff and assignments are now managed from one dashboard, and old links keep working."
+        }
+      },
+      "askadroQr": {
+        "overview": {
+          "p1": "On AS Kadro's on-site jobs, recording when staff arrive and leave, and telling the company and team at the right moment, is a real workload.",
+          "p2": "We handed that workload to software with QR codes and automatic notifications. The system runs as part of the AS Kadro dashboard."
         },
-        "journey": {
-          "smallBoat": "Small boat",
-          "firstQuests": "First quests",
-          "newShips": "New ships",
-          "build": "Skills and gear",
-          "combat": "Bosses and PvP",
-          "party": "Party",
-          "fleet": "Fleet",
-          "island": "Island control",
-          "endgame": "Great fleet battles"
+        "case": {
+          "problem": "Check-ins on site were kept on paper or by phone, and any change to a request was announced by telling everyone one by one.",
+          "solution": "When the AS Kadro team confirms a job, a QR code is created for that site; staff scan it with their own phones to check in and out. Requests, approvals and changes go to the right people automatically by email and dashboard notification.",
+          "result": "Check-ins are recorded without queues or paper, and because notifications are saved in the same step as the change, no update is left unsent."
+        }
+      },
+      "girisimAkademi": {
+        "overview": {
+          "p1": "The Girişim Akademi team relies heavily on WhatsApp to reach students and applicants, while contact lists live in Excel and Google Sheets.",
+          "p2": "Without changing the spreadsheets the team is used to, we made it possible to send messages from inside them."
         },
-        "tech": {
-          "text": "The rules of the game run on the server, while Unity carries the visuals, the controls and the feel. Whether a shot lands is decided by the server, not the client, so everyone at sea sees the same truth. Lasting progress and live battle data sit in separate layers, so the system can grow as the world does."
+        "case": {
+          "problem": "Sending WhatsApp messages one by one to people in a spreadsheet took hours, and who received a message and who didn't had to be tracked separately.",
+          "solution": "We built a panel that opens from an Excel add-in and a Google Sheets menu: the team picks rows, writes a shared or personalised message and sends; sending runs in order on the server and can be stopped when needed.",
+          "result": "The result and time of each send are written back to the sheet automatically, and history can be followed on its own page; the team spends its hours talking to students instead of copying messages."
+        }
+      },
+      "asTalentVip": {
+        "overview": {
+          "p1": "AS Talent VIP works in white-collar recruitment and HR consulting: selection and placement, payroll, incentive consulting and HR consulting.",
+          "p2": "We built a corporate site that gives each service its own page, has a separate section for job seekers and was prepared for search engines from the start."
         },
-        "status": {
-          "text": "The project is past the concept stage. The backbone of movement, combat, skills, NPCs, loot, equipment, parties and fleets is in place. The weight now is on connecting those systems, measuring performance, producing content and raising visual and audio quality."
+        "case": {
+          "problem": "Explaining four quite different services on one page confused both visitors and search engines, and job seekers and companies came in through the same door.",
+          "solution": "We created a page per service, a separate section for job seekers and contact forms, and organised titles, share images and the sitemap for search engines.",
+          "result": "Companies reach the page for the service they need and candidates reach their own section directly; each service can be found on its own."
+        }
+      },
+      "veraxisHr": {
+        "overview": {
+          "p1": "Veraxis HR advises companies on recruitment, performance management and organisational development.",
+          "p2": "We built a multilingual corporate site that explains its consulting services in a simple, trustworthy tone."
+        },
+        "case": {
+          "problem": "A consulting firm serving clients in different languages needed to explain its services equally clearly in each of them.",
+          "solution": "We built a fast, multilingual corporate site that presents each service under its own heading.",
+          "result": "The Veraxis HR site is live; visitors can explore the services in their own language and get in touch."
+        }
+      },
+      "kurufasulyem": {
+        "overview": {
+          "p1": "Kuru Fasulyem sells beans, dried mulberries, mulberry molasses, pestil, walnuts and honey grown and prepared in a village in İspir, Erzurum.",
+          "p2": "We built a catalogue site that presents the products, connects orders to phone and WhatsApp, and can be updated from a single file."
+        },
+        "case": {
+          "problem": "A small producer needed a site that showcases products and gets found on Google, without a heavy cart and payment system.",
+          "solution": "We gave every product its own page with a description, images, FAQs and search details; seasonal picks change by themselves and orders go to WhatsApp in one tap.",
+          "result": "The site is live; turning a product on or off or adding a price is as easy as changing one field, and orders reach the producer directly."
+        }
+      },
+      "ekareSanat": {
+        "overview": {
+          "p1": "Ekare Sanat Akademi teaches dance, music and ballet in Maltepe, Istanbul.",
+          "p2": "To reflect the energy of an art academy, we built a promotional site with a 3D character that performs different dances as the page scrolls."
+        },
+        "case": {
+          "problem": "Photos and plain text could not convey the lively, moving side of a dance academy.",
+          "solution": "We built a 3D stage where each section has its own dance and camera angle, and compressed the models so it runs smoothly on phones. The enquiry form turns straight into a WhatsApp message.",
+          "result": "Visitors explore the academy's classes with a dancing character and can ask for information on WhatsApp in one step."
+        }
+      },
+      "inceptionRent": {
+        "overview": {
+          "p1": "Inception Rent a Car rents cars from economy to luxury around Belek and Antalya.",
+          "p2": "We built a site that lists the fleet and makes booking requests easy with price and pick-up point selection."
+        },
+        "case": {
+          "problem": "A car rental company in a tourist area needed a site where customers could quickly see cars and prices and decide.",
+          "solution": "We built a site that lists the fleet by class, shows prices and takes booking requests with pick-up point selection.",
+          "result": "The site is live; customers choose the car, price and pick-up place in one flow and request a booking."
+        }
+      },
+      "emrasKitchen": {
+        "overview": {
+          "p1": "Emran'ın Mutfağı is a boutique kitchen making custom cakes and dessert tables for birthdays, engagements and corporate events.",
+          "p2": "We built a showcase site that presents the products appetisingly and makes order requests easy."
+        },
+        "case": {
+          "problem": "A boutique kitchen that mostly got orders through social media messages needed one tidy address to present its products.",
+          "solution": "We built a simple site that explains the cake and dessert table options and makes order requests easy.",
+          "result": "The site is live; customers see the options in one place and get in touch to order."
+        }
+      },
+      "elysPrime": {
+        "overview": {
+          "p1": "Elys Prime is a residential project by Bulki Yapı.",
+          "p2": "We built a showcase site that gathers the project renders and floor plans on one page."
+        },
+        "case": {
+          "problem": "A new residential project needed one tidy address to show buyers its renders and floor plans.",
+          "solution": "We built a fast one-page site gathering renders, floor plans and contact details.",
+          "result": "The site is live; interested buyers can review the project and plans on a single page."
         }
       }
     },
@@ -562,19 +654,24 @@
     "ctaButton": "Get in touch",
     "platformsTitle": "What we built",
     "featuresTitle": "Key features",
-    "screenshotsTitle": "From the app"
+    "screenshotsTitle": "From the app",
+    "caseTitle": "Problem, solution, result",
+    "caseLabels": {
+      "problem": "Problem",
+      "solution": "Solution",
+      "result": "Result"
+    }
   },
   "productsPage": {
     "title": "The work we ship",
-    "description": "Mobile applications, web platforms, AI assistants, games and corporate web projects built by Tecktick Labs.",
-    "ownTitle": "Products and games",
-    "clientTitle": "Other projects",
+    "description": "Corporate websites, management dashboards, mobile apps, automation and AI work by Tecktick Labs; every project told as problem, solution and result.",
     "filters": {
       "all": "All",
-      "app": "Apps",
       "game": "Games",
-      "platform": "Platforms",
-      "soon": "Coming soon"
+      "web": "Web and dashboards",
+      "mobile": "Mobile",
+      "automation": "Automation",
+      "ai": "AI"
     },
     "featured": "Featured",
     "count_one": "{{count}} project",
@@ -608,7 +705,8 @@
         "chatbot": "Chatbot & AI assistant",
         "seo": "SEO & Performance improvements",
         "game": "Game development",
-        "other": "Something else"
+        "other": "Something else",
+        "automation": "Automation & integration"
       },
       "message": "Message",
       "messagePlaceholder": "Tell us briefly what you have in mind.",
@@ -624,11 +722,11 @@
   },
   "servicesPage": {
     "title": "What we do",
-    "description": "Website and mobile app development, AI chatbot setup, technical SEO and performance improvements, and custom software solutions.",
+    "description": "Corporate websites and management dashboards, mobile apps, workflow automation and integration, AI assistants, and SEO, GEO and performance work.",
     "howTitle": "How we work",
     "ctaTitle": "Let's talk about your project",
     "ctaText": "We will sharpen the scope together and walk you through how the work would run.",
-    "offerTitle": "Our core flow",
+    "offerTitle": "Five main areas",
     "slogan1": "Tell us the idea. The team that builds it is right here.",
     "slogan2": "We are never sure until something actually runs.",
     "capabilityTitle": "What we can build",
@@ -672,6 +770,10 @@
       "ai": {
         "title": "Workflow automation",
         "text": "Document processing, data analysis and cutting repetitive work with AI models."
+      },
+      "geo": {
+        "title": "Visibility in AI search (GEO)",
+        "text": "Clear, structured content so ChatGPT and similar tools describe your company correctly."
       }
     },
     "toolsTitle": "For the curious",
@@ -694,44 +796,53 @@
     "toolsCount_one": "{{count}} tool",
     "toolsCount_other": "{{count}} tools",
     "details": {
-      "customSoftware": {
-        "text": "From a fast corporate website representing your brand to full-scale mobile apps on iOS and Android stores, we build end to end.",
+      "webPanels": {
+        "text": "From a site that describes your company well to a dashboard your team uses every day, we build the whole web side.",
         "points": {
-          "p1": "Mobile-friendly, fast-loading and search-engine-ready websites and admin panels.",
-          "p2": "iOS and Android apps built from a single codebase and shipped to App Store and Google Play.",
-          "p3": "After launch we track usage and handle updates and maintenance together."
+          "p1": "Corporate sites, bilingual pages and contact forms are built to load fast.",
+          "p2": "Dashboards are built for your team to track requests, staff, orders or customers.",
+          "p3": "After launch, maintenance and new needs are handled together."
         }
       },
-      "product": {
-        "text": "We build AI-powered chatbot and assistant systems that answer customer questions 24/7 and talk with your own documents and database.",
+      "mobile": {
+        "text": "We build the app that lives in your users' pockets for iPhone and Android together, and ship it to the stores.",
         "points": {
-          "p1": "A chat widget added to your site or dashboard answers with citations from your company knowledge base.",
-          "p2": "Safe connections to your existing systems for order status, bookings, quotes or data lookups.",
-          "p3": "Permission boundaries and human-approved steps keep you in full control."
+          "p1": "Both platforms are developed at once from a single codebase.",
+          "p2": "We handle the App Store and Google Play release process.",
+          "p3": "The accounts, notifications and admin side behind the app are built too."
         }
       },
-      "consulting": {
-        "text": "We run technical SEO and performance work so your site ranks higher on Google, opens fast and turns visitors into customers.",
+      "automation": {
+        "text": "Sending messages from Excel, routing incoming requests to the right person, moving paper records to QR codes: we hand repetitive work over to software.",
         "points": {
-          "p1": "Page speed (Core Web Vitals), mobile usability, sitemap and indexing issues are resolved.",
-          "p2": "Page titles, meta tags, semantic HTML and Schema.org structured data are set up for search engines.",
-          "p3": "Slow spots and conversion drop-offs on your existing site are reviewed and improved in order of priority."
+          "p1": "Your existing spreadsheets, dashboards and services are connected.",
+          "p2": "Every step is logged, and it is clear who steps in when something fails.",
+          "p3": "Critical decisions stay with your team; software just takes the load."
         }
       },
-      "integration": {
-        "text": "We build custom software for workflows off-the-shelf packages cannot cover and connect your tools to eliminate manual data entry.",
+      "aiAssistant": {
+        "text": "We build assistants that answer customer and team questions using your company's own documents and data.",
         "points": {
-          "p1": "Payment systems, maps, notifications, CRM/ERP and analytics services are connected to your software.",
-          "p2": "Custom backend services are set up for internal operations, permissions and reporting.",
-          "p3": "Monitoring and alerts are added so you know immediately if a connection drops or fails."
+          "p1": "Added to your site or dashboard, the assistant shows which source its answer is based on.",
+          "p2": "Actions such as order, booking or record lookups are connected with access rules.",
+          "p3": "When unsure, it does not make things up; it hands over to your team."
+        }
+      },
+      "seo": {
+        "text": "We fix the technical groundwork so your site gets found on Google, is described correctly by AI tools and loads fast.",
+        "points": {
+          "p1": "Page speed, mobile fit, sitemap and indexing issues are fixed.",
+          "p2": "Titles, structured data and FAQ content are organised for search engines and AI tools.",
+          "p3": "Service and project pages are built to answer the questions people actually search."
         }
       }
-    }
+    },
+    "detailLink": "See the details"
   },
   "aboutPage": {
     "kicker": "About",
     "title": "We turn ideas into\ndigital products that work",
-    "lead": "Tecktick Labs is a technology studio based in Istanbul. We build websites, mobile apps, AI chatbot systems, SEO improvements and custom software solutions.",
+    "lead": "Tecktick Labs is an IT solutions company based in Istanbul. We build websites, management dashboards, mobile apps, automation and AI assistants for businesses.",
     "journeyTitle": "A new company, not a new track record",
     "journeyText": "Tecktick Labs was founded in 2026. The team has worked on corporate projects, mobile apps and business platforms before; we are now bringing that experience together in our own studio.",
     "approachTitle": "How we look at a project",
@@ -763,7 +874,7 @@
   "insightsPage": {
     "kicker": "News from us",
     "title": "From the workshop",
-    "text": "What we are working on, what we shipped and notes from the studio.",
+    "text": "What we are working on, what we shipped and notes from the workshop.",
     "featured": "Featured",
     "readMore": "Read more",
     "backToList": "All news",
@@ -992,18 +1103,14 @@
     }
   },
   "serviceTopicsPage": {
-    "kicker": "Services",
-    "listTitle": "Explore our AI solutions",
+    "kicker": "Service",
     "questionsTitle": "Common questions",
-    "productKicker": "Product in development",
-    "productText": "Our enterprise AI Assistant Platform is a product in this area and is still in development.",
-    "productLink": "Explore the product",
-    "ctaTitle": "Let's define the need together",
-    "ctaText": "Start by describing your data, workflow, and access requirements.",
+    "ctaTitle": "Let's define what you need together",
+    "ctaText": "Tell us briefly what you want to do, and we'll work out the approach and scope together.",
     "items": {
       "aiAssistant": {
-        "title": "Enterprise AI assistant",
-        "description": "AI assistants grounded in company documents and data, with defined access controls.",
+        "title": "Enterprise AI assistants",
+        "description": "AI assistants that work with your company's own documents and data, within access rules.",
         "lead": "We design assistants that help teams and customers find answers in a company's own information sources.",
         "parts": {
           "problem": {
@@ -1031,43 +1138,164 @@
           "q3": {
             "title": "How do you handle incorrect answers?",
             "answer": "We make sources visible, define when to decline or hand a question to a person, and evaluate the assistant regularly with real usage examples."
+          },
+          "q4": {
+            "title": "Where can we use the assistant?",
+            "answer": "As a chat on your website, a helper inside your team's dashboard, or a service connected to other software."
           }
         }
       },
       "automation": {
-        "title": "Workflow automation",
-        "description": "Software workflows connecting document processing, data transfer, and approvals to existing systems.",
-        "lead": "We map where data comes from, where it goes, and which decisions should stay with people before reducing repetitive work.",
+        "title": "Workflow automation and integration",
+        "description": "From sending messages out of a spreadsheet to QR check-ins: workflows that hand repetitive work to software.",
+        "lead": "We hand the work your team does by hand every day over to software, while control stays with the team.",
         "parts": {
           "problem": {
-            "title": "Repeated steps slow work",
-            "text": "Copying information from documents into another system, sorting incoming requests, or repeating the same checklist takes time; before automating, we identify exceptions and decide who steps in when something fails."
+            "title": "Repetitive work eats time",
+            "text": "Messaging hundreds of people in a spreadsheet one by one, routing incoming requests to the right person or collecting signatures on paper takes time and invites mistakes. First we map the process as it is and talk through its exceptions."
           },
           "approach": {
-            "title": "Break the workflow into clear steps",
-            "text": "We separate intake, validation, decisions, approvals, and records; explicit rules run in ordinary software, while AI can assist with documents and text when the task calls for interpretation."
+            "title": "We build into the tools you already use",
+            "text": "Instead of replacing the Excel, Google Sheets or dashboard your team is used to, we connect automation into them. Rule-based steps run in software; steps that need judgement stay with the team."
           },
           "delivery": {
-            "title": "Keep the team in control",
-            "text": "An automation can connect to an existing dashboard, API, notification system, or external service; we define human approval for critical actions, error logs, and retry paths so the workflow remains traceable."
+            "title": "Every step can be traced",
+            "text": "Every message sent, every record taken and any errors are logged, and results are written back to the sheet or dashboard. When something goes wrong, you can see what happened and where."
           }
         },
         "questions": {
           "q1": {
-            "title": "Does every step need AI?",
-            "answer": "No, steps with definite rules are often clearer and more predictable in conventional software; we consider AI only for suitable uncertain tasks."
+            "title": "Does every automation need AI?",
+            "answer": "No. Work with clear rules is usually solved more transparently and predictably with classic software; we use AI only where it really helps."
           },
           "q2": {
-            "title": "Can it connect to our CRM or accounting system?",
-            "answer": "That depends on the system's API and access permissions; data mapping, authorization, and failure handling are part of the integration scope."
+            "title": "Can it work with Excel or Google Sheets?",
+            "answer": "Yes. The WhatsApp sending tool we built for Girişim Akademi works from inside the Excel and Google Sheets spreadsheets the team already uses."
           },
           "q3": {
-            "title": "Which process should come first?",
-            "answer": "Start with one frequent process whose steps can be described clearly and whose outcome can be checked; that makes the first implementation easier to evaluate."
+            "title": "Can it connect to our CRM or accounting system?",
+            "answer": "It is planned around what the system allows; which data is read, what is written and what happens on errors are part of the scope."
+          },
+          "q4": {
+            "title": "Which process should we start with?",
+            "answer": "Start with one task that repeats often, has clearly describable steps and an easily checked result."
+          }
+        }
+      },
+      "webPanels": {
+        "title": "Corporate websites and management dashboards",
+        "description": "Fast sites that describe your company well, and dashboards your team runs its work from.",
+        "lead": "A website is not only a shop window; it can also be a tool where no request gets lost and your team's work gets easier.",
+        "parts": {
+          "problem": {
+            "title": "There is a site, but the work happens elsewhere",
+            "text": "In many companies the site stays a brochure while requests come by phone, records live in spreadsheets and follow-up lives in someone's head. First we find that scatter, and the step that wastes the most time."
+          },
+          "approach": {
+            "title": "We think of the site and the dashboard together",
+            "text": "The site visitors see and the dashboard your team uses are two faces of the same data. A form request lands in the dashboard, an update in the dashboard shows on the site, and permissions decide who sees what."
+          },
+          "delivery": {
+            "title": "Fast, bilingual and findable",
+            "text": "Pages ship fast, easy to read on a phone and correctly presented in search engines. The dashboard grows step by step, tested against your team's real work."
+          }
+        },
+        "questions": {
+          "q1": {
+            "title": "Can I have just a corporate website?",
+            "answer": "Yes. If you don't need a dashboard, we can start with a fast, bilingual, search-ready corporate site; a dashboard can be added later when the need arises."
+          },
+          "q2": {
+            "title": "What can a management dashboard cover?",
+            "answer": "The steps your team repeats every day: request and form tracking, staff or customer records, content editing, reports and screens separated by permission."
+          },
+          "q3": {
+            "title": "What happens to the old links on my current site?",
+            "answer": "Old addresses are redirected to the new pages, so links saved in search engines or elsewhere keep opening the right page."
+          },
+          "q4": {
+            "title": "Who looks after the site after launch?",
+            "answer": "You can keep working with us for maintenance, updates and new needs; an editing screen can also be set up so your team can update texts themselves."
+          }
+        }
+      },
+      "mobile": {
+        "title": "Mobile app development",
+        "description": "Apps built for iPhone and Android together and shipped to the stores.",
+        "lead": "An app should be simple enough that people want to open it every day, with a solid system behind it.",
+        "parts": {
+          "problem": {
+            "title": "An app alone is not enough",
+            "text": "An app's value shows less in the screen design than in the accounts, notifications and admin side behind it. First we pin down when and why users will open it."
+          },
+          "approach": {
+            "title": "Two platforms, one team",
+            "text": "We build the iPhone and Android app from one codebase and, when needed, connect it to the same data as the website and dashboard, so a change shows up everywhere at once."
+          },
+          "delivery": {
+            "title": "We take it all the way to the store",
+            "text": "Preparation for App Store and Google Play rules, the review process and later updates are on us; after launch the app keeps improving with user feedback."
+          }
+        },
+        "questions": {
+          "q1": {
+            "title": "Do you build iPhone and Android separately?",
+            "answer": "No, we build both platforms together from a single codebase, which saves time and reduces maintenance."
+          },
+          "q2": {
+            "title": "Do you handle the store release?",
+            "answer": "Yes. App Store and Google Play account preparation, screenshots, review and updates are handled on our side."
+          },
+          "q3": {
+            "title": "Can the app have a management dashboard?",
+            "answer": "If needed, yes. A web dashboard for content, users, orders or listings connects to the same data as the app."
+          },
+          "q4": {
+            "title": "Which apps have you built?",
+            "answer": "You can see apps live on the App Store and Google Play, such as Anlık Eleman, SigortaMobil and Nappsa, in the list further down this page."
+          }
+        }
+      },
+      "seo": {
+        "title": "SEO, GEO and site performance",
+        "description": "Sites that get found on Google, are described correctly in AI search and load fast.",
+        "lead": "What makes a site findable is not just keywords; it is loading fast, saying things clearly and being structured correctly.",
+        "parts": {
+          "problem": {
+            "title": "Good work, a site nobody finds",
+            "text": "Pages that load slowly, are hard to read on a phone or don't say clearly what they do fall behind both on Google and in AI tools such as ChatGPT. We start by measuring the site as it is today."
+          },
+          "approach": {
+            "title": "Technical groundwork and clear content",
+            "text": "We fix page speed, mobile fit, the sitemap and structured data. We give every service and project its own page and write clear answers to common questions, so both search engines and AI tools describe your company correctly (GEO)."
+          },
+          "delivery": {
+            "title": "We measure as we go",
+            "text": "We track changes with Google Search Console and speed measurements, and choose the next step together based on what works."
+          }
+        },
+        "questions": {
+          "q1": {
+            "title": "What is GEO?",
+            "answer": "GEO (Generative Engine Optimization) is organising your content and site so that AI tools such as ChatGPT, Gemini or Perplexity can describe your company accurately, with sources, when asked."
+          },
+          "q2": {
+            "title": "When do SEO results show?",
+            "answer": "Technical fixes can have a quick effect, while content and visibility settle over weeks; we don't promise rankings, we measure as we go."
+          },
+          "q3": {
+            "title": "Can you work on my existing site?",
+            "answer": "Yes. We first review its speed, indexing and content, and separate what can be fixed without a rebuild."
+          },
+          "q4": {
+            "title": "Why does site speed matter?",
+            "answer": "Slow pages lose visitors and affect Google rankings; lightening images, fonts and code is often the quickest win."
           }
         }
       }
-    }
+    },
+    "worksTitle": "Our work in this area",
+    "othersTitle": "Our other services"
   },
   "panel": {
     "brand": "Tecktick labs",

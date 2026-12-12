@@ -10,7 +10,6 @@ import {
   featuredProducts,
   filterProducts,
   productFilters,
-  smallWorks,
 } from '../data/site'
 
 export function ProductsPage() {
@@ -108,30 +107,6 @@ export function ProductsPage() {
         )}
       </section>
 
-      <section className="page-section">
-        <h2 className="section-label">{t('productsPage.clientTitle')}</h2>
-        <p className="small-works-slogan standalone-slogan">
-          {t('products.smallWorks.slogan')}
-        </p>
-        <ul className="small-works-list">
-          {smallWorks.map((work) => (
-            <li key={work.id}>
-              <a href={work.url} target="_blank" rel="noreferrer">
-                <span className="small-works-name">
-                  {t(`products.smallWorks.items.${work.key}.name`)}
-                </span>
-                <span className="small-works-category">
-                  {t(`products.smallWorks.items.${work.key}.category`)}
-                </span>
-                <span className="small-works-description">
-                  {t(`products.smallWorks.items.${work.key}.description`)}
-                </span>
-                <Icon name="arrow" className="btn-icon" />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
     </div>
   )
 }

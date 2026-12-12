@@ -1,15 +1,19 @@
+import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { Icon } from '../components/Icons'
 import { linkLabelKey } from '../lib/labels'
 import { Breadcrumbs } from '../components/Breadcrumbs'
-import { useDocumentMeta } from '../hooks/useDocumentMeta'
-import { productPath, routePath } from '../lib/routes'
+import { useDocumentMeta, useStructuredData } from '../hooks/useDocumentMeta'
+import { localizedPath, productPath, routePath, serviceTopicPath } from '../lib/routes'
 import { ProductIcon } from '../components/ProductIcon'
-import { findProduct, products } from '../data/site'
+import { findProduct, findService, products } from '../data/site'
+
+const CASE_PARTS = ['problem', 'solution', 'result'] as const
+const SITE_ORIGIN = 'https://tecktick.com'
 
 export function ProductPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { productId } = useParams()
   const product = findProduct(productId)
   const productName = product ? t(`products.items.${product.key}.name`) : ''
@@ -17,6 +21,29 @@ export function ProductPage() {
     ? t(`products.items.${product.key}.description`)
     : undefined
   useDocumentMeta(productName || undefined, productSummary)
+  const language = i18n.resolvedLanguage ?? i18n.language
+
+  // Vaka çalışması: Tecktick Labs'in yaptığı iş, sorun/çözüm/sonuç özetiyle
+  const schema = useMemo(() => {
+    if (!product) return null
+    const url = SITE_ORIGIN + localizedPath(productPath(product.id), language)
+    const caseBase = `productPages.items.${product.key}.case`
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'CreativeWork',
+      '@id': `${url}#work`,
+      name: productName,
+      description: productSummary,
+      url,
+      genre: t(`products.items.${product.key}.category`),
+      creator: { '@id': `${SITE_ORIGIN}/#organization` },
+      ...(product.detail?.hasCase && {
+        abstract: CASE_PARTS.map((part) => t(`${caseBase}.${part}`)).join(' '),
+      }),
+      ...(product.links.length > 0 && { sameAs: product.links.map((link) => link.url) }),
+    }
+  }, [product, productName, productSummary, language, t])
+  useStructuredData(schema)
 
   if (!product) {
     return <Navigate to="/products" replace />
@@ -24,7 +51,13 @@ export function ProductPage() {
 
   const base = `productPages.items.${product.key}`
   const detail = product.detail ?? {}
-  const related = products.filter((item) => item.id !== product.id).slice(0, 4)
+  // Önce aynı hizmetteki işler, sonra diğerleri
+  const related = products
+    .filter((item) => item.id !== product.id)
+    .map((item) => ({ item, shared: item.services.filter((id) => product.services.includes(id)).length }))
+    .sort((a, b) => b.shared - a.shared)
+    .slice(0, 4)
+    .map(({ item }) => item)
 
   return (
     <article className="product-page">
@@ -92,6 +125,34 @@ export function ProductPage() {
           <p>{t(`${base}.overview.p2`)}</p>
         </div>
       </section>
+
+      {detail.hasCase && (
+        <section className="product-section">
+          <h2 className="section-label">{t('productPages.caseTitle')}</h2>
+          <div className="case-grid">
+            {CASE_PARTS.map((part, index) => (
+              <article className={`case-card case-${part}`} key={part}>
+                <span className="case-step">{String(index + 1).padStart(2, '0')}</span>
+                <h3>{t(`productPages.caseLabels.${part}`)}</h3>
+                <p>{t(`${base}.case.${part}`)}</p>
+              </article>
+            ))}
+          </div>
+          <ul className="case-services">
+            {product.services.map((id) => {
+              const service = findService(id)
+              return service ? (
+                <li key={id}>
+                  <Link to={serviceTopicPath(service.slug)}>
+                    {t(`services.items.${id}.title`)}
+                    <Icon name="arrow" className="btn-icon" />
+                  </Link>
+                </li>
+              ) : null
+            })}
+          </ul>
+        </section>
+      )}
 
       {detail.statKeys && (
         <div className="product-stats">

@@ -1,4 +1,4 @@
-import { StrictMode } from 'react'
+import { StrictMode, Suspense } from 'react'
 import { renderToString } from 'react-dom/server'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import i18n, { initI18n } from './i18n'
@@ -22,8 +22,8 @@ import { NotFoundPage } from './pages/NotFoundPage'
 import { PanelPage } from './pages/PanelPage'
 import { CardPage } from './pages/CardPage'
 import { DEFAULT_SHARE_IMAGE, beginPrerenderMeta, consumePrerenderMeta } from './hooks/useDocumentMeta'
-import { businessCards, contactEmail, contactPhone, insights, insightsByDate, legalPages, motto, products, services, serviceTopics, smallWorks } from './data/site'
-import { cardPath, insightPath, routePath, legalPath, localizedPath, productPath, routes, serviceTopicPath, stripLanguagePath } from './lib/routes'
+import { businessCards, contactEmail, contactPhone, insights, insightsByDate, legalPages, motto, products, productsForService, services } from './data/site'
+import { cardPath, insightPath, routePath, legalPath, localizedPath, productPath, routes, serviceTopicPath } from './lib/routes'
 
 // Ön render iki dili birden kullanır
 void initI18n({ tr: { translation: tr }, en: { translation: en } }, 'tr')
@@ -51,7 +51,7 @@ export function getPrerenderRoutes(): PrerenderRouteInfo[] {
   const productRoutes: PrerenderRouteInfo[] = products.map((p) => ({
     path: productPath(p.id),
     changefreq: 'monthly',
-    priority: p.featured || p.id === 'ai-asistan-platformu' ? '0.8' : '0.7',
+    priority: p.featured ? '0.8' : '0.7',
   }))
 
   const insightRoutes: PrerenderRouteInfo[] = insights.map((item) => ({
@@ -68,10 +68,10 @@ export function getPrerenderRoutes(): PrerenderRouteInfo[] {
     priority: '0.3',
   }))
 
-  const topicRoutes: PrerenderRouteInfo[] = serviceTopics.map((topic) => ({
-    path: serviceTopicPath(topic.id),
+  const topicRoutes: PrerenderRouteInfo[] = services.map((service) => ({
+    path: serviceTopicPath(service.slug),
     changefreq: 'monthly',
-    priority: '0.8',
+    priority: '0.9',
   }))
 
   // Kartvizitler QR ile açıldığı için önceden basılır ama dizine eklenmez (noindex)
@@ -95,17 +95,20 @@ export function getPrerenderRoutes(): PrerenderRouteInfo[] {
 }
 
 export function renderRoute(url: string) {
-  const language = url.startsWith('/en/') ? 'en' : 'tr'
+  const language = url === '/en/' || url.startsWith('/en/') ? 'en' : 'tr'
   void i18n.changeLanguage(language)
   beginPrerenderMeta()
 
   const appHtml = renderToString(
     <StrictMode>
-      <MemoryRouter initialEntries={[stripLanguagePath(url)]}>
+      {/* İstemcideki BrowserRouter ile aynı: İngilizce sayfaların bağlantıları /en/ ile başlar */}
+      <MemoryRouter initialEntries={[url]} basename={language === 'en' ? '/en' : undefined}>
         {url === '/panel' ? <PanelPage /> : (
         <div className="site">
           <Header />
           <main>
+            {/* İstemci sayfaları lazy yükler; aynı Suspense sınırı hydrate için gereklidir */}
+            <Suspense fallback={<div className="route-loading" aria-hidden="true" />}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/products" element={<ProductsPage />} />
@@ -121,6 +124,7 @@ export function renderRoute(url: string) {
               <Route path="/card/:personId" element={<CardPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
+            </Suspense>
           </main>
           <Footer />
           <CookieConsent />
@@ -150,6 +154,9 @@ export function renderRoute(url: string) {
       })
     : null
 
+  // Sayfaya özel JSON-LD blokları; istemci aynı içerikle bulup yeniden eklemez
+  const pageSchemas = (meta.schemas ?? []).map((schema) => JSON.stringify(schema))
+
   return {
     appHtml,
     fullTitle,
@@ -157,6 +164,7 @@ export function renderRoute(url: string) {
     canonicalUrl,
     imageUrl,
     articleSchema,
+    pageSchemas,
   }
 }
 
@@ -171,7 +179,10 @@ export function getLlmsText(): string {
     const base = `products.items.${product.key}`
     const links = product.links.map((link) => link.url).join(' | ')
     const status = product.status === 'live' ? 'Yayında' : 'Geliştiriliyor'
-    return `- **${t(`${base}.name`)}** (${status} — ${url(productPath(product.id))}${links ? ` | ${links}` : ''}): ${t(`${base}.description`)}`
+    const caseText = product.detail?.hasCase
+      ? ` Sonuç: ${t(`productPages.items.${product.key}.case.result`)}`
+      : ''
+    return `- **${t(`${base}.name`)}** (${status} — ${url(productPath(product.id))}${links ? ` | ${links}` : ''}): ${t(`${base}.description`)}${caseText}`
   }
   const insightText = (item: (typeof insights)[number], field: 'title' | 'excerpt') =>
     item.text ? item.text.tr[field] : t(`insights.items.${item.key}.${field}`)
@@ -190,19 +201,18 @@ export function getLlmsText(): string {
     '',
     `## Hizmetler (${url(routePath('services'))})`,
     '',
-    ...services.map((service) =>
-      `- **${t(`services.items.${service.id}.title`)}**: ${t(`services.items.${service.id}.description`)}`),
-    ...serviceTopics.map((topic) =>
-      `- **${t(`serviceTopicsPage.items.${topic.key}.title`)}** (${url(serviceTopicPath(topic.id))}): ${t(`serviceTopicsPage.items.${topic.key}.description`)}`),
-    '',
-    `## Ürünler (${url(routePath('products'))})`,
+    ...services.flatMap((service) => [
+      `### ${t(`serviceTopicsPage.items.${service.id}.title`)} (${url(serviceTopicPath(service.slug))})`,
+      '',
+      t(`serviceTopicsPage.items.${service.id}.description`),
+      '',
+      ...productsForService(service.id).map((product) =>
+        `- ${t(`products.items.${product.key}.name`)}: ${url(productPath(product.id))}`),
+      '',
+    ]),
+    `## Projeler (${url(routePath('products'))})`,
     '',
     ...products.map(productLine),
-    '',
-    '## Diğer projelerimiz',
-    '',
-    ...smallWorks.map((work) =>
-      `- **${t(`products.smallWorks.items.${work.key}.name`)}** (${work.url}): ${t(`products.smallWorks.items.${work.key}.description`)}`),
     '',
     `## Atölyeden: çalışma notları (${url(routePath('insights'))})`,
     '',

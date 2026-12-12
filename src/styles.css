@@ -1,3 +1,22 @@
+/* Inter (değişken, 100–900). Türkçe karakterler latin-ext dosyasındadır. */
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/inter-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ==========================================================================
    Tecktick Labs — design tokens
    ========================================================================== */
@@ -774,7 +793,7 @@ span.product-icon::after,
 
 .service-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -793,6 +812,20 @@ span.product-icon::after,
 .service-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 16px 34px rgba(13, 17, 19, 0.07);
+}
+
+/* Hizmet ızgarasındaki koyu panel, kartların yüksekliğine uyar */
+.service-grid .panel-globe {
+  min-height: 0;
+}
+
+.service-grid .panel-globe .panel-body {
+  padding: 20px 22px;
+  gap: 10px;
+}
+
+.service-grid .panel-globe .panel-body h3 {
+  font-size: 1.35rem;
 }
 
 .service-card.is-featured {
@@ -1726,6 +1759,79 @@ span.product-icon::after,
   line-height: 1.6;
 }
 
+/* Vaka: sorun → çözüm → sonuç; sonuç kartı koyu zeminde vurgulanır */
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.case-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  background: var(--surface);
+}
+
+.case-card h3 {
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.case-card p {
+  color: var(--muted-strong);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.case-step {
+  color: var(--mint-deep);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.case-card.case-result {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.case-card.case-result p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.case-card.case-result .case-step {
+  color: var(--mint);
+}
+
+.case-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.case-services a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 12px;
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.case-services a:hover {
+  border-color: var(--mint);
+}
+
 .journey {
   display: flex;
   flex-wrap: wrap;
@@ -1838,7 +1944,8 @@ span.product-icon::after,
 
 @media (max-width: 900px) {
   .product-overview,
-  .product-notes {
+  .product-notes,
+  .case-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 

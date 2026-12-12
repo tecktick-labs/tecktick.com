@@ -8,7 +8,7 @@
     <meta name="geo.placename" content="İstanbul, Türkiye" />
     <meta
       name="description"
-      content="Tecktick Labs; web sitesi, mobil uygulama, yapay zekâ destekli chatbot, SEO geliştirmeleri ve özel yazılım çözümleri üreten teknoloji stüdyosu. Teck tick atın, gerisini bize bırakın."
+      content="Tecktick Labs; işletmeler için kurumsal web siteleri, yönetim panelleri, mobil uygulamalar, iş akışı otomasyonları ve yapay zekâ asistanları geliştiren İstanbul merkezli bir bilişim çözümleri şirketi."
     />
     <meta name="theme-color" content="#0d1113" />
     <meta property="og:site_name" content="Tecktick Labs" />
@@ -17,7 +17,7 @@
     <meta property="og:title" content="Tecktick Labs — Teck tick atın, gerisini bize bırakın." />
     <meta
       property="og:description"
-      content="Web siteleri, mobil uygulamalar, yapay zekâ destekli chatbot sistemleri ve SEO çalışmalarıyla fikirleri çalışan dijital ürünlere dönüştürüyoruz."
+      content="Kurumsal web siteleri, yönetim panelleri, mobil uygulamalar, otomasyonlar ve yapay zekâ asistanları geliştiren bilişim çözümleri şirketi."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tecktick.com/" />
@@ -28,7 +28,7 @@
     <meta name="twitter:title" content="Tecktick Labs — Teck tick atın, gerisini bize bırakın." />
     <meta
       name="twitter:description"
-      content="Web siteleri, mobil uygulamalar, yapay zekâ destekli chatbot sistemleri ve SEO çalışmalarıyla fikirleri çalışan dijital ürünlere dönüştürüyoruz."
+      content="Kurumsal web siteleri, yönetim panelleri, mobil uygulamalar, otomasyonlar ve yapay zekâ asistanları geliştiren bilişim çözümleri şirketi."
     />
     <meta name="twitter:image" content="https://tecktick.com/og-cover.png" />
     <link rel="canonical" href="https://tecktick.com/" />
@@ -39,27 +39,27 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <title>Tecktick Labs — Web sitesi, mobil uygulama ve yapay zekâ çözümleri</title>
+    <!-- Inter sitenin kendi sunucusundan gelir (public/fonts, OFL); dış bağlantı yoktur -->
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+    <title>Tecktick Labs — Bilişim çözümleri: web, panel, mobil, otomasyon ve yapay zekâ</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": ["Organization", "ProfessionalService"],
+            "@type": [
+              "Organization",
+              "ProfessionalService"
+            ],
             "@id": "https://tecktick.com/#organization",
             "name": "Tecktick Labs",
             "slogan": "Teck tick atın, gerisini bize bırakın.",
-            "description": "Web sitesi, mobil uygulama, yapay zekâ destekli chatbot, SEO geliştirmeleri ve özel yazılım çözümleri üreten teknoloji stüdyosu.",
+            "description": "Tecktick Labs; işletmeler için kurumsal web siteleri, yönetim panelleri, mobil uygulamalar, iş akışı otomasyonları ve yapay zekâ asistanları geliştiren İstanbul merkezli bir bilişim çözümleri şirketi.",
             "foundingDate": "2026",
             "url": "https://tecktick.com",
             "logo": "https://tecktick.com/icon-512.png",
-            "image": "https://tecktick.com/icon-512.png",
+            "image": "https://tecktick.com/og-cover.png",
             "email": "hakan.dursun@tecktick.com",
             "telephone": "+905343175565",
             "address": {
@@ -69,16 +69,36 @@
               "addressCountry": "TR"
             },
             "areaServed": [
-              { "@type": "Country", "name": "Türkiye" },
-              { "@type": "City", "name": "İstanbul" }
+              {
+                "@type": "Country",
+                "name": "Türkiye"
+              },
+              {
+                "@type": "City",
+                "name": "İstanbul"
+              }
             ],
-            "knowsLanguage": ["tr", "en"],
+            "knowsLanguage": [
+              "tr",
+              "en"
+            ],
+            "founder": {
+              "@id": "https://tecktick.com/#founder"
+            },
+            "sameAs": [
+              "https://github.com/tecktick-labs"
+            ],
             "knowsAbout": [
-              "Web Tasarım ve Geliştirme",
-              "Mobil Uygulama Geliştirme (iOS ve Android)",
-              "Yapay Zekâ ve Chatbot Geliştirme",
-              "SEO ve Performans Optimizasyonu",
-              "Özel Yazılım ve Sistem Entegrasyonu"
+              "Bilişim çözümleri",
+              "Kurumsal web sitesi geliştirme",
+              "Yönetim paneli geliştirme",
+              "Mobil uygulama geliştirme (iOS ve Android)",
+              "İş akışı otomasyonu ve sistem entegrasyonu",
+              "WhatsApp otomasyonu",
+              "Kurumsal yapay zekâ asistanları",
+              "SEO",
+              "Generative Engine Optimization (GEO)",
+              "Web performansı"
             ],
             "hasOfferCatalog": {
               "@type": "OfferCatalog",
@@ -88,47 +108,72 @@
                   "@type": "Offer",
                   "itemOffered": {
                     "@type": "Service",
-                    "name": "Web & Mobil Uygulama Geliştirme",
-                    "description": "Kurumsal web siteleri, yönetim panelleri, iOS ve Android mobil uygulamalar.",
-                    "url": "https://tecktick.com/services?service=customSoftware"
+                    "name": "Kurumsal web siteleri ve yönetim panelleri",
+                    "description": "Şirketinizi doğru anlatan hızlı siteler ve ekibin işini tek yerden yönettiği paneller.",
+                    "url": "https://tecktick.com/services/kurumsal-web-ve-panel"
                   }
                 },
                 {
                   "@type": "Offer",
                   "itemOffered": {
                     "@type": "Service",
-                    "name": "Chatbot & Yapay Zekâ Çözümleri",
-                    "description": "Şirket bilgi tabanı ve verisiyle konuşan 7/24 akıllı asistanlar, destek botları ve otomasyon.",
-                    "url": "https://tecktick.com/services?service=product"
+                    "name": "Mobil uygulama geliştirme",
+                    "description": "iPhone ve Android için birlikte geliştirilen, mağazada yayına alınan uygulamalar.",
+                    "url": "https://tecktick.com/services/mobil-uygulama-gelistirme"
                   }
                 },
                 {
                   "@type": "Offer",
                   "itemOffered": {
                     "@type": "Service",
-                    "name": "SEO & Performans Geliştirmeleri",
-                    "description": "Arama motoru görünürlüğü, teknik SEO, GEO (Generative Engine Optimization) ve sayfa açılış hızı iyileştirmeleri.",
-                    "url": "https://tecktick.com/services?service=consulting"
+                    "name": "İş akışı otomasyonu ve entegrasyon",
+                    "description": "Tablodan mesaj göndermekten QR ile kayıt almaya, tekrar eden işleri yazılıma devreden akışlar.",
+                    "url": "https://tecktick.com/services/is-akisi-otomasyonu"
                   }
                 },
                 {
                   "@type": "Offer",
                   "itemOffered": {
                     "@type": "Service",
-                    "name": "Özel Yazılım & Sistem Entegrasyonu",
-                    "description": "İş kurallarına özel arka plan sistemleri ve ödeme, CRM/ERP dış servis bağlantıları.",
-                    "url": "https://tecktick.com/services?service=integration"
+                    "name": "Kurumsal yapay zekâ asistanları",
+                    "description": "Şirketin kendi dokümanları ve verisiyle çalışan, erişim kurallarına bağlı yapay zekâ asistanları.",
+                    "url": "https://tecktick.com/services/kurumsal-yapay-zeka-asistani"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "SEO, GEO ve site performansı",
+                    "description": "Google'da bulunan, yapay zekâ aramalarında doğru anlatılan ve hızlı açılan siteler.",
+                    "url": "https://tecktick.com/services/seo-geo-performans"
                   }
                 }
               ]
             }
           },
           {
+            "@type": "Person",
+            "@id": "https://tecktick.com/#founder",
+            "name": "Hakan Dursun",
+            "jobTitle": "Kurucu",
+            "worksFor": {
+              "@id": "https://tecktick.com/#organization"
+            },
+            "url": "https://tecktick.com/about",
+            "sameAs": [
+              "https://github.com/hakandrsn"
+            ]
+          },
+          {
             "@type": "WebSite",
             "@id": "https://tecktick.com/#website",
             "url": "https://tecktick.com",
             "name": "Tecktick Labs",
-            "inLanguage": ["tr", "en"],
+            "inLanguage": [
+              "tr",
+              "en"
+            ],
             "publisher": {
               "@id": "https://tecktick.com/#organization"
             }
