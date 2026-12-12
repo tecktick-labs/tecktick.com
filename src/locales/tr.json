@@ -1370,10 +1370,9 @@
     "stepOf": "Adım {{current}} / {{total}}",
     "steps": {
       "needs": "Ne yaptırmak istiyorsun?",
-      "scope": "Zaman ve ayrıntı",
+      "scope": "Ne zaman başlamak istersin?",
       "contact": "Sana nasıl ulaşalım?"
     },
-    "multiHint": "Birden fazla seçebilirsin.",
     "timeline": "Ne zaman başlamak istersin?",
     "timelines": {
       "asap": "Hemen",
@@ -1389,7 +1388,6 @@
       "2": "Adını ve telefonunu yaz."
     },
     "back": "Geri",
-    "next": "Devam",
     "submit": "Teklif iste",
     "successTitle": "Talebin bize ulaştı",
     "successText": "Teşekkürler. Talebini okuyup en kısa sürede seni arayacağız.",
@@ -1414,7 +1412,9 @@
     "summary": {
       "needs": "İhtiyaç",
       "timeline": "Zaman"
-    }
+    },
+    "pickHint": "Birini seç, sıradaki adıma geçelim.",
+    "codeDetails": "not"
   },
   "whatsapp": {
     "label": "WhatsApp'tan yaz",

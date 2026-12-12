@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { Icon } from '../components/Icons'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { contactEmail, quoteNeeds, quoteSteps, quoteTimelines } from '../data/site'
@@ -24,7 +25,12 @@ export function QuotePage() {
   const { t, i18n } = useTranslation()
   useDocumentMeta(t('quote.title'), t('quote.description'))
   const submissionId = useRef('')
-  const [step, setStep] = useState(0)
+  // Adım tarayıcı geçmişinde tutulur: tarayıcının geri tuşu bir önceki adıma döner
+  const location = useLocation()
+  const navigate = useNavigate()
+  const step = Math.min(Number((location.state as { quoteStep?: number } | null)?.quoteStep ?? 0), STEP_COUNT - 1)
+  const goTo = (target: number) =>
+    navigate(`${location.pathname}${location.search}`, { state: { quoteStep: target } })
   const [needs, setNeeds] = useState<string[]>([])
   const [timeline, setTimeline] = useState('')
   const [details, setDetails] = useState('')
@@ -33,8 +39,13 @@ export function QuotePage() {
 
   const stepValid = step === 0 ? needs.length > 0 : step === 1 ? Boolean(timeline) : true
 
-  const toggleNeed = (key: string) =>
-    setNeeds((current) => current.includes(key) ? current.filter((item) => item !== key) : [...current, key])
+  // Seçim yapılınca kısa bir onay anından sonra sıradaki adıma geçilir
+  const AUTO_ADVANCE_MS = 220
+  const choose = (apply: () => void, from: number) => {
+    apply()
+    setShowHint(false)
+    window.setTimeout(() => goTo(from + 1), AUTO_ADVANCE_MS)
+  }
 
   const next = () => {
     if (!stepValid) {
@@ -42,7 +53,7 @@ export function QuotePage() {
       return
     }
     setShowHint(false)
-    setStep((current) => Math.min(current + 1, STEP_COUNT - 1))
+    goTo(Math.min(step + 1, STEP_COUNT - 1))
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -135,7 +146,7 @@ export function QuotePage() {
               {step === 0 && (
                 <fieldset className="quote-step">
                   <legend className="contact-form-title">{t('quote.steps.needs')}</legend>
-                  <p className="quote-hint">{t('quote.multiHint')}</p>
+                  <p className="quote-hint">{t('quote.pickHint')}</p>
                   <div className="filter-chips quote-options">
                     {quoteNeeds.map((key) => (
                       <button
@@ -143,7 +154,7 @@ export function QuotePage() {
                         type="button"
                         className={`chip${needs.includes(key) ? ' is-active' : ''}`}
                         aria-pressed={needs.includes(key)}
-                        onClick={() => toggleNeed(key)}
+                        onClick={() => choose(() => setNeeds([key]), 0)}
                       >
                         {t(`contact.form.subjects.${key}`)}
                       </button>
@@ -155,7 +166,6 @@ export function QuotePage() {
               {step === 1 && (
                 <fieldset className="quote-step">
                   <legend className="contact-form-title">{t('quote.steps.scope')}</legend>
-                  <span className="quote-label">{t('quote.timeline')}</span>
                   <div className="filter-chips quote-options" role="radiogroup" aria-label={t('quote.timeline')}>
                     {quoteTimelines.map((key) => (
                       <button
@@ -164,25 +174,12 @@ export function QuotePage() {
                         role="radio"
                         className={`chip${timeline === key ? ' is-active' : ''}`}
                         aria-checked={timeline === key}
-                        onClick={() => setTimeline(key)}
+                        onClick={() => choose(() => setTimeline(key), 1)}
                       >
                         {t(`quote.timelines.${key}`)}
                       </button>
                     ))}
                   </div>
-                  <label className="field">
-                    <span>
-                      {t('quote.details')}
-                      <i>{t('contact.form.optional')}</i>
-                    </span>
-                    <textarea
-                      rows={4}
-                      maxLength={DETAILS_MAX}
-                      value={details}
-                      onChange={(event) => setDetails(event.target.value)}
-                      placeholder={t('quote.detailsPlaceholder')}
-                    />
-                  </label>
                 </fieldset>
               )}
 
@@ -206,6 +203,19 @@ export function QuotePage() {
                       pattern="\+?[0-9 ()\-]{7,20}" title={t('contact.form.phoneHint')}
                       placeholder={t('contact.form.phonePlaceholder')} />
                   </label>
+                  <label className="dev-line is-block">
+                    <span className="dev-key">
+                      {t('quote.codeDetails')}
+                      <span className="visually-hidden"> {t('quote.details')} ({t('contact.form.optional')})</span>
+                    </span>
+                    <textarea
+                      rows={4}
+                      maxLength={DETAILS_MAX}
+                      value={details}
+                      onChange={(event) => setDetails(event.target.value)}
+                      placeholder={t('quote.detailsPlaceholder')}
+                    />
+                  </label>
                 </fieldset>
               )}
 
@@ -215,17 +225,13 @@ export function QuotePage() {
 
               <div className="form-foot quote-foot">
                 {step > 0 && (
-                  <button type="button" className="dev-back" onClick={() => setStep(step - 1)}>
+                  <button type="button" className="dev-back" onClick={() => navigate(-1)}>
                     <Icon name="arrowLeft" className="btn-icon" />
                     {t('quote.back')}
                   </button>
                 )}
-                {step < STEP_COUNT - 1 ? (
-                  <button key="next" type="button" className="dev-submit" onClick={next}>
-                    {t('quote.next')}
-                    <Icon name="arrow" className="btn-icon" />
-                  </button>
-                ) : (
+                {/* İlk iki adımda seçim kendisi ilerletir; buton yalnızca son adımda */}
+                {step === STEP_COUNT - 1 && (
                   <button key="submit" className="dev-submit" type="submit" disabled={status === 'sending'}>
                     {status === 'sending' ? t('contact.form.sending') : t('quote.submit')}
                     <Icon name="arrow" className="btn-icon" />

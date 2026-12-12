@@ -1370,10 +1370,9 @@
     "stepOf": "Step {{current}} of {{total}}",
     "steps": {
       "needs": "What would you like us to build?",
-      "scope": "Timing and details",
+      "scope": "When would you like to start?",
       "contact": "How can we reach you?"
     },
-    "multiHint": "You can pick more than one.",
     "timeline": "When would you like to start?",
     "timelines": {
       "asap": "Right away",
@@ -1389,7 +1388,6 @@
       "2": "Enter your name and phone."
     },
     "back": "Back",
-    "next": "Continue",
     "submit": "Request a quote",
     "successTitle": "Your request reached us",
     "successText": "Thank you. We will read your request and call you shortly.",
@@ -1414,7 +1412,9 @@
     "summary": {
       "needs": "Need",
       "timeline": "Timeline"
-    }
+    },
+    "pickHint": "Pick one and we will move to the next step.",
+    "codeDetails": "note"
   },
   "whatsapp": {
     "label": "Message on WhatsApp",

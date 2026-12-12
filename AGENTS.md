@@ -405,7 +405,10 @@ zaman ve ayrıntı, iletişim). Teklif seçenekleri `src/data/site.ts` içindeki
 (`src/lib/inquiry.ts`) JSON'u `inquiryEndpoint` adresine (askadro-api,
 `POST /website/inquiries`, `mode: "tecktick"`) yollar. Panelde "Tecktick Labs"
 sekmesinde, yalnızca rolünde `inquiries.tecktick` yazılı kişilere görünür.
-Teklif formunun ihtiyaç ve zaman seçimleri mesaj metnine yazılır. Sunucu
+Teklif formunda ilk iki adım tek seçimlidir ve seçim yapılınca sıradaki adıma
+geçer (buton yok); not alanı son adımdadır. Adım tarayıcı geçmişinde
+(`location.state.quoteStep`) tutulur, tarayıcının geri tuşu bir önceki adıma
+döner. İhtiyaç ve zaman seçimleri mesaj metnine yazılır. Sunucu
 yalnızca `WEBSITE_ORIGINS` içindeki sitelerden kabul eder; yerel önizlemeden
 gönderim reddedilir ve kullanıcıya hata gösterilir. Netlify Forms kullanılmaz.
 Bal küpü alanının adı `website`'tır.
