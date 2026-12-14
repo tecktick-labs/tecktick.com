@@ -1,16 +1,15 @@
-import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
+import { getTranslation } from '../i18n/server'
+import { Link } from './Link'
 import { Icon } from './Icons'
 import { SectionMore } from './SectionMore'
-import { homeInsights } from '../data/site'
+import { homeInsights } from '../data/insights'
 import { formatDate } from '../lib/format'
-import { useInsightText } from '../lib/insightText'
+import { insightText } from '../lib/insightText'
 import { insightPath, routePath } from '../lib/routes'
 
 export function Insights() {
-  const { t, i18n } = useTranslation()
-  const language = i18n.resolvedLanguage ?? i18n.language
-  const text = useInsightText()
+  const { t, lang: language } = getTranslation()
+  const text = insightText(t, language)
 
   return (
     <section className="section insights" id="insights">

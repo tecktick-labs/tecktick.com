@@ -1,14 +1,14 @@
-import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
+import { getTranslation } from '../i18n/server'
+import { Link } from './Link'
 import { Icon } from './Icons'
 import { linkLabelKey } from '../lib/labels'
 import { ProductIcon } from './ProductIcon'
 import { SectionMore } from './SectionMore'
 import { homeProducts } from '../data/site'
-import { routePath } from '../lib/routes'
+import { productPath, routePath } from '../lib/routes'
 
 export function Products() {
-  const { t } = useTranslation()
+  const { t } = getTranslation()
 
   return (
     <section className="section products" id="products">
@@ -34,7 +34,7 @@ export function Products() {
                 {t(`products.items.${product.key}.category`)}
               </p>
               <h3>
-                <Link to={`/products/${product.id}`}>
+                <Link to={productPath(product.id)}>
                   {t(`products.items.${product.key}.name`)}
                 </Link>
               </h3>
@@ -53,7 +53,7 @@ export function Products() {
             </ul>
 
             <div className="product-links">
-              <Link className="text-link" to={`/products/${product.id}`}>
+              <Link className="text-link" to={productPath(product.id)}>
                 {t('common.viewDetails')}
                 <Icon name="arrow" className="btn-icon" />
               </Link>

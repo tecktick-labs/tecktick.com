@@ -1,14 +1,23 @@
 import { Fragment } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from './Link'
+import { getLang } from '../i18n/server'
+import { JsonLd } from '../lib/seo'
+import { breadcrumbSchema } from '../lib/schema'
 
 export type Crumb = {
   label: string
   to?: string
 }
 
-/** Derin sayfalarda konumu gösterir; son öğe bağlantısızdır. */
-export function Breadcrumbs({ items }: { items: Crumb[] }) {
+/**
+ * Derin sayfalarda konumu gösterir; son öğe bağlantısızdır.
+ * `path` bulunulan sayfanın dilsiz yoludur; BreadcrumbList yapısal verisi
+ * bu yolla yayınlanır.
+ */
+export function Breadcrumbs({ items, path }: { items: Crumb[]; path: string }) {
   return (
+    <>
+    <JsonLd data={breadcrumbSchema(items, getLang(), path)} />
     <nav className="breadcrumbs" aria-label="Breadcrumb">
       <ol>
         {items.map((item, index) => {
@@ -32,5 +41,6 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
         })}
       </ol>
     </nav>
+    </>
   )
 }

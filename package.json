@@ -5,26 +5,24 @@
   "type": "module",
   "packageManager": "yarn@4.13.0",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "preview": "vite preview"
+    "dev": "next dev",
+    "build": "next build && node scripts/postbuild.mjs",
+    "start": "npx serve out",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@netlify/functions": "^6.1.1",
     "@netlify/identity": "^2.0.1",
-    "@vitejs/plugin-react": "^5.0.0",
     "firebase": "^12.19.0",
-    "i18next": "^26.4.2",
     "marked": "^18.4.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "react-i18next": "^17.0.14",
-    "react-router-dom": "^7.18.4",
-    "typescript": "~5.8.3",
-    "vite": "^7.0.0"
+    "next": "16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~5.8.3"
   },
   "devDependencies": {
-    "@types/react": "^19.1.8",
-    "@types/react-dom": "^19.1.6"
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0"
   }
 }

@@ -1,13 +1,19 @@
 # Tecktick Labs — Website
 
-Vite + React 19 + TypeScript ile yazılmış tek sayfalık kurumsal site.
-Paket yöneticisi **yarn 4** (corepack). Netlify üzerinde yayınlanır.
+Next.js 16 (App Router) + React 19 + TypeScript ile yazılmış kurumsal site.
+Bütün sayfalar derlemede statik HTML olarak basılır (`output: 'export'`,
+`next.config.ts`). Paket yöneticisi **yarn 4** (corepack). Netlify üzerinde
+yayınlanır; Netlify'ın Next.js eklentisi `out/` klasörünü CDN'e yükler.
 
 ```bash
-corepack yarn dev      # geliştirme sunucusu
-corepack yarn build    # tsc -b && vite build  -> dist/
-corepack yarn preview  # üretim çıktısını önizle
+corepack yarn dev        # geliştirme sunucusu (http://localhost:3000)
+corepack yarn build      # next build + scripts/postbuild.mjs -> out/
+corepack yarn typecheck  # tsc --noEmit
 ```
+
+Sunucu bileşeni (varsayılan) ile istemci bileşeni (`'use client'`) ayrımı
+hızın temelidir: metin, liste ve yapısal veri sunucuda üretilir, tarayıcıya
+yalnızca etkileşim (menü, filtre, form, vitrin) için gereken kod ve metin gider.
 
 ## Mutlak kurallar
 
@@ -21,9 +27,21 @@ yazılmaz. Tek kaynak:
 Bileşende kullanım:
 
 ```tsx
-const { t } = useTranslation()
+// Sunucu bileşeni (varsayılan)
+const { t, lang } = getTranslation()          // src/i18n/server.tsx
 <h2 className="multiline">{t('services.title')}</h2>
+
+// İstemci bileşeni ('use client')
+const { t, lang } = useTranslation()          // src/i18n/client.tsx
 ```
+
+İstemci bileşenine çeviri dosyasının tamamı gitmez. Ya metinler sunucuda
+hazırlanıp prop olarak verilir (örnek: `SiteHeader` → `Header`,
+`TechShowcase` → `TechShowcaseView`) ya da bileşen gereken bölümlerle sarılır:
+`<ClientMessages sections={['contact.form']}>`. Üst bar, dil ve çerez kartı
+bölümleri her sayfada hazırdır (`RootDocument`). Çeviri dosyaları yalnızca
+`src/i18n/messages.ts` içinde içe aktarılır; o dosya istemci bileşeninden
+çağrılmaz, yoksa iki dil dosyası tarayıcı paketine girer.
 
 Yeni metin eklerken **her iki dosyaya da** aynı anahtar eklenir. Anahtarlar
 bölüm bazlı gruplanır (`hero.*`, `services.*`, `products.*`, `footer.*`).
@@ -93,24 +111,32 @@ curl -s "https://itunes.apple.com/lookup?id=<APP_ID>&country=tr" | python3 -m js
 `artworkUrl512` alanı ikon URL'si olarak kullanılır.
 
 ### 5. Sayfalar, rotalar ve navigasyon
-Site `react-router-dom` ile çalışır ve **rotaların tek kaynağı
-`src/lib/routes.ts`** dosyasıdır. Menü, alt bilgi ve kırıntı navigasyonu bu
-tanımdan beslenir; bağlantı yazarken yol elle yazılmaz, `routePath('products')`
-veya `productPath(id)` kullanılır.
+Site Next.js App Router ile çalışır ve **rotaların tek kaynağı
+`src/lib/routes.ts`** dosyasıdır. Menü, alt bilgi, kırıntı navigasyonu ve
+sitemap bu tanımdan beslenir; bağlantı yazarken yol elle yazılmaz,
+`<Link to={routePath('products')}>` veya `productPath(id)` kullanılır
+(`src/components/Link.tsx`). `Link` İngilizce sayfalarda `/en` önekini ve
+sondaki `/` işaretini kendisi ekler.
+
+Sayfa gövdeleri `src/views/` altındadır; `src/app/` yalnızca iki dilin ince
+sayfa dosyalarını tutar: `src/app/(tr)/(site)/...` Türkçe, `src/app/(en)/en/(site)/...`
+İngilizce. Her dilin kendi kök yerleşimi vardır (`<html lang>`), ortak kısım
+`RootDocument` ve `SiteShell` bileşenlerindedir. Panel (`/panel`) üst bar ve
+alt bilgi olmadan `src/app/(tr)/panel` altındadır.
 
 | Rota | Sayfa |
 | --- | --- |
-| `/` | Ana sayfa (`src/pages/Home.tsx`) |
-| `/products` | Tüm ürünler (`src/pages/ProductsPage.tsx`) |
-| `/products/:productId` | Ürün sayfası (`src/pages/ProductPage.tsx`) |
-| `/services` | Hizmetler (`src/pages/ServicesPage.tsx`) |
-| `/services/:slug` | Hizmet sayfası (`src/pages/ServiceTopicPage.tsx`) |
-| `/about` | Hakkımızda (`src/pages/AboutPage.tsx`) |
-| `/insights` | Çalışma notları (`src/pages/InsightsPage.tsx`) |
-| `/contact` | İletişim ve form (`src/pages/ContactPage.tsx`) |
-| `/quote` | Üç adımlı teklif formu (`src/pages/QuotePage.tsx`) |
-| `/card/:personId` | Dijital kartvizit (`src/pages/CardPage.tsx`) |
-| diğer | 404 sayfası (`src/pages/NotFoundPage.tsx`) |
+| `/` | Ana sayfa (`src/views/Home.tsx`) |
+| `/products` | Tüm ürünler (`src/views/ProductsPage.tsx`) |
+| `/products/:productId` | Ürün sayfası (`src/views/ProductPage.tsx`) |
+| `/services` | Hizmetler (`src/views/ServicesPage.tsx`) |
+| `/services/:slug` | Hizmet sayfası (`src/views/ServiceTopicPage.tsx`) |
+| `/about` | Hakkımızda (`src/views/AboutPage.tsx`) |
+| `/insights` | Çalışma notları (`src/views/InsightsPage.tsx`) |
+| `/contact` | İletişim ve form (`src/views/ContactPage.tsx`) |
+| `/quote` | Üç adımlı teklif formu (`src/views/QuotePage.tsx`) |
+| `/card/:personId` | Dijital kartvizit (`src/views/CardPage.tsx`) |
+| diğer | 404 sayfası (`src/views/NotFoundPage.tsx`) |
 
 **Yeni sayfa eklerken sırayla:**
 
@@ -118,17 +144,26 @@ veya `productPath(id)` kullanılır.
    görünürlüğü belirler).
 2. `src/locales/*.json` içindeki `nav` altına etiketi ekle; anahtar adı rota
    anahtarıyla aynı olmalıdır.
-3. Sayfayı `src/pages/` altında oluştur ve `main.tsx` içinde **`lazy` ile**
-   bağla. Ana sayfa dışındaki her sayfa ayrı pakete bölünür; yüzlerce sayfaya
-   çıkıldığında ilk yükleme boyutu sabit kalır.
-4. Sayfanın en üstünde `useDocumentMeta(başlık, açıklama)` çağır. Sekme
-   başlığı ve açıklama etiketi burada yönetilir, sayfa içinde `document.title`
-   yazılmaz.
-5. Alt seviye bir sayfaysa `Breadcrumbs` ekle.
+3. Sayfayı `src/views/` altında oluştur: sayfa bileşeni (`lang` alır, ilk
+   satırda `setRequestLang(lang)` çağırır) ve `xxxMetadata(lang)` fonksiyonu.
+   `pageMetadata({ lang, path, title, description })` (`src/lib/seo.tsx`)
+   başlığı, açıklamayı, paylaşım etiketlerini, canonical ve hreflang
+   adreslerini kurar; sayfa içinde `document.title` yazılmaz.
+4. `src/app/(tr)/(site)/<yol>/page.tsx` ve `src/app/(en)/en/(site)/<yol>/page.tsx`
+   dosyalarını mevcut örneklerin aynısı olarak ekle. Parametreli sayfada
+   `generateStaticParams` ve `dynamicParams = false` olur; listede olmayan
+   adres 404 verir. Next.js her sayfayı zaten ayrı pakete böler.
+5. Alt seviye bir sayfaysa `Breadcrumbs` ekle (`path` ile; BreadcrumbList
+   yapısal verisi buradan yayınlanır). Sitemap'e girmesi gerekiyorsa
+   `src/lib/sitemap.ts` içine ekle.
 
 Bölüme kaydıran `#hash` bağlantıları **kullanılmaz**: ana sayfadayken bütün
 hash sekmeleri aynı anda seçili görünüyordu ve gereksiz bir ara adımdı. Menüde
-`NavLink` aktif sayfayı vurgular, `ScrollManager` her geçişte sayfayı başa alır.
+`NavLink` aktif sayfayı vurgular, Next.js her geçişte sayfayı başa alır.
+
+Adres satırındaki seçimler (`?filter=`, `?service=`) ön renderda okunmaz:
+sayfa varsayılan haliyle basılır, seçim tarayıcıda `useEffect` içinde
+uygulanır ve `history.replaceState` ile yazılır.
 
 ### 6. Sayfa kalıbı ve ana sayfa ilişkisi
 Ana sayfa bir **vitrindir**, alt sayfalar **derinliktir**. Ana sayfadaki bölüm
@@ -263,7 +298,7 @@ tipine ve `insightPosts.ts` içindeki `PROJECTS` listesine kayıt girilir.
 
 Aşağıdaki adımlar eski (JSON tabanlı) notlar içindir:
 
-1. `src/data/site.ts` içindeki `insights` dizisine kayıt ekle: `id` (adreste
+1. `src/data/insights.ts` içindeki `legacyInsights` dizisine kayıt ekle: `id` (adreste
    görünen kısa ad), `key` (çeviri anahtarı), `project`, `platform` ve ISO
    `date`. `platform` tür rozetidir (`web`, `mobile`, `panel`, `backend`,
    `game`, `studio`); ikonu `insightPlatformIcons`, etiketi
@@ -284,21 +319,29 @@ yeniden eskiye bir zaman çizelgesinde akar (`insightsByDate`). İlk açılışt
 5 not görünür, "Daha fazla göster" her tıklamada 5 not daha ekler
 (`PAGE_SIZE`, `InsightsPage.tsx`).
 
-**SEO:** `useDocumentMeta(başlık, açıklama, görsel?)` her sayfada başlık,
-açıklama, `og:` etiketleri, paylaşım görseli ve canonical adresi kurar; not
-sayfaları ayrıca `useArticleSchema` ile Article yapısal verisi yayınlar.
-Derlemede her sayfa `scripts/prerender.mjs` ile HTML olarak basılır, aynı
-etiketler bu HTML'e de yazılır. Başlık vermeyen tek sayfa ana sayfadır ve
-sekmede `meta.homeTitle` görünür. Varsayılan paylaşım görseli
+**SEO ve GEO:** `pageMetadata` (`src/lib/seo.tsx`) her sayfada başlık,
+açıklama, `og:`/twitter etiketleri, paylaşım görseli, canonical ve
+tr/en/x-default hreflang adreslerini kurar. Canonical adresler `/` ile biter
+(sayfalar `<yol>/index.html` olarak basılır). Başlık vermeyen tek sayfa ana
+sayfadır ve sekmede `meta.homeTitle` görünür. Varsayılan paylaşım görseli
 `public/og-cover.png` (1200x630, `logo.png` ile üretildi).
 
-Netlify'da genel `/* -> /index.html` yönlendirmesi **yoktur**: bütün sayfalar
-basılı olduğu için olmayan adresler `dist/404.html` ile gerçek 404 döner. Yeni
-bir rota eklenirse `getPrerenderRoutes` (`entry-server.tsx`) içine girmelidir,
-yoksa canlıda 404 verir.
+Yapısal veri (JSON-LD) `<JsonLd data={...} />` ile sayfanın içine yazılır:
+- Her sayfada sayfanın dilinde kuruluş + kurucu + web sitesi (`siteSchema`,
+  `src/lib/schema.ts`; hizmet kataloğu `services` dizisinden gelir)
+- Kırıntı navigasyonu olan her sayfada `BreadcrumbList`
+- Hizmet sayfasında `Service` + `FAQPage`, ürün sayfasında `CreativeWork`
+  (sorun/çözüm/sonuç özeti), not sayfasında `BlogPosting`
 
-`/llms.txt` elle yazılmaz; derlemede veriden ve Türkçe çeviriden üretilir
-(`getLlmsText`, `entry-server.tsx`).
+Netlify'da genel `/* -> /index.html` yönlendirmesi **yoktur**: olmayan
+adresler `404.html` (İngilizce adreslerde `en/404.html`) ile gerçek 404 döner.
+Bu iki dosya `not-found-page` sayfasından `scripts/postbuild.mjs` ile üretilir.
+
+`/sitemap.xml` (`src/app/sitemap.ts`), `/llms.txt` ve `/llms-full.txt`
+(`src/lib/llms.ts`) elle yazılmaz; derlemede veriden ve Türkçe çeviriden
+üretilir. `llms-full.txt` yapay zekâ aramalarının alıntı yapabilmesi için
+hizmetlerin (SSS dahil), projelerin ve notların tam metnini içerir.
+`public/robots.txt` elle yazılır.
 
 **Sayılar uydurulmaz.** Ana sayfadaki şerit `src/data/site.ts` içindeki
 `siteStats` alanından beslenir (sayılar yalnızca ana sayfada görünür); bu alan
@@ -378,7 +421,7 @@ performans. Metinler `serviceTopicsPage.items.<id>` altındadır: `title`,
 `description`, `lead`, `parts.problem/approach/delivery`, `questions.q1–q4`.
 Sayfa; bu hizmette yapılan işleri (`services` alanı o hizmeti içeren ürünler),
 SSS'yi ve diğer hizmetleri gösterir; `Service` ve `FAQPage` yapısal verisi
-yayınlar (`useStructuredData`). Ana sayfadaki hizmet kartları doğrudan bu
+yayınlar (`JsonLd`). Ana sayfadaki hizmet kartları doğrudan bu
 sayfalara gider. Yeni hizmet için diziye kayıt ve dört çeviri grubu
 (`services.items`, `servicesPage.details`, `serviceTopicsPage.items`) yeterlidir;
 rota ön render listesine kendiliğinden girer.
@@ -444,7 +487,8 @@ yüklenmemiş bir görselin yolu veriye yazılabilir.
 
 Proje görselleri `src/assets/` altında durur ve veri dosyasına `import`
 edilir (örnek: `src/assets/references/kurufasulyem.webp`). Böylece
-Vite dosyayı işler ve eksik dosya derlemede hata verir. Görseller eklenmeden
+Next.js dosyayı işler ve eksik dosya derlemede hata verir. İçe aktarılan
+görsel bir nesnedir; adres için `.src` kullanılır (`logo: kurufasulyemLogo.src`). Görseller eklenmeden
 önce küçültülür (en fazla ~480px, webp); yüzlerce KB'lık PNG eklenmez.
 
 ### 11. Görsel yer tutucuları
@@ -462,34 +506,40 @@ biner; küçük ekranda `transform: scale` ile küçülür, alta inmez.
 ## Dizin düzeni
 
 ```
-index.html            <html lang="tr">, meta etiketleri (varsayılan Türkçe)
+next.config.ts        statik çıktı (output: 'export'), trailingSlash
 logo.png              tek marka varlığı
+scripts/postbuild.mjs 404.html ve en/404.html
 src/
-  main.tsx            Router, App, <html lang> / başlık senkronu, ScrollManager
-  pages/              Home, ProductsPage, ProductPage, ServicesPage,
-                      AboutPage, InsightsPage, ContactPage, NotFoundPage
+  app/(tr)/...        Türkçe sayfa dosyaları ve kök yerleşim
+  app/(en)/en/...     İngilizce sayfa dosyaları ve kök yerleşim
+  app/sitemap.ts      sitemap.xml
+  app/llms*.txt/      llms.txt ve llms-full.txt
+  views/              sayfa gövdeleri ve metadata fonksiyonları
   lib/routes.ts       rotaların tek kaynağı
-  hooks/              useDocumentMeta (sekme başlığı ve açıklama)
-  i18n.ts             i18next kurulumu, dil algılama, localStorage
+  lib/seo.tsx         pageMetadata, JsonLd
+  lib/schema.ts       kuruluş ve kırıntı yapısal verisi
+  i18n/               core (t fonksiyonu), server, client, messages
   locales/tr.json     çeviriler (varsayılan)
   locales/en.json     çeviriler
   data/site.ts        yapısal içerik, metin içermez
+  data/insights.ts    notların tam listesi (yalnızca sunucuda)
   components/         Header, Hero, Services, Products, Approach, Insights,
-                      Footer, Logo, Icons, ProductIcon, Breadcrumbs,
-                      LanguageSwitcher
+                      Footer, Logo, Icons, ProductIcon, Breadcrumbs, Link,
+                      LanguageSwitcher, RootDocument, SiteShell
   assets/             logo-512.webp (logo.png'nin küçük kopyası), proje logoları
   styles.css          tasarım token'ları ve tüm stiller
 ```
 
 ## Hız
 
-- Sayfalar derlemede HTML olarak basılır ve tarayıcıda **hydrateRoot** ile
-  devralınır (baştan çizilmez). Bu yüzden ön render ile istemcinin ilk çizimi
-  aynı olmalıdır: `localStorage`, `window` gibi yalnızca tarayıcıda olan
-  değerler `useEffect` içinde okunur (örnek: `CookieConsent`). Sunucu
-  `MemoryRouter`'ı İngilizce sayfalarda `basename="/en"` ile çalışır.
-- Açılan sayfanın paketi ve dil dosyası `modulepreload` ile HTML'e yazılır
-  (`scripts/prerender.mjs`, Vite manifest'i).
+- Sayfalar derlemede HTML olarak basılır ve tarayıcıda devralınır (baştan
+  çizilmez). Bu yüzden ön render ile istemcinin ilk çizimi aynı olmalıdır:
+  `localStorage`, `window` gibi yalnızca tarayıcıda olan değerler `useEffect`
+  içinde okunur (örnek: `CookieConsent`, `ProductsBrowser`).
+- İstemci bileşenine ürün kaydının tamamı gibi büyük nesneler verilmez;
+  gereken alanlar seçilir (örnek: `ProductIcon` → `FallbackImage` yalnızca
+  adres alır). Her prop HTML'e gömülü sayfa verisine yazılır.
+- Analitik `ClientBoot` içinde, sayfa açıldıktan sonra ayrı pakette yüklenir.
 - Inter yazı tipi `public/fonts/` altından gelir (değişken, latin +
   latin-ext); Google Fonts'a bağlantı yoktur.
 - Logo bileşeni `src/assets/logo-512.webp` kullanır; kaynak yine `logo.png`.
@@ -508,7 +558,7 @@ genişlikte yatay taşma olmadığı kontrol edilir.
 
 Varsayılan dil **Türkçe**; İngilizce sayfalar `/en/...` altındadır. İlk
 açılışta sıra: `?lng=en` sorgu parametresi → `localStorage` (`tecktick.lang`)
-→ adresin dili. Tarayıcıya yalnızca o dilin çeviri dosyası ayrı paket olarak
-indirilir (`loadMessages`, `src/i18n.ts`); ön render iki dili birden kullanır. Tarayıcı dili bilerek kullanılmaz, çünkü ziyaretçinin
+→ adresin dili. Bu seçim sayfa çizilmeden önce `RootDocument` içindeki küçük
+betikle yapılır. Tarayıcı dili bilerek kullanılmaz, çünkü ziyaretçinin
 dili ne olursa olsun site Türkçe açılır. Üst bardaki TR/EN değiştirici seçimi
 `localStorage` içinde saklar.

@@ -1,10 +1,10 @@
-import { useTranslation } from 'react-i18next'
+import { getTranslation } from '../i18n/server'
 import { Icon } from './Icons'
 import { whatsAppUrl } from '../data/site'
 
 /** Sağ alt köşede duran WhatsApp butonu; hazır bir mesajla sohbeti açar. */
 export function WhatsAppButton() {
-  const { t } = useTranslation()
+  const { t } = getTranslation()
 
   return (
     <a

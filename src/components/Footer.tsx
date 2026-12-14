@@ -1,33 +1,32 @@
-import { useTranslation } from 'react-i18next'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from './Link'
 import { Icon } from './Icons'
 import { Wordmark } from './Logo'
+import { HideOnPath } from './HideOnPath'
+import { ConsentManageButton } from './CookieConsent'
 import { legalPages } from '../data/site'
-import { openConsent } from '../lib/consent'
+import { getTranslation } from '../i18n/server'
 import { footerRoutes, legalPath, routePath } from '../lib/routes'
 
 export function Footer() {
-  const { t } = useTranslation()
-  const { pathname } = useLocation()
-  // İletişim sayfasında aynı çağrı iki kez görünmesin
-  const showCta = pathname.replace(/\/$/, '') !== routePath('contact')
+  const { t } = getTranslation()
 
   return (
     <footer className="footer" id="contact">
-      {showCta && (
-      <div className="cta">
-        <div>
-          <p className="kicker kicker-light">{t('footer.kicker')}</p>
-          <h2 className="multiline">{t('footer.title')}</h2>
+      {/* İletişim sayfasında aynı çağrı iki kez görünmesin */}
+      <HideOnPath path={routePath('contact')}>
+        <div className="cta">
+          <div>
+            <p className="kicker kicker-light">{t('footer.kicker')}</p>
+            <h2 className="multiline">{t('footer.title')}</h2>
+          </div>
+          <div className="cta-side">
+            <Link className="btn btn-mint" to={routePath('contact')}>
+              {t('productPages.ctaButton')}
+              <Icon name="arrow" className="btn-icon" />
+            </Link>
+          </div>
         </div>
-        <div className="cta-side">
-          <Link className="btn btn-mint" to={routePath('contact')}>
-            {t('productPages.ctaButton')}
-            <Icon name="arrow" className="btn-icon" />
-          </Link>
-        </div>
-      </div>
-      )}
+      </HideOnPath>
 
       <div className="footer-bottom">
         <Link className="brand" to={routePath('home')}>
@@ -52,9 +51,7 @@ export function Footer() {
               {t(`legal.pages.${page.key}.title`)}
             </Link>
           ))}
-          <button type="button" className="footer-legal-btn" onClick={openConsent}>
-            {t('consent.manage')}
-          </button>
+          <ConsentManageButton label={t('consent.manage')} />
         </nav>
       </div>
     </footer>

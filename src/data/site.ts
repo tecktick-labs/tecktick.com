@@ -5,7 +5,7 @@ import elysPrimeLogo from '../assets/references/elys-prime.webp'
 import inceptionRentLogo from '../assets/references/inception-rent.webp'
 import kurufasulyemLogo from '../assets/references/kurufasulyem.webp'
 import veraxisHrLogo from '../assets/references/veraxis-hr.webp'
-import { markdownInsights, type InsightLanguage, type InsightText } from './insightPosts'
+import type { InsightLanguage, InsightText } from './insightPosts'
 
 /**
  * Yapısal içerik. Burada METİN YOKTUR; sadece i18n anahtarları ve
@@ -162,7 +162,7 @@ export const products: Product[] = [
     kind: 'platform',
     services: ['webPanels', 'automation', 'seo'],
     featured: true,
-    icon: askadroVipLogo,
+    icon: askadroVipLogo.src,
     tone: 'ink',
     links: [{ kind: 'web', url: 'https://askadrovip.com/' }],
     metaKeys: ['web', 'panel', 'server'],
@@ -182,7 +182,7 @@ export const products: Product[] = [
     status: 'live',
     kind: 'automation',
     services: ['automation'],
-    icon: askadroVipLogo,
+    icon: askadroVipLogo.src,
     tone: 'ink',
     links: [],
     metaKeys: ['qr', 'notifications', 'server'],
@@ -218,7 +218,7 @@ export const products: Product[] = [
     status: 'live',
     kind: 'web',
     services: ['webPanels'],
-    icon: veraxisHrLogo,
+    icon: veraxisHrLogo.src,
     tone: 'mint',
     links: [{ kind: 'web', url: 'https://veraxishr.com/' }],
     metaKeys: ['web', 'multilingual'],
@@ -230,7 +230,7 @@ export const products: Product[] = [
     status: 'live',
     kind: 'web',
     services: ['webPanels', 'seo'],
-    icon: kurufasulyemLogo,
+    icon: kurufasulyemLogo.src,
     tone: 'mint',
     links: [{ kind: 'web', url: 'https://kurufasulyem.com/' }],
     metaKeys: ['web', 'seo'],
@@ -242,7 +242,7 @@ export const products: Product[] = [
     status: 'live',
     kind: 'web',
     services: ['webPanels'],
-    icon: ekareSanatLogo,
+    icon: ekareSanatLogo.src,
     tone: 'violet',
     links: [{ kind: 'web', url: 'https://ekare-sanat.web.app/' }],
     metaKeys: ['web', 'threeD'],
@@ -254,7 +254,7 @@ export const products: Product[] = [
     status: 'live',
     kind: 'web',
     services: ['webPanels'],
-    icon: inceptionRentLogo,
+    icon: inceptionRentLogo.src,
     tone: 'ink',
     links: [{ kind: 'web', url: 'https://belekcarrent.com/' }],
     metaKeys: ['web', 'booking'],
@@ -278,7 +278,7 @@ export const products: Product[] = [
     status: 'live',
     kind: 'web',
     services: ['webPanels'],
-    icon: elysPrimeLogo,
+    icon: elysPrimeLogo.src,
     tone: 'ink',
     links: [{ kind: 'web', url: 'https://elysprime.com/' }],
     metaKeys: ['web'],
@@ -448,22 +448,22 @@ export const references: Reference[] = [
   {
     id: 'askadro-vip',
     name: 'AS Kadro VIP',
-    logo: askadroVipLogo,
+    logo: askadroVipLogo.src,
     url: 'https://askadrovip.com/',
   },
   {
     id: 'veraxis-hr',
     name: 'Veraxis HR',
-    logo: veraxisHrLogo,
+    logo: veraxisHrLogo.src,
     url: 'https://veraxishr.com/',
   },
   {
     id: 'inception-rent',
     name: 'Inception Rent a Car',
-    logo: inceptionRentLogo,
+    logo: inceptionRentLogo.src,
     url: 'https://belekcarrent.com/',
   },
-  { id: 'elys-prime', name: 'Elys Prime', logo: elysPrimeLogo, url: 'https://elysprime.com/' },
+  { id: 'elys-prime', name: 'Elys Prime', logo: elysPrimeLogo.src, url: 'https://elysprime.com/' },
   { id: 'girisim-akademi', name: 'Girişim Akademi', logo: null },
 ]
 
@@ -609,59 +609,6 @@ export type Insight = {
   text?: Record<InsightLanguage, InsightText>
 }
 
-const legacyInsights: Insight[] = [
-  {
-    id: 'kurumsal-ai-asistan-platformu',
-    key: 'aiAgentPlatform',
-    project: 'aiPlatform',
-    platform: 'ai',
-    date: '2026-10-24',
-  },
-  {
-    id: 'anlik-eleman-isveren-paneli',
-    key: 'aePanel',
-    project: 'anlikEleman',
-    platform: 'panel',
-    date: '2026-09-12',
-    featured: true,
-  },
-  {
-    id: 'anlik-eleman-mobil',
-    key: 'aeMobile',
-    project: 'anlikEleman',
-    platform: 'mobile',
-    date: '2026-09-08',
-  },
-  {
-    id: 'anlik-eleman-web',
-    key: 'aeWeb',
-    project: 'anlikEleman',
-    platform: 'web',
-    date: '2026-09-02',
-  },
-  {
-    id: 'calisma-ritmimiz',
-    key: 'process',
-    project: 'studio',
-    platform: 'studio',
-    date: '2026-08-14',
-  },
-]
-
-export const insights: Insight[] = [...legacyInsights, ...markdownInsights]
-
-export function findInsight(id: string | undefined): Insight | undefined {
-  return insights.find((item) => item.id === id)
-}
-
-/** Ana sayfadaki güncelleme satırı sayısı */
-const HOME_INSIGHT_LIMIT = 3
-
-/** Tüm notlar tarihe göre, en yeni üstte */
-export const insightsByDate = [...insights].sort((a, b) => b.date.localeCompare(a.date))
-
-/** Ana sayfada son üç güncelleme; seçim yalnızca tarihe göredir */
-export const homeInsights = insightsByDate.slice(0, HOME_INSIGHT_LIMIT)
 
 /**
  * Yasal sayfalar. Metinler locales/legal.pages.<key> altındadır;

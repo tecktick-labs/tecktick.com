@@ -1,5 +1,5 @@
-import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
+import { getTranslation } from '../i18n/server'
+import { Link } from './Link'
 import { Icon } from './Icons'
 import { LogoMark } from './Logo'
 import { motto, siteStats, statKeys } from '../data/site'
@@ -67,7 +67,7 @@ function FlowMark() {
 }
 
 export function Hero() {
-  const { t } = useTranslation()
+  const { t } = getTranslation()
 
   return (
     <section className="hero" id="top">

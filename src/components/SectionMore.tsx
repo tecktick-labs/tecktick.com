@@ -1,10 +1,10 @@
-import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
+import { getTranslation } from '../i18n/server'
+import { Link } from './Link'
 import { Icon } from './Icons'
 
 /** Ana sayfa bölümlerinin altındaki ortalanmış "Tümünü gör" butonu. */
 export function SectionMore({ to }: { to: string }) {
-  const { t } = useTranslation()
+  const { t } = getTranslation()
 
   return (
     <div className="section-more">
