@@ -1,14 +1,23 @@
-# Next.js statik çıktı (output: 'export'). Netlify'ın Next.js eklentisi derleme
-# sonrası out/ klasörünü CDN'e yükler; yayın klasörü Next'in derleme klasörüdür.
+# Next.js statik çıktı (output: 'export'): bütün site out/ klasöründe düz HTML
+# olarak durur ve doğrudan yayınlanır. Netlify'ın Next.js eklentisi kapalıdır
+# (NETLIFY_NEXT_PLUGIN_SKIP); sunucu tarafı yoktur, eklentiye gerek yoktur.
+# Eklentiyle "publish = .next" denendi, canlıda Netlify 404 verdi (14 Ara 2026).
 [build]
   command = "corepack yarn build"
-  publish = ".next"
+  publish = "out"
 
 [build.environment]
   NODE_VERSION = "22"
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
 
 [functions]
   directory = "netlify/functions"
+
+# Next.js paketlerinin adı içeriğe göre değişir; tarayıcı bir yıl saklayabilir
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
   for = "/panel"
