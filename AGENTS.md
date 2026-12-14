@@ -3,7 +3,8 @@
 Next.js 16 (App Router) + React 19 + TypeScript ile yazılmış kurumsal site.
 Bütün sayfalar derlemede statik HTML olarak basılır (`output: 'export'`,
 `next.config.ts`). Paket yöneticisi **yarn 4** (corepack). Netlify üzerinde
-yayınlanır; Netlify'ın Next.js eklentisi `out/` klasörünü CDN'e yükler.
+yayınlanır: `out/` klasörü doğrudan yayın klasörüdür, Netlify'ın Next.js
+eklentisi kapalıdır (`NETLIFY_NEXT_PLUGIN_SKIP`, `netlify.toml`).
 
 ```bash
 corepack yarn dev        # geliştirme sunucusu (http://localhost:3000)
