@@ -1,28 +1,25 @@
+'use client'
+
 import { useEffect, useRef, useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { usePathname } from 'next/navigation'
+import { useTranslation } from '../i18n/client'
+import { Link, NavLink } from './Link'
 import { Icon } from './Icons'
 import { Wordmark } from './Logo'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { ProductIcon } from './ProductIcon'
-import {
-  navRoutes,
-  productPath,
-  routePath,
-  serviceTopicPath,
-  type RouteKey,
-} from '../lib/routes'
-import { navProducts, services, type Product } from '../data/site'
+import { navRoutes, routePath, type RouteKey } from '../lib/routes'
+import type { Product } from '../data/site'
 
-type MenuKey = 'services' | 'products'
+export type MenuKey = 'services' | 'products'
 
-type SubItem = {
+export type SubItem = {
   key: string
   to: string
   label: string
   text: string
   icon?: string
-  product?: Product
+  product?: Pick<Product, 'icon' | 'iconTheme'>
 }
 
 const MENU_KEYS: RouteKey[] = ['services', 'products']
@@ -31,9 +28,13 @@ const isMenuKey = (key: RouteKey): key is MenuKey => MENU_KEYS.includes(key)
 /** Fare menüden çıkınca panelin hemen kapanmaması için kısa bekleme */
 const CLOSE_DELAY = 140
 
-export function Header() {
+/**
+ * Üst bar. Alt menü öğelerinin metinleri sunucuda hazırlanır (SiteHeader),
+ * böylece tarayıcıya bütün ürün ve hizmet metinleri gitmez.
+ */
+export function Header({ submenus }: { submenus: Record<MenuKey, SubItem[]> }) {
   const { t } = useTranslation()
-  const { pathname, search } = useLocation()
+  const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [menu, setMenu] = useState<MenuKey | null>(null)
   const [scrolled, setScrolled] = useState(false)
@@ -50,7 +51,7 @@ export function Header() {
   useEffect(() => {
     setMenu(null)
     setOpen(false)
-  }, [pathname, search])
+  }, [pathname])
 
   useEffect(() => {
     if (!menu) return
@@ -76,24 +77,6 @@ export function Header() {
     window.clearTimeout(closeTimer.current)
     setMenu(null)
     setOpen(false)
-  }
-
-  // Hizmetler beş hizmet sayfasını, Projeler seçili işlerin kendi sayfalarını açar
-  const submenus: Record<MenuKey, SubItem[]> = {
-    services: services.map((service) => ({
-      key: service.id,
-      to: serviceTopicPath(service.slug),
-      icon: service.icon,
-      label: t(`services.items.${service.id}.title`),
-      text: t(`services.items.${service.id}.description`),
-    })),
-    products: navProducts.map((product) => ({
-      key: product.id,
-      to: productPath(product.id),
-      product,
-      label: t(`products.items.${product.key}.name`),
-      text: t(`products.items.${product.key}.tagline`),
-    })),
   }
 
   const renderVisual = (sub: SubItem) =>

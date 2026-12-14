@@ -1,12 +1,12 @@
-import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
+import { getTranslation } from '../i18n/server'
+import { Link } from './Link'
 import { Icon } from './Icons'
 import { SectionMore } from './SectionMore'
 import { services } from '../data/site'
 import { routePath, serviceTopicPath } from '../lib/routes'
 
 export function Services() {
-  const { t } = useTranslation()
+  const { t } = getTranslation()
 
   return (
     <section className="section services" id="services">

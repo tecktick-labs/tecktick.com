@@ -1,7 +1,9 @@
+'use client'
+
 import { useEffect, useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
-import { onConsentOpen, readConsent, saveConsent, type ConsentChoice } from '../lib/consent'
+import { useTranslation } from '../i18n/client'
+import { Link } from './Link'
+import { onConsentOpen, openConsent, readConsent, saveConsent, type ConsentChoice } from '../lib/consent'
 import { legalPath } from '../lib/routes'
 
 /**
@@ -44,5 +46,14 @@ export function CookieConsent() {
         </button>
       </div>
     </section>
+  )
+}
+
+/** Alt bilgideki "Çerez tercihleri": kartı yeniden açar */
+export function ConsentManageButton({ label }: { label: string }) {
+  return (
+    <button type="button" className="footer-legal-btn" onClick={openConsent}>
+      {label}
+    </button>
   )
 }

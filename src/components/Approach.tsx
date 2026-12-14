@@ -1,11 +1,12 @@
-import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
+import { getTranslation } from '../i18n/server'
+import { Link } from './Link'
 import { Icon } from './Icons'
 import { Wordmark } from './Logo'
 import { approachSteps } from '../data/site'
+import { routePath } from '../lib/routes'
 
 export function Approach() {
-  const { t } = useTranslation()
+  const { t } = getTranslation()
 
   return (
     <section className="approach" id="about">
@@ -35,7 +36,7 @@ export function Approach() {
             ))}
           </ol>
         </div>
-        <Link className="text-link" to="/about">
+        <Link className="text-link" to={routePath('about')}>
           {t('aboutPage.kicker')}
           <Icon name="arrow" className="btn-icon" />
         </Link>

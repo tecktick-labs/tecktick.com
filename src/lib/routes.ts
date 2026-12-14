@@ -1,7 +1,7 @@
 /**
  * Tek rota kaynağı.
- * Yeni sayfa eklenirken yalnızca burası ve main.tsx'teki eşleme güncellenir;
- * menü, alt bilgi ve kırıntı navigasyonu bu tanımdan beslenir.
+ * Yeni sayfa eklenirken burası ve src/app altındaki iki dilin sayfa dosyası
+ * eklenir; menü, alt bilgi, kırıntı navigasyonu ve sitemap bu tanımdan beslenir.
  */
 export type RouteKey =
   | 'home'
@@ -57,10 +57,24 @@ export function stripLanguagePath(path: string): string {
   return path === '/en' || path === '/en/' ? '/' : path.startsWith('/en/') ? path.slice(3) : path
 }
 
+/** Yol sonuna "/" ekler (sayfalar <yol>/index.html olarak basılır); sorgu ve # korunur */
+export function withTrailingSlash(path: string): string {
+  const match = path.match(/^([^?#]*)(.*)$/)!
+  const [, pathname, rest] = match
+  return (pathname.endsWith('/') ? pathname : `${pathname}/`) + rest
+}
+
+/** Dile göre bağlantı: /products -> /products/ veya /en/products/ */
 export function localizedPath(path: string, language: string): string {
   const base = stripLanguagePath(path)
-  return language === 'en' ? `/en${base}` : base
+  return withTrailingSlash(language === 'en' ? `/en${base === '/' ? '' : base}` : base)
 }
+
+export const SITE_ORIGIN = 'https://tecktick.com'
+
+/** Mutlak adres: canonical, hreflang, sitemap ve yapısal veri için */
+export const absoluteUrl = (path: string, language: string) =>
+  SITE_ORIGIN + localizedPath(path, language)
 
 /** Hizmetler sayfasında açık gelecek satır: /services?service=<id> */
 export const SERVICE_PARAM = 'service'

@@ -1,19 +1,20 @@
-import { useTranslation } from 'react-i18next'
-import { SUPPORTED_LANGUAGES, type Language } from '../i18n'
-import { useLocation } from 'react-router-dom'
+'use client'
+
+import { usePathname } from 'next/navigation'
+import { useTranslation } from '../i18n/client'
+import { LANGUAGE_STORAGE_KEY, SUPPORTED_LANGUAGES, type Language } from '../i18n/core'
 import { localizedPath } from '../lib/routes'
 
 export function LanguageSwitcher() {
-  const { t, i18n } = useTranslation()
-  const active = (i18n.resolvedLanguage ?? i18n.language) as Language
-  const location = useLocation()
+  const { t, lang: active } = useTranslation()
+  const pathname = usePathname() ?? '/'
 
   const changeLanguage = (language: Language) => {
-    localStorage.setItem('tecktick.lang', language)
-    const query = new URLSearchParams(location.search)
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, language)
+    const query = new URLSearchParams(window.location.search)
     query.delete('lng')
     const search = query.size ? `?${query}` : ''
-    window.location.assign(`${localizedPath(location.pathname, language)}${search}`)
+    window.location.assign(`${localizedPath(pathname, language)}${search}`)
   }
 
   return (

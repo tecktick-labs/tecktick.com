@@ -1,6 +1,8 @@
+# Next.js statik çıktı (output: 'export'). Netlify'ın Next.js eklentisi derleme
+# sonrası out/ klasörünü CDN'e yükler; yayın klasörü Next'in derleme klasörüdür.
 [build]
   command = "corepack yarn build"
-  publish = "dist"
+  publish = ".next"
 
 [build.environment]
   NODE_VERSION = "22"
@@ -39,40 +41,47 @@
 # Bilişim çözümleri odağına geçişte (Aralık 2026) siteden çıkan oyun sayfaları
 [[redirects]]
   from = "/products/bks"
-  to = "/products"
+  to = "/products/"
   status = 301
 
 [[redirects]]
   from = "/en/products/bks"
-  to = "/en/products"
+  to = "/en/products/"
   status = 301
 
 [[redirects]]
   from = "/insights/bks-son-gelismeler"
-  to = "/insights"
+  to = "/insights/"
   status = 301
 
 [[redirects]]
   from = "/en/insights/bks-son-gelismeler"
-  to = "/en/insights"
+  to = "/en/insights/"
   status = 301
 
 [[redirects]]
   from = "/insights/barbaros-sunucu-unity"
-  to = "/insights"
+  to = "/insights/"
   status = 301
 
 [[redirects]]
   from = "/en/insights/barbaros-sunucu-unity"
-  to = "/en/insights"
+  to = "/en/insights/"
   status = 301
 
 [[redirects]]
   from = "/insights/barbaros-harita-uretimi"
-  to = "/insights"
+  to = "/insights/"
   status = 301
 
 [[redirects]]
   from = "/en/insights/barbaros-harita-uretimi"
-  to = "/en/insights"
+  to = "/en/insights/"
   status = 301
+
+# İngilizce adreslerde 404 sayfası da İngilizcedir (scripts/postbuild.mjs).
+# En sonda durur: yukarıdaki yönlendirmeler önce uygulanır.
+[[redirects]]
+  from = "/en/*"
+  to = "/en/404.html"
+  status = 404

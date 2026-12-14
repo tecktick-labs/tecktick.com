@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import type { Insight, InsightPlatform, InsightProject } from './site'
 
 /**
@@ -24,11 +26,21 @@ const PLATFORMS: InsightPlatform[] = ['web', 'mobile', 'panel', 'backend', 'game
 const PROJECTS: InsightProject[] = ['anlikEleman', 'studio', 'aiPlatform', 'askadro']
 const TEXT_FIELDS = ['tag', 'status', 'title', 'excerpt'] as const
 
-const files = import.meta.glob('../content/insights/*/*.md', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-}) as Record<string, string>
+/** src/content/insights/<id>/<dil>.md dosyaları; derlemede okunur */
+function readFiles(): Record<string, string> {
+  const root = path.join(process.cwd(), 'src', 'content', 'insights')
+  const files: Record<string, string> = {}
+  for (const id of fs.readdirSync(root)) {
+    const dir = path.join(root, id)
+    if (!fs.statSync(dir).isDirectory()) continue
+    for (const name of fs.readdirSync(dir)) {
+      if (name.endsWith('.md')) files[`insights/${id}/${name}`] = fs.readFileSync(path.join(dir, name), 'utf-8')
+    }
+  }
+  return files
+}
+
+const files = readFiles()
 
 function parse(file: string, raw: string) {
   const match = raw.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/)
