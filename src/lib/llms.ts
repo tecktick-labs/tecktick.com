@@ -13,6 +13,8 @@ const { t } = getTranslation('tr')
 const url = (path: string) => absoluteUrl(path, 'tr')
 const text = insightText(t, 'tr')
 const QUESTIONS = ['q1', 'q2', 'q3', 'q4'] as const
+const LISTS = ['scope', 'price'] as const
+const LIST_ITEMS = ['i1', 'i2', 'i3', 'i4'] as const
 const PARTS = ['problem', 'approach', 'delivery'] as const
 const CASE_PARTS = ['problem', 'solution', 'result'] as const
 
@@ -97,6 +99,12 @@ export function getLlmsFullText(): string {
         t(`${base}.lead`),
         '',
         ...PARTS.flatMap((part) => [`**${t(`${base}.parts.${part}.title`)}:** ${t(`${base}.parts.${part}.text`)}`, '']),
+        ...LISTS.flatMap((list) => [
+          `#### ${t(`serviceTopicsPage.${list}Title`)}`,
+          '',
+          ...LIST_ITEMS.map((item) => `- **${t(`${base}.${list}.${item}.title`)}:** ${t(`${base}.${list}.${item}.text`)}`),
+          '',
+        ]),
         '#### Sık sorulan sorular',
         '',
         ...QUESTIONS.flatMap((q) => [`**${t(`${base}.questions.${q}.title`)}**`, t(`${base}.questions.${q}.answer`), '']),

@@ -5081,6 +5081,11 @@ span.product-icon::after,
 .service-topic-section h2 { font-size: clamp(1.5rem, 3vw, 2.4rem); letter-spacing: -.03em; }
 .service-topic-section p { max-width: 760px; margin-top: 14px; color: var(--muted-strong); font-size: 1rem; line-height: 1.75; }
 .service-topic-index { color: var(--mint-deep); font-size: .85rem; font-weight: 700; }
+.service-topic-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+.service-topic-list > div { border-top: 1px solid var(--line); padding: 20px 0 26px; }
+.service-topic-list dt { font-weight: 600; font-size: 1.05rem; }
+.service-topic-list dd { margin: 8px 0 0; color: var(--muted-strong); line-height: 1.7; }
+@media (max-width: 720px) { .service-topic-list { grid-template-columns: 1fr; } }
 .service-topic-faq details { border-top: 1px solid var(--line); padding: 18px 0; }
 .service-topic-faq details:last-child { border-bottom: 1px solid var(--line); }
 .service-topic-faq summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; }

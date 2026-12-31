@@ -1153,6 +1153,42 @@
             "title": "Where can we use the assistant?",
             "answer": "As a chat on your website, a helper inside your team's dashboard, or a service connected to other software."
           }
+        },
+        "scope": {
+          "i1": {
+            "title": "Customer assistant",
+            "text": "Answers frequent questions in a chat on your site, using your own content."
+          },
+          "i2": {
+            "title": "Team assistant",
+            "text": "Helps staff find what they need in documents, procedures and records."
+          },
+          "i3": {
+            "title": "Visible sources",
+            "text": "You can see which document an answer is based on, so checking it is easy."
+          },
+          "i4": {
+            "title": "Hand-over to a person",
+            "text": "An uncertain question goes to your team instead of getting a made-up answer."
+          }
+        },
+        "price": {
+          "i1": {
+            "title": "State of your sources",
+            "text": "Starting from current, tidy documents takes less time than sorting out a scattered archive."
+          },
+          "i2": {
+            "title": "What it will do",
+            "text": "An assistant that only answers questions is simpler than one that opens or looks up records."
+          },
+          "i3": {
+            "title": "Access rules",
+            "text": "The more access differs from person to person, the more planning is needed."
+          },
+          "i4": {
+            "title": "Volume of use",
+            "text": "The AI model’s usage fee comes on top and depends on the number of questions."
+          }
         }
       },
       "automation": {
@@ -1189,6 +1225,42 @@
           "q4": {
             "title": "Which process should we start with?",
             "answer": "Start with one task that repeats often, has clearly describable steps and an easily checked result."
+          }
+        },
+        "scope": {
+          "i1": {
+            "title": "Bulk messages from a spreadsheet",
+            "text": "WhatsApp messages go out to the people in your Excel or Google Sheets list from inside the sheet."
+          },
+          "i2": {
+            "title": "QR check-in",
+            "text": "Entry, exit or signature records kept on paper move to the phone."
+          },
+          "i3": {
+            "title": "Request routing",
+            "text": "An incoming request reaches the right person by itself, with a notification."
+          },
+          "i4": {
+            "title": "Transfer between systems",
+            "text": "Records are linked, so nobody types the same information twice."
+          }
+        },
+        "price": {
+          "i1": {
+            "title": "Number of steps and exceptions",
+            "text": "A task with clear rules is quick to set up; one with many exceptions needs more discussion."
+          },
+          "i2": {
+            "title": "Tools to connect",
+            "text": "Whether your software allows outside connections changes the scope."
+          },
+          "i3": {
+            "title": "Volume of use",
+            "text": "For services such as messaging, the provider’s own fee is calculated separately."
+          },
+          "i4": {
+            "title": "Need for tracking",
+            "text": "Whether records stay in a sheet or are followed in a separate dashboard sets the size of the work."
           }
         }
       },
@@ -1227,6 +1299,42 @@
             "title": "Who looks after the site after launch?",
             "answer": "You can keep working with us for maintenance, updates and new needs; an editing screen can also be set up so your team can update texts themselves."
           }
+        },
+        "scope": {
+          "i1": {
+            "title": "Corporate site",
+            "text": "Pages that present your services, work and contact details, and read well on a phone too."
+          },
+          "i2": {
+            "title": "Bilingual structure",
+            "text": "Turkish and English pages get their own addresses, so search engines recognise both."
+          },
+          "i3": {
+            "title": "Request tracking",
+            "text": "Every form message lands in the dashboard, and you can see who has been answered."
+          },
+          "i4": {
+            "title": "Screens by permission",
+            "text": "Everyone on the team sees only the part that concerns their own work."
+          }
+        },
+        "price": {
+          "i1": {
+            "title": "Number of pages and languages",
+            "text": "A small single-language site and a large multilingual one are not the same job."
+          },
+          "i2": {
+            "title": "Scope of the dashboard",
+            "text": "Whether it only tracks messages or also covers staff, orders and reports sets the size of the work."
+          },
+          "i3": {
+            "title": "Ready content",
+            "text": "If texts, logo and photos are ready, the work gets shorter."
+          },
+          "i4": {
+            "title": "Systems to connect",
+            "text": "Each connection, such as accounting, payment or CRM, is planned separately."
+          }
         }
       },
       "mobile": {
@@ -1263,6 +1371,42 @@
           "q4": {
             "title": "Which apps have you built?",
             "answer": "You can see apps live on the App Store and Google Play, such as Anlık Eleman, SigortaMobil and Nappsa, in the list further down this page."
+          }
+        },
+        "scope": {
+          "i1": {
+            "title": "iPhone and Android app",
+            "text": "Both platforms are built together from a single codebase."
+          },
+          "i2": {
+            "title": "Accounts and notifications",
+            "text": "Sign-up, login and push notifications are built together with the system behind the app."
+          },
+          "i3": {
+            "title": "Management dashboard",
+            "text": "If needed, content, users or listings are managed from the web."
+          },
+          "i4": {
+            "title": "Store release",
+            "text": "App Store and Google Play preparation, review and updates are handled on our side."
+          }
+        },
+        "price": {
+          "i1": {
+            "title": "Number of screens and user types",
+            "text": "An app with one kind of user takes less time than one used by both employers and workers."
+          },
+          "i2": {
+            "title": "What runs behind it",
+            "text": "Features such as messaging, location or payment need a system of their own."
+          },
+          "i3": {
+            "title": "Whether a dashboard is needed",
+            "text": "If your team will manage the content, a web dashboard joins the scope."
+          },
+          "i4": {
+            "title": "Existing systems",
+            "text": "If the app connects to software you already use, what that software allows is decisive."
           }
         }
       },
@@ -1301,11 +1445,49 @@
             "title": "Why does site speed matter?",
             "answer": "Slow pages lose visitors and affect Google rankings; lightening images, fonts and code is often the quickest win."
           }
+        },
+        "scope": {
+          "i1": {
+            "title": "Technical check",
+            "text": "We review page speed, how the site looks on a phone, the sitemap and whether Google can see your pages."
+          },
+          "i2": {
+            "title": "Search queries",
+            "text": "We look in Search Console at the words people see you for."
+          },
+          "i3": {
+            "title": "Page content",
+            "text": "Each service gets a page that directly answers what customers ask."
+          },
+          "i4": {
+            "title": "AI search",
+            "text": "Information is made clear and consistent so tools such as ChatGPT can describe your company correctly."
+          }
+        },
+        "price": {
+          "i1": {
+            "title": "The site as it is today",
+            "text": "On a sound site we go straight to content; otherwise technical problems come first."
+          },
+          "i2": {
+            "title": "Number of services and pages",
+            "text": "Every service to be described needs its own preparation."
+          },
+          "i3": {
+            "title": "Number of languages",
+            "text": "A second language takes more than translation; what people search for in it is studied separately."
+          },
+          "i4": {
+            "title": "Length of the work",
+            "text": "A one-off fix and work that is measured and improved every month are planned differently."
+          }
         }
       }
     },
     "worksTitle": "Our work in this area",
-    "othersTitle": "Our other services"
+    "othersTitle": "Our other services",
+    "scopeTitle": "What can it include?",
+    "priceTitle": "What determines the price?"
   },
   "panel": {
     "brand": "Tecktick labs",

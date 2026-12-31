@@ -1153,6 +1153,42 @@
             "title": "Asistanı nerede kullanabiliriz?",
             "answer": "Web sitenizde bir sohbet alanı, ekibin kullandığı panelde bir yardımcı ya da başka bir yazılıma bağlanan bir servis olarak kullanılabilir."
           }
+        },
+        "scope": {
+          "i1": {
+            "title": "Müşteri asistanı",
+            "text": "Sitenizdeki sohbet alanında sık gelen soruları kendi içeriğinizle yanıtlar."
+          },
+          "i2": {
+            "title": "Ekip asistanı",
+            "text": "Çalışanların doküman, prosedür ve kayıtlarda aradığını bulmasını kolaylaştırır."
+          },
+          "i3": {
+            "title": "Kaynak gösterme",
+            "text": "Yanıtın hangi belgeye dayandığı görünür, kontrol etmek kolaylaşır."
+          },
+          "i4": {
+            "title": "İnsana devretme",
+            "text": "Emin olunmayan soru uydurma bir cevap yerine ekibe yönlendirilir."
+          }
+        },
+        "price": {
+          "i1": {
+            "title": "Kaynakların durumu",
+            "text": "Güncel ve düzenli belgelerle başlamak, dağınık arşivi toparlamaktan kısa sürer."
+          },
+          "i2": {
+            "title": "Yapacağı iş",
+            "text": "Yalnızca soru yanıtlayan bir asistan, kayıt açan veya sorgulayan bir asistandan daha sade kurulur."
+          },
+          "i3": {
+            "title": "Erişim kuralları",
+            "text": "Kimin hangi bilgiyi göreceği ayrıştıkça planlama artar."
+          },
+          "i4": {
+            "title": "Kullanım miktarı",
+            "text": "Yapay zekâ modelinin kullanım ücreti, soru sayısına göre ayrıca oluşur."
+          }
         }
       },
       "automation": {
@@ -1189,6 +1225,42 @@
           "q4": {
             "title": "İlk olarak hangi süreçle başlamalıyız?",
             "answer": "Sık tekrarlanan, adımları net tarif edilebilen ve sonucu kolayca kontrol edilebilen tek bir işle başlamak en doğrusudur."
+          }
+        },
+        "scope": {
+          "i1": {
+            "title": "Tablodan toplu mesaj",
+            "text": "Excel veya Google Sheets listesindeki kişilere WhatsApp mesajı tablonun içinden gönderilir."
+          },
+          "i2": {
+            "title": "QR ile kayıt",
+            "text": "Kâğıtla tutulan giriş, çıkış veya imza kaydı telefona taşınır."
+          },
+          "i3": {
+            "title": "Talep yönlendirme",
+            "text": "Gelen talep doğru kişiye kendiliğinden ulaşır ve bildirim gider."
+          },
+          "i4": {
+            "title": "Sistemler arası aktarım",
+            "text": "Aynı bilgiyi iki yere elle yazmak yerine kayıtlar birbirine bağlanır."
+          }
+        },
+        "price": {
+          "i1": {
+            "title": "Adım ve istisna sayısı",
+            "text": "Kuralı net bir iş çabuk kurulur, istisnası çok olan iş daha fazla konuşma ister."
+          },
+          "i2": {
+            "title": "Bağlanacak araçlar",
+            "text": "Kullandığınız yazılımın dışarıya bağlantı verip vermediği kapsamı değiştirir."
+          },
+          "i3": {
+            "title": "Kullanım miktarı",
+            "text": "Mesaj gönderimi gibi hizmetlerde sağlayıcının kendi ücreti ayrıca hesaplanır."
+          },
+          "i4": {
+            "title": "Takip ihtiyacı",
+            "text": "Kayıtların tabloda mı kalacağı, ayrı bir panelde mi izleneceği işin boyunu belirler."
           }
         }
       },
@@ -1227,6 +1299,42 @@
             "title": "Site yayına alındıktan sonra kim ilgileniyor?",
             "answer": "Bakım, güncelleme ve yeni ihtiyaçlar için bizimle çalışmaya devam edebilirsiniz; ekibiniz metinleri kendisi güncelleyebilsin diye düzenleme ekranı da kurulabilir."
           }
+        },
+        "scope": {
+          "i1": {
+            "title": "Kurumsal site",
+            "text": "Hizmetlerinizi, işlerinizi ve iletişim bilgilerinizi anlatan, telefonda da rahat okunan sayfalar."
+          },
+          "i2": {
+            "title": "İki dilli yapı",
+            "text": "Türkçe ve İngilizce sayfaların kendi adresleri olur, arama motorları ikisini de ayrı tanır."
+          },
+          "i3": {
+            "title": "Talep takibi",
+            "text": "Formdan gelen her mesaj panele düşer, kiminle ilgilenildiği görünür."
+          },
+          "i4": {
+            "title": "Yetkili ekranlar",
+            "text": "Ekipteki herkes yalnızca kendi işiyle ilgili bölümü görür."
+          }
+        },
+        "price": {
+          "i1": {
+            "title": "Sayfa ve dil sayısı",
+            "text": "Tek dilli küçük bir tanıtım sitesiyle çok dilli geniş bir site aynı iş değildir."
+          },
+          "i2": {
+            "title": "Panelin kapsamı",
+            "text": "Yalnızca mesaj takibi mi, yoksa personel, sipariş ve rapor da mı olacağı işin boyunu belirler."
+          },
+          "i3": {
+            "title": "Hazır içerik",
+            "text": "Metin, logo ve fotoğraflar hazırsa iş kısalır."
+          },
+          "i4": {
+            "title": "Bağlanacak sistemler",
+            "text": "Muhasebe, ödeme veya CRM gibi her bağlantı ayrıca planlanır."
+          }
         }
       },
       "mobile": {
@@ -1263,6 +1371,42 @@
           "q4": {
             "title": "Hangi uygulamaları yaptınız?",
             "answer": "Anlık Eleman, SigortaMobil ve Nappsa gibi App Store ve Google Play'de yayında olan uygulamaları bu sayfanın altındaki listede inceleyebilirsiniz."
+          }
+        },
+        "scope": {
+          "i1": {
+            "title": "iPhone ve Android uygulaması",
+            "text": "Tek kod tabanıyla iki platform birlikte geliştirilir."
+          },
+          "i2": {
+            "title": "Hesaplar ve bildirimler",
+            "text": "Üyelik, giriş ve anlık bildirimler uygulamanın arkasındaki sistemle birlikte kurulur."
+          },
+          "i3": {
+            "title": "Yönetim paneli",
+            "text": "Gerekiyorsa içerik, kullanıcı veya ilanlar web üzerinden yönetilir."
+          },
+          "i4": {
+            "title": "Mağaza yayını",
+            "text": "App Store ve Google Play hazırlığı, inceleme süreci ve güncellemeler bizden yürür."
+          }
+        },
+        "price": {
+          "i1": {
+            "title": "Ekran ve kullanıcı türü sayısı",
+            "text": "Tek tip kullanıcısı olan bir uygulama, hem işverenin hem çalışanın kullandığı bir uygulamadan daha kısa sürer."
+          },
+          "i2": {
+            "title": "Arka plan ihtiyacı",
+            "text": "Mesajlaşma, konum veya ödeme gibi özellikler ayrı bir sistem ister."
+          },
+          "i3": {
+            "title": "Panel gerekip gerekmediği",
+            "text": "İçeriği ekibiniz yönetecekse web paneli de kapsama girer."
+          },
+          "i4": {
+            "title": "Mevcut sistemler",
+            "text": "Var olan bir yazılıma bağlanılacaksa onun sunduğu imkânlar belirleyici olur."
           }
         }
       },
@@ -1301,11 +1445,49 @@
             "title": "Site hızı neden önemli?",
             "answer": "Yavaş açılan sayfa ziyaretçiyi kaybettirir ve Google sıralamasını etkiler; görsellerin, yazı tiplerinin ve kodun hafifletilmesi çoğu zaman en hızlı kazanımdır."
           }
+        },
+        "scope": {
+          "i1": {
+            "title": "Teknik kontrol",
+            "text": "Sayfa hızı, telefonda görünüm, site haritası ve Google’ın sayfaları görüp göremediği incelenir."
+          },
+          "i2": {
+            "title": "Arama sorguları",
+            "text": "Search Console’da insanların sizi hangi kelimelerle gördüğüne bakılır."
+          },
+          "i3": {
+            "title": "Sayfa içerikleri",
+            "text": "Her hizmete, müşterinin sorduğu soruyu doğrudan cevaplayan bir sayfa yazılır."
+          },
+          "i4": {
+            "title": "Yapay zekâ aramaları",
+            "text": "ChatGPT gibi araçların şirketinizi doğru anlatabilmesi için bilgiler açık ve tutarlı hale getirilir."
+          }
+        },
+        "price": {
+          "i1": {
+            "title": "Sitenin bugünkü hali",
+            "text": "Altyapısı sağlam bir sitede doğrudan içeriğe geçilir, değilse önce teknik sorunlar çözülür."
+          },
+          "i2": {
+            "title": "Hizmet ve sayfa sayısı",
+            "text": "Anlatılacak her hizmet için ayrı bir hazırlık gerekir."
+          },
+          "i3": {
+            "title": "Dil sayısı",
+            "text": "İkinci dil, çeviriden fazlasını ister; o dilde aranan ifadeler ayrıca incelenir."
+          },
+          "i4": {
+            "title": "Çalışmanın süresi",
+            "text": "Tek seferlik bir düzeltme ile her ay ölçülüp geliştirilen bir çalışma farklı planlanır."
+          }
         }
       }
     },
     "worksTitle": "Bu alanda yaptığımız işler",
-    "othersTitle": "Diğer hizmetlerimiz"
+    "othersTitle": "Diğer hizmetlerimiz",
+    "scopeTitle": "Neler dahil olabilir?",
+    "priceTitle": "Fiyatı ne belirler?"
   },
   "panel": {
     "brand": "Tecktick labs",

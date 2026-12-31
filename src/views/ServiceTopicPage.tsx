@@ -12,6 +12,9 @@ import { JsonLd, pageMetadata } from '../lib/seo'
 
 const PARTS = ['problem', 'approach', 'delivery'] as const
 const QUESTIONS = ['q1', 'q2', 'q3', 'q4'] as const
+/** Kapsam ve fiyat bölümlerinin maddeleri: serviceTopicsPage.items.<id>.{scope,price}.<madde> */
+const LISTS = ['scope', 'price'] as const
+const LIST_ITEMS = ['i1', 'i2', 'i3', 'i4'] as const
 
 export const serviceTopicParams = () => services.map((service) => ({ slug: service.slug }))
 
@@ -24,7 +27,7 @@ export const serviceTopicMetadata = (lang: Language, slug: string) => {
 }
 
 /**
- * Hizmet sayfası: /services/<slug>. Giriş, üç bölüm (sorun, yaklaşım, teslim),
+ * Hizmet sayfası: /services/<slug>. Giriş, üç bölüm (sorun, yaklaşım, teslim), kapsam, fiyatı belirleyenler,
  * bu alanda yapılan işler ve SSS. Arama motorları için Service ve FAQPage
  * yapısal verisi yayınlanır.
  */
@@ -95,6 +98,20 @@ export function ServiceTopicPage({ lang, slug }: { lang: Language; slug: string 
           </section>
         ))}
       </div>
+
+      {LISTS.map((list) => (
+        <section className="page-section" key={list}>
+          <h2 className="section-label">{t(`serviceTopicsPage.${list}Title`)}</h2>
+          <dl className="service-topic-list">
+            {LIST_ITEMS.map((item) => (
+              <div key={item}>
+                <dt>{t(`${base}.${list}.${item}.title`)}</dt>
+                <dd>{t(`${base}.${list}.${item}.text`)}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
 
       {works.length > 0 && (
         <section className="page-section">
