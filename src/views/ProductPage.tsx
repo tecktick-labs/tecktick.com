@@ -196,6 +196,17 @@ export function ProductPage({ lang, productId }: { lang: Language; productId: st
         </section>
       )}
 
+      {product.scenes && (
+        <section className="product-section">
+          <h2 className="section-label">{t('productPages.scenesTitle')}</h2>
+          <div className="scene-grid">
+            {product.scenes.map((scene, index) => (
+              <img key={scene} src={scene} width={596} height={446} alt={`${productName} ${index + 1}`} loading="lazy" />
+            ))}
+          </div>
+        </section>
+      )}
+
       {detail.platforms && (
         <section className="product-section">
           <h2 className="section-label">{t('productPages.platformsTitle')}</h2>

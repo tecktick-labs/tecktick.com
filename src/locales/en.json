@@ -204,6 +204,12 @@
         "category": "Residential project / Web",
         "tagline": "A one-page showcase for a residential project.",
         "description": "A one-page showcase gathering renders and floor plans for Bulki Yapı's Elys Prime residential project."
+      },
+      "bks": {
+        "name": "Barbaros: Kızıl Sakal",
+        "category": "MMO Game / In development",
+        "tagline": "A multiplayer pirate world set in the Mediterranean.",
+        "description": "An MMO we build in-house. The Unity client, game server, API and database move together while the world, combat and progression systems take shape."
       }
     },
     "meta": {
@@ -649,6 +655,77 @@
           "solution": "We built a fast one-page site gathering renders, floor plans and contact details.",
           "result": "The site is live; interested buyers can review the project and plans on a single page."
         }
+      },
+      "bks": {
+        "overview": {
+          "p1": "Barbaros: Kızıl Sakal is a top-down, real-time multiplayer sea world drawing on the seafaring era between 1300 and 1500. You start with a small boat and work your way to larger ships and deeper waters through quests, battles and trade.",
+          "p2": "It is not a single battle arena. Exploration, naval combat, equipment progression, trade and fleet politics all share one sea. It is designed as a long-running MMO: the point is not to win a match but to make a name for yourself out there."
+        },
+        "stats": {
+          "levels": {
+            "value": "128",
+            "label": "Character levels"
+          },
+          "ships": {
+            "value": "10",
+            "label": "Ship tiers"
+          },
+          "maps": {
+            "value": "14",
+            "label": "Maps"
+          },
+          "classes": {
+            "value": "4",
+            "label": "Play styles"
+          },
+          "party": {
+            "value": "6",
+            "label": "Ships per party"
+          }
+        },
+        "highlights": {
+          "factions": {
+            "title": "Two sides, two worlds",
+            "description": "Pirates and Cities stand against each other. Each has its own starting region, ships, architecture and characters. The side you pick decides how the sea greets you."
+          },
+          "classes": {
+            "title": "One ship, four captains",
+            "description": "Gonzales plays on speed and manoeuvring, Marta on healing and support, Zoro on raw damage, Bruno on holding the front line. Because the ship's look is independent of the class, the same vessel can produce two completely different play styles."
+          },
+          "combat": {
+            "title": "The right shot at the right moment",
+            "description": "Cannons and harpoons sit at the centre of combat, but ammunition makes the difference. Some rounds slow, some break armour, some leave fire or poison, some cut off the enemy's healing. The winner is not the biggest gun but the right choice in the moment."
+          },
+          "ships": {
+            "title": "From small boat to flagship",
+            "description": "Across ten ship tiers the hull grows, the cannon count rises and sails and ornaments change. Sails, rudder, hull, figurehead and crew all upgrade separately. Upgrading carries risk: the higher the level the lower the odds, which is what makes a good part genuinely valuable."
+          },
+          "world": {
+            "title": "The sea behind the fog",
+            "description": "The map is not open from the start. Everything outside your line of sight is covered by fog of war, so spotting a rival first is an advantage. The server opens up more dangerous, more rewarding regions from time to time. Chests, sea monsters, bosses and fishing are scattered across this world."
+          },
+          "social": {
+            "title": "From party to fleet",
+            "description": "Parties of up to six ships turn into lasting fleets over time. Fleets can hold islands, raise defence towers and fight for control of a region. A player-run market keeps that balance moving."
+          }
+        },
+        "journey": {
+          "smallBoat": "Small boat",
+          "firstQuests": "First quests",
+          "newShips": "New ships",
+          "build": "Skills and gear",
+          "combat": "Bosses and PvP",
+          "party": "Party",
+          "fleet": "Fleet",
+          "island": "Island control",
+          "endgame": "Great fleet battles"
+        },
+        "tech": {
+          "text": "The rules of the game run on the server, while Unity carries the visuals, the controls and the feel. Whether a shot lands is decided by the server, not the client, so everyone at sea sees the same truth. Lasting progress and live battle data sit in separate layers, so the system can grow as the world does."
+        },
+        "status": {
+          "text": "The project is past the concept stage. The backbone of movement, combat, skills, NPCs, loot, equipment, parties and fleets is in place. The weight now is on connecting those systems, measuring performance, producing content and raising visual and audio quality."
+        }
       }
     },
     "relatedTitle": "Other work",
@@ -662,7 +739,8 @@
       "problem": "Problem",
       "solution": "Solution",
       "result": "Result"
-    }
+    },
+    "scenesTitle": "Scenes from the game"
   },
   "productsPage": {
     "metaTitle": "Work: web, mobile app and automation projects",

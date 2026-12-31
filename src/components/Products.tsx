@@ -4,7 +4,7 @@ import { Icon } from './Icons'
 import { linkLabelKey } from '../lib/labels'
 import { ProductIcon } from './ProductIcon'
 import { SectionMore } from './SectionMore'
-import { homeProducts } from '../data/site'
+import { homeGame, homeProducts } from '../data/site'
 import { productPath, routePath } from '../lib/routes'
 
 export function Products() {
@@ -80,6 +80,25 @@ export function Products() {
           </article>
         ))}
       </div>
+
+      {homeGame && (
+        <article className="game-banner">
+          <div className="game-banner-body">
+            <span className={`badge badge-${homeGame.status}`}>{t('common.inDevelopment')}</span>
+            <h3>{t(`products.items.${homeGame.key}.name`)}</h3>
+            <p className="game-banner-tagline">{t(`products.items.${homeGame.key}.tagline`)}</p>
+            <p>{t(`products.items.${homeGame.key}.description`)}</p>
+            <Link className="btn btn-mint btn-sm" to={productPath(homeGame.id)}>
+              {t('productsPage.openFeatured')}
+              <Icon name="arrow" className="btn-icon" />
+            </Link>
+          </div>
+          <div className="game-banner-visual">
+            {homeGame.scenes && <img className="game-banner-scene" src={homeGame.scenes[0]} width={596} height={446} alt="" loading="lazy" />}
+            {homeGame.icon && <img className="game-banner-logo" src={homeGame.icon} width={461} height={480} alt="" loading="lazy" />}
+          </div>
+        </article>
+      )}
 
       <SectionMore to={routePath('products')} />
     </section>

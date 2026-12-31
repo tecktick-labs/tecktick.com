@@ -831,6 +831,105 @@ span.product-icon::after,
   margin-top: 28px;
 }
 
+/* Ana sayfadaki oyun şeridi ve oyun içi görüntüler ------------------------- */
+.game-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  overflow: hidden;
+  margin-top: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--ink);
+  color: #fff;
+}
+
+.game-banner-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px 28px;
+}
+
+.game-banner h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.game-banner p {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.game-banner .game-banner-tagline {
+  color: #fff;
+  font-weight: 500;
+}
+
+.game-banner .badge {
+  background: rgba(23, 195, 164, 0.16);
+  color: var(--mint);
+}
+
+.game-banner .btn {
+  margin-top: 8px;
+}
+
+.game-banner-visual {
+  position: relative;
+  min-height: 320px;
+}
+
+.game-banner-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.game-banner-logo {
+  position: absolute;
+  left: 20px;
+  bottom: 16px;
+  width: 150px;
+  height: auto;
+}
+
+.scene-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.scene-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 720px) {
+  .game-banner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .game-banner-visual {
+    order: -1;
+    min-height: 240px;
+  }
+
+  .game-banner-body {
+    padding: 24px 20px;
+  }
+
+  .scene-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Stats ------------------------------------------------------------------ */
 .stats-bar {
   display: flex;

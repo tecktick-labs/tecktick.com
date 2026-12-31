@@ -5,6 +5,13 @@ import elysPrimeLogo from '../assets/references/elys-prime.webp'
 import inceptionRentLogo from '../assets/references/inception-rent.webp'
 import kurufasulyemLogo from '../assets/references/kurufasulyem.webp'
 import veraxisHrLogo from '../assets/references/veraxis-hr.webp'
+import bksLogo from '../assets/bks/logo.webp'
+import bksScene1 from '../assets/bks/sahne-1.webp'
+import bksScene2 from '../assets/bks/sahne-2.webp'
+import bksScene3 from '../assets/bks/sahne-3.webp'
+import bksScene4 from '../assets/bks/sahne-4.webp'
+import bksScene5 from '../assets/bks/sahne-5.webp'
+import bksScene6 from '../assets/bks/sahne-6.webp'
 // Ekran görüntüleri: sitelerin kendisinden ve App Store'dan alındı, küçültüldü (webp)
 import askadroVipShot from '../assets/shots/askadro-vip.webp'
 import astalentvipShot from '../assets/shots/astalentvip.webp'
@@ -87,6 +94,8 @@ export type Product = {
   screenshots?: string[]
   /** Yayındaki sitenin ekran görüntüsü (1200x750); proje sayfasının başında görünür */
   webShot?: string
+  /** Oyun içi görüntüler (4:3); proje sayfasında ızgara olarak görünür */
+  scenes?: readonly string[]
   /** Ana sayfa kartındaki telefon ekranları */
   phoneShots?: readonly string[]
   /** products.meta.<key> altındaki etiketler */
@@ -173,6 +182,37 @@ export const products: Product[] = [
     ],
     metaKeys: ['ios', 'android', 'free'],
     detail: { hasCase: true },
+  },
+  {
+    id: 'bks',
+    key: 'bks',
+    status: 'soon',
+    kind: 'game',
+    services: [],
+    featured: true,
+    icon: bksLogo.src,
+    tone: 'violet',
+    iconTheme: 'dark',
+    scenes: [bksScene3.src, bksScene2.src, bksScene1.src, bksScene4.src, bksScene5.src, bksScene6.src],
+    links: [],
+    metaKeys: ['unity', 'server', 'mmo'],
+    detail: {
+      statKeys: ['levels', 'ships', 'maps', 'classes', 'party'],
+      highlightKeys: ['factions', 'classes', 'combat', 'ships', 'world', 'social'],
+      journeyKeys: [
+        'smallBoat',
+        'firstQuests',
+        'newShips',
+        'build',
+        'combat',
+        'party',
+        'fleet',
+        'island',
+        'endgame',
+      ],
+      hasTech: true,
+      hasStatus: true,
+    },
   },
   {
     id: 'askadro-vip',
@@ -437,11 +477,15 @@ export const homeProducts = HOME_PRODUCT_IDS.map((id) => findProduct(id)).filter
   (product): product is Product => product !== undefined,
 )
 
+/** Ana sayfada iki ürünün altında geniş şeritte öne çıkan kendi oyunumuz */
+export const homeGame = findProduct('bks')
+
 /** Menüdeki Projeler açılır panelinde görünen işler; her biri kendi sayfasını açar */
 const NAV_PRODUCT_IDS = [
   'anlik-eleman',
   'sigortamobil',
   'askadro-vip',
+  'bks',
   'girisim-akademi-whatsapp',
   'ai-asistan-platformu',
   'kurufasulyem',
