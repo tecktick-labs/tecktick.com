@@ -1238,10 +1238,13 @@ span.product-icon::after,
   object-fit: contain;
 }
 
-.product-icon.icon-dark {
-  border-color: rgba(13, 17, 19, 0.18);
-  background: #0b0f10;
-  padding: 3px;
+/* Saydam logo: arkasında kutu, çerçeve ve gölge yok */
+.product-icon.icon-clear,
+.featured-visual .product-icon.icon-clear {
+  border-color: transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
 }
 
 .product-category {

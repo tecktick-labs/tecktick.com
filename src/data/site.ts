@@ -89,7 +89,7 @@ export type Product = {
   icon: string | null
   tone: 'mint' | 'ink' | 'violet'
   /** Koyu zemin için tasarlanmış logolarda ikon kutusu koyulaşır */
-  iconTheme?: 'light' | 'dark'
+  iconTheme?: 'light' | 'clear'
   links: ProductLink[]
   /** App Store'dan alınan ekran görüntüleri; ürün sayfasında galeri olur */
   screenshots?: string[]
@@ -196,7 +196,7 @@ export const products: Product[] = [
     icon: bksWheel.src,
     wordLogo: bksLogo.src,
     tone: 'violet',
-    iconTheme: 'dark',
+    iconTheme: 'clear',
     scenes: [bksScene3.src, bksScene2.src, bksScene1.src, bksScene4.src, bksScene5.src, bksScene6.src],
     links: [],
     metaKeys: ['unity', 'server', 'mmo'],
