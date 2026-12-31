@@ -663,6 +663,7 @@
     }
   },
   "productsPage": {
+    "metaTitle": "Projeler: web, mobil uygulama ve otomasyon işleri",
     "title": "Yaptığımız işler",
     "description": "Tecktick Labs'in geliştirdiği kurumsal web siteleri, yönetim panelleri, mobil uygulamalar, otomasyonlar ve yapay zekâ çalışmaları; her proje sorun, çözüm ve sonuçla.",
     "filters": {
@@ -733,6 +734,7 @@
     }
   },
   "servicesPage": {
+    "metaTitle": "Hizmetler: web, panel, mobil, otomasyon ve yapay zekâ",
     "title": "Ne yapıyoruz?",
     "description": "Kurumsal web siteleri ve yönetim panelleri, mobil uygulamalar, iş akışı otomasyonu ve entegrasyon, yapay zekâ asistanları, SEO, GEO ve performans çalışmaları.",
     "howTitle": "Nasıl çalışıyoruz?",
@@ -946,7 +948,7 @@
           {
             "heading": "Kim olduğumuz",
             "body": [
-              "Tecktick Labs, İstanbul merkezli bir teknoloji stüdyosudur. Bu sitede kendi ürünlerimizi ve müşterilerimiz için geliştirdiğimiz işleri tanıtıyoruz.",
+              "Tecktick Labs, İstanbul merkezli bir bilişim çözümleri şirketidir. Bu sitede kendi ürünlerimizi ve müşterilerimiz için geliştirdiğimiz işleri tanıtıyoruz.",
               "Veri sorumlusu Tecktick Labs'tır. Bize hakan.dursun@tecktick.com adresinden ulaşabilirsiniz."
             ]
           },

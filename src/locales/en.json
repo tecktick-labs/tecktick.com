@@ -663,6 +663,7 @@
     }
   },
   "productsPage": {
+    "metaTitle": "Work: web, mobile app and automation projects",
     "title": "The work we ship",
     "description": "Corporate websites, management dashboards, mobile apps, automation and AI work by Tecktick Labs; every project told as problem, solution and result.",
     "filters": {
@@ -733,6 +734,7 @@
     }
   },
   "servicesPage": {
+    "metaTitle": "Services: web, dashboards, mobile, automation and AI",
     "title": "What we do",
     "description": "Corporate websites and management dashboards, mobile apps, workflow automation and integration, AI assistants, and SEO, GEO and performance work.",
     "howTitle": "How we work",
@@ -946,7 +948,7 @@
           {
             "heading": "Who we are",
             "body": [
-              "Tecktick Labs is a technology studio based in Istanbul. On this site we present our own products and the work we build for clients.",
+              "Tecktick Labs is an IT solutions company based in Istanbul. On this site we present our own products and the work we build for clients.",
               "Tecktick Labs is the data controller. You can reach us at hakan.dursun@tecktick.com."
             ]
           },

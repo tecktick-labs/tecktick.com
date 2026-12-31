@@ -19,7 +19,7 @@ const toolCount = toolGroups.reduce((total, group) => total + group.items.length
 
 export const servicesMetadata = (lang: Language) => {
   const { t } = getTranslation(lang)
-  return pageMetadata({ lang, path: routePath('services'), title: t('servicesPage.title'), description: t('servicesPage.description') })
+  return pageMetadata({ lang, path: routePath('services'), title: t('servicesPage.metaTitle'), description: t('servicesPage.description') })
 }
 
 export function ServicesPage({ lang }: { lang: Language }) {

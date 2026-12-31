@@ -9,7 +9,7 @@ import { pageMetadata } from '../lib/seo'
 
 export const productsMetadata = (lang: Language) => {
   const { t } = getTranslation(lang)
-  return pageMetadata({ lang, path: routePath('products'), title: t('productsPage.title'), description: t('productsPage.description') })
+  return pageMetadata({ lang, path: routePath('products'), title: t('productsPage.metaTitle'), description: t('productsPage.description') })
 }
 
 export function ProductsPage({ lang }: { lang: Language }) {

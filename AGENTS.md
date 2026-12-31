@@ -419,7 +419,9 @@ Beş hizmet vardır ve her birinin kendi sayfası bulunur (`/services/<slug>`,
 `services` dizisi, `src/data/site.ts`): Kurumsal web ve paneller, Mobil
 uygulama, Otomasyon ve entegrasyon, Yapay zekâ asistanları, SEO/GEO ve
 performans. Metinler `serviceTopicsPage.items.<id>` altındadır: `title`,
-`description`, `lead`, `parts.problem/approach/delivery`, `questions.q1–q4`.
+`description`, `lead`, `parts.problem/approach/delivery`, `scope.i1–i4`
+(neler dahil olabilir), `price.i1–i4` (fiyatı ne belirler, rakam yazılmaz),
+`questions.q1–q4`.
 Sayfa; bu hizmette yapılan işleri (`services` alanı o hizmeti içeren ürünler),
 SSS'yi ve diğer hizmetleri gösterir; `Service` ve `FAQPage` yapısal verisi
 yayınlar (`JsonLd`). Ana sayfadaki hizmet kartları doğrudan bu

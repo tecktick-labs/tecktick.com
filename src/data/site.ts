@@ -615,7 +615,7 @@ export type Insight = {
  * her sayfanın bölümleri orada dizi olarak tutulur.
  */
 export const legalPages = [
-  { id: 'privacy', key: 'privacy', updated: '2026-12-12' },
+  { id: 'privacy', key: 'privacy', updated: '2026-12-31' },
   { id: 'kvkk', key: 'kvkk', updated: '2026-12-12' },
   { id: 'cookies', key: 'cookies', updated: '2026-10-07' },
 ] as const
