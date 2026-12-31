@@ -73,8 +73,13 @@ adı, bağlantı, durum, tema. Metin alanı eklenmez.
 
 ### 4. Yeni proje eklemek
 Site bir **bilişim çözümleri** şirketini anlatır (Aralık 2026'dan beri).
-Barbaros: Kızıl Sakal (BKS) oyunu siteden çıkarıldı; ürünlere, ana sayfaya
-ve notlara geri eklenmez. Eski adresleri `netlify.toml` 301 ile yönlendirir.
+Barbaros: Kızıl Sakal (BKS) önemli bir projemizdir (Hakan, 31 Ara 2026):
+projelerde öne çıkar, menüde ve ana sayfada iki ürünün altındaki geniş
+şeritte (`homeGame`, `.game-banner`) görünür. Logosu
+"Turkuaz Dümen"dir: şeritte yazılı logo (`wordLogo`), küçük kutularda
+yalnızca dümen (`icon`), arkasında kutu olmadan saydam (`iconTheme: 'clear'`);
+eski logo kullanılmaz. Aralık 2026'da kaldırılan eski
+oyun notlarının adresleri `netlify.toml` içinde 301 ile yönlenir.
 
 Bütün işler (kendi ürünlerimiz, müşteri siteleri, otomasyonlar) tek bir
 `products` dizisindedir (`src/data/site.ts`); ayrı "küçük işler" listesi
@@ -172,8 +177,8 @@ aynı içeriği baştan listelemez; kısa bir özet gösterir ve ilgili sayfaya
 bağlanır (örnek: ana sayfada iki ürün, `/products` sayfasında tamamı).
 
 **Ana sayfada yalnızca iki ürün** gösterilir: Anlık Eleman ve SigortaMobil,
-bu sırayla (`HOME_PRODUCT_IDS`, `src/data/site.ts`). Diğer işler yalnızca
-`/products` sayfasındadır; ana sayfaya eklenmez. Ürünler sayfasının üst vitrini (`featured`) bundan bağımsızdır.
+bu sırayla (`HOME_PRODUCT_IDS`, `src/data/site.ts`). Altlarında
+geniş şeritte BKS durur. Diğer işler yalnızca `/products` sayfasındadır; ana sayfaya eklenmez. Ürünler sayfasının üst vitrini (`featured`) bundan bağımsızdır.
 
 **Ana sayfa bölüm başlıkları** tek satırdır (`.section-title`: kicker + `h2`);
 başlığın yanına açıklama paragrafı veya bağlantı konmaz. Liste içeren her
