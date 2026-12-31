@@ -125,6 +125,13 @@ export function ProductPage({ lang, productId }: { lang: Language; productId: st
         </div>
       </header>
 
+      {product.webShot && (
+        <div className="browser-frame product-web-shot">
+          <span className="browser-bar" aria-hidden="true"><i /><i /><i /></span>
+          <img src={product.webShot} width={1200} height={750} alt={t('productPages.webShotAlt', { name: productName })} />
+        </div>
+      )}
+
       <section className="product-section">
         <h2 className="section-label">{t('productPages.overviewTitle')}</h2>
         <div className="product-overview">

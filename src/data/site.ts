@@ -5,6 +5,19 @@ import elysPrimeLogo from '../assets/references/elys-prime.webp'
 import inceptionRentLogo from '../assets/references/inception-rent.webp'
 import kurufasulyemLogo from '../assets/references/kurufasulyem.webp'
 import veraxisHrLogo from '../assets/references/veraxis-hr.webp'
+// Ekran görüntüleri: sitelerin kendisinden ve App Store'dan alındı, küçültüldü (webp)
+import askadroVipShot from '../assets/shots/askadro-vip.webp'
+import astalentvipShot from '../assets/shots/astalentvip.webp'
+import ekareSanatShot from '../assets/shots/ekare-sanat.webp'
+import elysPrimeShot from '../assets/shots/elys-prime.webp'
+import emrasKitchenShot from '../assets/shots/emras-kitchen.webp'
+import inceptionRentShot from '../assets/shots/inception-rent.webp'
+import kurufasulyemShot from '../assets/shots/kurufasulyem.webp'
+import veraxisHrShot from '../assets/shots/veraxis-hr.webp'
+import anlikHaritaShot from '../assets/shots/anlik-eleman-harita.webp'
+import anlikIlanlarShot from '../assets/shots/anlik-eleman-ilanlar.webp'
+import sigortaAnaSayfaShot from '../assets/shots/sigortamobil-ana-sayfa.webp'
+import sigortaTeklifShot from '../assets/shots/sigortamobil-teklif.webp'
 import type { InsightLanguage, InsightText } from './insightPosts'
 
 /**
@@ -72,6 +85,10 @@ export type Product = {
   links: ProductLink[]
   /** App Store'dan alınan ekran görüntüleri; ürün sayfasında galeri olur */
   screenshots?: string[]
+  /** Yayındaki sitenin ekran görüntüsü (1200x750); proje sayfasının başında görünür */
+  webShot?: string
+  /** Ana sayfa kartındaki telefon ekranları */
+  phoneShots?: readonly string[]
   /** products.meta.<key> altındaki etiketler */
   metaKeys: string[]
   /** productPages.items.<key> altındaki ek bölümler */
@@ -98,6 +115,7 @@ export const products: Product[] = [
       'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/79/ca/98/79ca98db-3b7f-19d8-4c83-eaee8f1d37ad/Second_Page.png/600x900bb.jpg',
       'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/45/d6/b2/45d6b246-6bad-9e68-b9a2-9f0d5c2ee722/Thirty_Page.png/600x900bb.jpg',
     ],
+    phoneShots: [anlikHaritaShot.src, anlikIlanlarShot.src],
     links: [
       { kind: 'web', url: 'https://anlikeleman.com/' },
       { kind: 'appStore', url: 'https://apps.apple.com/tr/app/id6799426020' },
@@ -145,6 +163,7 @@ export const products: Product[] = [
       'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a8/16/81/a8168118-1e65-6e27-5ae2-77497f8d6f5a/6.5_-2.png/600x900bb.jpg',
       'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/06/0a/03/060a0357-7f87-521d-dbd8-9252611a56fc/6.5_-7.png/600x900bb.jpg',
     ],
+    phoneShots: [sigortaAnaSayfaShot.src, sigortaTeklifShot.src],
     links: [
       { kind: 'appStore', url: 'https://apps.apple.com/tr/app/sigortamobil/id6739702278' },
       {
@@ -164,6 +183,7 @@ export const products: Product[] = [
     featured: true,
     icon: askadroVipLogo.src,
     tone: 'ink',
+    webShot: askadroVipShot.src,
     links: [{ kind: 'web', url: 'https://askadrovip.com/' }],
     metaKeys: ['web', 'panel', 'server'],
     detail: {
@@ -208,6 +228,7 @@ export const products: Product[] = [
     services: ['webPanels', 'seo'],
     icon: null,
     tone: 'ink',
+    webShot: astalentvipShot.src,
     links: [{ kind: 'web', url: 'https://astalentvip.com/' }],
     metaKeys: ['web', 'seo'],
     detail: { hasCase: true },
@@ -220,6 +241,7 @@ export const products: Product[] = [
     services: ['webPanels'],
     icon: veraxisHrLogo.src,
     tone: 'mint',
+    webShot: veraxisHrShot.src,
     links: [{ kind: 'web', url: 'https://veraxishr.com/' }],
     metaKeys: ['web', 'multilingual'],
     detail: { hasCase: true },
@@ -232,6 +254,7 @@ export const products: Product[] = [
     services: ['webPanels', 'seo'],
     icon: kurufasulyemLogo.src,
     tone: 'mint',
+    webShot: kurufasulyemShot.src,
     links: [{ kind: 'web', url: 'https://kurufasulyem.com/' }],
     metaKeys: ['web', 'seo'],
     detail: { hasCase: true },
@@ -244,6 +267,7 @@ export const products: Product[] = [
     services: ['webPanels'],
     icon: ekareSanatLogo.src,
     tone: 'violet',
+    webShot: ekareSanatShot.src,
     links: [{ kind: 'web', url: 'https://ekare-sanat.web.app/' }],
     metaKeys: ['web', 'threeD'],
     detail: { hasCase: true },
@@ -256,6 +280,7 @@ export const products: Product[] = [
     services: ['webPanels'],
     icon: inceptionRentLogo.src,
     tone: 'ink',
+    webShot: inceptionRentShot.src,
     links: [{ kind: 'web', url: 'https://belekcarrent.com/' }],
     metaKeys: ['web', 'booking'],
     detail: { hasCase: true },
@@ -268,6 +293,7 @@ export const products: Product[] = [
     services: ['webPanels'],
     icon: null,
     tone: 'mint',
+    webShot: emrasKitchenShot.src,
     links: [{ kind: 'web', url: 'https://emraninmutfagi.com/' }],
     metaKeys: ['web'],
     detail: { hasCase: true },
@@ -280,6 +306,7 @@ export const products: Product[] = [
     services: ['webPanels'],
     icon: elysPrimeLogo.src,
     tone: 'ink',
+    webShot: elysPrimeShot.src,
     links: [{ kind: 'web', url: 'https://elysprime.com/' }],
     metaKeys: ['web'],
     detail: { hasCase: true },
@@ -424,12 +451,14 @@ export const navProducts = NAV_PRODUCT_IDS.map((id) => findProduct(id)).filter(
   (product): product is Product => product !== undefined,
 )
 
-/** Hero'daki telefon çiziminde görünen gerçek ürünler, bu sırayla */
-const HERO_PHONE_PRODUCT_IDS = ['anlik-eleman', 'sigortamobil', 'askadro-vip'] as const
-
-export const heroPhoneProducts = HERO_PHONE_PRODUCT_IDS.map((id) => findProduct(id)).filter(
-  (product): product is Product => product !== undefined,
-)
+/** Hero'daki gerçek ürün ekranları: tarayıcıda AS Kadro, telefonlarda iki uygulama */
+export const heroShots = {
+  browser: { key: 'askadroVip', src: askadroVipShot.src },
+  phones: [
+    { key: 'anlikEleman', src: anlikHaritaShot.src },
+    { key: 'sigortaMobil', src: sigortaAnaSayfaShot.src },
+  ],
+} as const
 
 /**
  * Hakkımızda sayfasındaki referans duvarı.

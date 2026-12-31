@@ -42,8 +42,9 @@
   },
   "hero": {
     "kicker": "IT Solutions",
-    "titleStrong": "Just one Teck tick.",
-    "titleSoft": "Leave the rest to us.",
+    "titleStrong": "Software built for your business.",
+    "titleSoft": "Web, mobile and automation.",
+    "slogan": "Just one Teck tick. Leave the rest to us.",
     "lead": "We build websites, management dashboards, mobile apps, automation and AI assistants for businesses. Software that makes your work easier, built together with you.",
     "ctaPrimary": "Let's build together",
     "ctaSecondary": "Services",
@@ -654,6 +655,7 @@
     "ctaButton": "Get in touch",
     "platformsTitle": "What we built",
     "featuresTitle": "Key features",
+    "webShotAlt": "Home page of the {{name}} website",
     "screenshotsTitle": "From the app",
     "caseTitle": "Problem, solution, result",
     "caseLabels": {

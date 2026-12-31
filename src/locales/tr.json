@@ -42,8 +42,9 @@
   },
   "hero": {
     "kicker": "Bilişim Çözümleri",
-    "titleStrong": "Teck tick atın.",
-    "titleSoft": "Gerisini bize bırakın.",
+    "titleStrong": "İşletmenize özel yazılım.",
+    "titleSoft": "Web, mobil ve otomasyon.",
+    "slogan": "Teck tick atın, gerisini bize bırakın.",
     "lead": "İşletmeler için web siteleri, yönetim panelleri, mobil uygulamalar, otomasyonlar ve yapay zekâ asistanları geliştiriyoruz. İşinizi kolaylaştıran yazılımı birlikte kuruyoruz.",
     "ctaPrimary": "Birlikte inşa edelim",
     "ctaSecondary": "Hizmetler",
@@ -654,6 +655,7 @@
     "ctaButton": "İletişime geç",
     "platformsTitle": "Neler geliştirdik?",
     "featuresTitle": "Öne çıkan özellikler",
+    "webShotAlt": "{{name}} sitesinin ana sayfası",
     "screenshotsTitle": "Uygulamadan görüntüler",
     "caseTitle": "Sorun, çözüm, sonuç",
     "caseLabels": {
