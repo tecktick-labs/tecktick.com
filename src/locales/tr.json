@@ -1195,8 +1195,8 @@
       },
       "automation": {
         "title": "İş akışı otomasyonu ve entegrasyon",
-        "description": "Tablodan mesaj göndermekten QR ile kayıt almaya, tekrar eden işleri yazılıma devreden akışlar.",
-        "lead": "Ekibin her gün elle yaptığı işi yazılıma devrederken kontrolü ekipte bırakıyoruz.",
+        "description": "Excel'den WhatsApp mesajı göndermek, QR ile giriş çıkış almak, talepleri yönlendirmek: tekrar eden işleri yazılıma devreden iş akışı otomasyonları.",
+        "lead": "İş akışı otomasyonu, ekibin her gün aynı şekilde elle yaptığı işleri yazılıma devretmektir; biz bunu kullandığınız tablo ve panellerin içine kurar, kontrolü ekipte bırakırız.",
         "parts": {
           "problem": {
             "title": "Tekrar eden işler vakit yer",

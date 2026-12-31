@@ -1195,8 +1195,8 @@
       },
       "automation": {
         "title": "Workflow automation and integration",
-        "description": "From sending messages out of a spreadsheet to QR check-ins: workflows that hand repetitive work to software.",
-        "lead": "We hand the work your team does by hand every day over to software, while control stays with the team.",
+        "description": "Sending WhatsApp messages from Excel, QR check-ins, routing requests: workflow automation that hands repetitive work to software.",
+        "lead": "Workflow automation means handing the tasks your team repeats by hand every day over to software; we build it into the spreadsheets and dashboards you already use, and control stays with the team.",
         "parts": {
           "problem": {
             "title": "Repetitive work eats time",
