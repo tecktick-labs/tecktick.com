@@ -500,11 +500,16 @@ yer tutucusuna düşer (`mock-office`, `mock-globe`, `mock-gradient`,
 `mock-thumb`). Gerçek görsel geldiğinde bu `div` bir `img` ile değiştirilir;
 ürün ikonları için `src/data/site.ts` içindeki `icon` alanı doldurulur.
 
-**Hero'daki telefon çizimi uydurma veri göstermez.** Kart, `siteStats.shipped`
-(yayına alınan iş) değerini; liste `heroPhoneProducts` içindeki gerçek ürünleri
-ikon, ad ve durumla gösterir. Büyüme yüzdesi, ekip sayısı gibi doğrulanamayan
-rakamlar eklenmez. Telefon her ekran genişliğinde dizüstünün sağ alt köşesine
-biner; küçük ekranda `transform: scale` ile küçülür, alta inmez.
+**Hero gerçek ürün ekranları gösterir** (`heroShots`, `src/data/site.ts`):
+tarayıcı çerçevesinde yayındaki bir site, önünde iki uygulama ekranı. Uçuşan
+parçacık veya büyük logo animasyonu eklenmez. Başlık ne yaptığımızı söyler,
+"Teck tick atın" slogan olarak butonların altındadır (`hero.slogan`).
+
+**Site ekran görüntüleri** `src/assets/shots/<id>.webp` (1200x750) altındadır
+ve ürün kaydındaki `webShot` alanına yazılınca proje sayfasının başında
+tarayıcı çerçevesinde görünür. Görüntü yayındaki siteden alınır, çerez kartı
+ve sohbet butonu görüntüye girmez. Ana sayfa kartlarındaki telefon ekranları
+`phoneShots` alanındadır (480px geniş webp).
 
 ## Dizin düzeni
 

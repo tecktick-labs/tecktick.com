@@ -20,6 +20,13 @@ export function Products() {
       <div className="product-grid">
         {homeProducts.map((product) => (
           <article className={`product-card tone-${product.tone}`} key={product.id}>
+            {product.phoneShots && (
+              <Link className="product-shots" to={productPath(product.id)} aria-label={t(`products.items.${product.key}.name`)}>
+                {product.phoneShots.map((shot) => (
+                  <img className="phone-shot" key={shot} src={shot} width={480} height={1030} alt="" loading="lazy" />
+                ))}
+              </Link>
+            )}
             <div className="product-top">
               <ProductIcon product={product} />
               <span className={`badge badge-${product.status}`}>
