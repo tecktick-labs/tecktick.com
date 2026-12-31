@@ -891,10 +891,8 @@ span.product-icon::after,
 }
 
 .game-banner-logo {
-  position: absolute;
-  left: 20px;
-  bottom: 16px;
-  width: 150px;
+  width: 210px;
+  margin-bottom: 6px;
   height: auto;
 }
 

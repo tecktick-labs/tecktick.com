@@ -201,7 +201,7 @@ export function ProductPage({ lang, productId }: { lang: Language; productId: st
           <h2 className="section-label">{t('productPages.scenesTitle')}</h2>
           <div className="scene-grid">
             {product.scenes.map((scene, index) => (
-              <img key={scene} src={scene} width={596} height={446} alt={`${productName} ${index + 1}`} loading="lazy" />
+              <img key={scene} src={scene} width={1200} height={675} alt={`${productName} ${index + 1}`} loading="lazy" />
             ))}
           </div>
         </section>

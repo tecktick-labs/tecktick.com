@@ -84,6 +84,7 @@ export function Products() {
       {homeGame && (
         <article className="game-banner">
           <div className="game-banner-body">
+            {homeGame.wordLogo && <img className="game-banner-logo" src={homeGame.wordLogo} width={480} height={288} alt="" loading="lazy" />}
             <span className={`badge badge-${homeGame.status}`}>{t('common.inDevelopment')}</span>
             <h3>{t(`products.items.${homeGame.key}.name`)}</h3>
             <p className="game-banner-tagline">{t(`products.items.${homeGame.key}.tagline`)}</p>
@@ -94,8 +95,7 @@ export function Products() {
             </Link>
           </div>
           <div className="game-banner-visual">
-            {homeGame.scenes && <img className="game-banner-scene" src={homeGame.scenes[0]} width={596} height={446} alt="" loading="lazy" />}
-            {homeGame.icon && <img className="game-banner-logo" src={homeGame.icon} width={461} height={480} alt="" loading="lazy" />}
+            {homeGame.scenes && <img className="game-banner-scene" src={homeGame.scenes[0]} width={1200} height={675} alt="" loading="lazy" />}
           </div>
         </article>
       )}

@@ -75,7 +75,9 @@ adı, bağlantı, durum, tema. Metin alanı eklenmez.
 Site bir **bilişim çözümleri** şirketini anlatır (Aralık 2026'dan beri).
 Barbaros: Kızıl Sakal (BKS) önemli bir projemizdir (Hakan, 31 Ara 2026):
 projelerde öne çıkar, menüde ve ana sayfada iki ürünün altındaki geniş
-şeritte (`homeGame`, `.game-banner`) görünür. Aralık 2026'da kaldırılan eski
+şeritte (`homeGame`, `.game-banner`) görünür. Logosu
+"Turkuaz Dümen"dir: şeritte yazılı logo (`wordLogo`), küçük kutularda
+yalnızca dümen (`icon`); eski logo kullanılmaz. Aralık 2026'da kaldırılan eski
 oyun notlarının adresleri `netlify.toml` içinde 301 ile yönlenir.
 
 Bütün işler (kendi ürünlerimiz, müşteri siteleri, otomasyonlar) tek bir

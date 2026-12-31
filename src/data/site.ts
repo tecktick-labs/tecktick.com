@@ -6,6 +6,7 @@ import inceptionRentLogo from '../assets/references/inception-rent.webp'
 import kurufasulyemLogo from '../assets/references/kurufasulyem.webp'
 import veraxisHrLogo from '../assets/references/veraxis-hr.webp'
 import bksLogo from '../assets/bks/logo.webp'
+import bksWheel from '../assets/bks/dumen.webp'
 import bksScene1 from '../assets/bks/sahne-1.webp'
 import bksScene2 from '../assets/bks/sahne-2.webp'
 import bksScene3 from '../assets/bks/sahne-3.webp'
@@ -94,8 +95,10 @@ export type Product = {
   screenshots?: string[]
   /** Yayındaki sitenin ekran görüntüsü (1200x750); proje sayfasının başında görünür */
   webShot?: string
-  /** Oyun içi görüntüler (4:3); proje sayfasında ızgara olarak görünür */
+  /** Oyun içi görüntüler (16:9); proje sayfasında ızgara olarak görünür */
   scenes?: readonly string[]
+  /** Yazılı oyun logosu (saydam); ana sayfadaki koyu şeritte görünür */
+  wordLogo?: string
   /** Ana sayfa kartındaki telefon ekranları */
   phoneShots?: readonly string[]
   /** products.meta.<key> altındaki etiketler */
@@ -190,7 +193,8 @@ export const products: Product[] = [
     kind: 'game',
     services: [],
     featured: true,
-    icon: bksLogo.src,
+    icon: bksWheel.src,
+    wordLogo: bksLogo.src,
     tone: 'violet',
     iconTheme: 'dark',
     scenes: [bksScene3.src, bksScene2.src, bksScene1.src, bksScene4.src, bksScene5.src, bksScene6.src],
